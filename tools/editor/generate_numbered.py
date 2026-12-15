@@ -379,6 +379,7 @@ def main():
     patterns = {
         'history-of-us': {'preset': 'pattern-graph'},
         'betty-history': {'preset': 'pattern-cloud'},
+        'rankings': {'preset': 'pattern-spotlight'},
         'itinerary': {'preset': 'pattern-dots'},
         'date-ideas': {'preset': 'pattern-hearts'},
         'prep-guide': {'preset': 'pattern-check'},
