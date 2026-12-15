@@ -1,0 +1,231 @@
+<script id="editor-bridge">
+(function () {
+  "use strict";
+  var manifest = JSON.parse(document.getElementById('ekey-manifest').textContent);
+  var changedImages = {};
+  var changedHrefs = {};
+  var changedDoodles = {};
+  var editModeOn = false;
+  var numbersOn = false;
+
+  function setEditMode(on) {
+    editModeOn = on;
+    document.body.classList.toggle('editor-mode', on);
+    document.querySelectorAll('[data-ekey^="t"]').forEach(function (el) {
+      el.contentEditable = on ? "true" : "false";
+    });
+  }
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.dataset || !el.dataset.ekey) return;
+    var ekey = el.dataset.ekey;
+    document.querySelectorAll('[data-ekey="' + ekey + '"]').forEach(function (sib) {
+      if (sib !== el) sib.textContent = el.textContent;
+    });
+  }, true);
+
+  function fileToResizedDataUrl(file, cb) {
+    var img = new Image();
+    var reader = new FileReader();
+    var MAX_LEN = 180000;
+    reader.onload = function (e) {
+      img.onload = function () {
+        var dims = [1100, 900, 700, 550, 420, 320];
+        var qualities = [0.78, 0.6, 0.45, 0.32];
+        var di = 0, qi = 0;
+        function attempt() {
+          var maxDim = dims[di];
+          var w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          var url = canvas.toDataURL('image/jpeg', qualities[qi]);
+          if (url.length <= MAX_LEN || (di === dims.length - 1 && qi === qualities.length - 1)) {
+            cb(url);
+            return;
+          }
+          qi++;
+          if (qi >= qualities.length) { qi = 0; di++; }
+          attempt();
+        }
+        attempt();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  var fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.style.display = 'none';
+  document.body.appendChild(fileInput);
+  var pendingImgEl = null;
+  var pendingDoodleEl = null;
+
+  fileInput.addEventListener('change', function () {
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (pendingImgEl) {
+      var targetImg = pendingImgEl;
+      pendingImgEl = null;
+      fileToResizedDataUrl(file, function (dataUrl) {
+        targetImg.src = dataUrl;
+        changedImages[targetImg.dataset.ekey] = dataUrl;
+      });
+    } else if (pendingDoodleEl) {
+      var targetDoodle = pendingDoodleEl;
+      pendingDoodleEl = null;
+      fileToResizedDataUrl(file, function (dataUrl) {
+        var img = document.createElement('img');
+        img.src = dataUrl;
+        img.setAttribute('width', targetDoodle.getAttribute('width') || '40');
+        img.setAttribute('height', targetDoodle.getAttribute('height') || '40');
+        img.dataset.doodleEkey = targetDoodle.dataset.doodleEkey;
+        img.style.display = 'inline-block';
+        targetDoodle.replaceWith(img);
+        changedDoodles[img.dataset.doodleEkey] = dataUrl;
+      });
+    }
+    fileInput.value = '';
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!editModeOn) return;
+    var noteBadge = e.target.closest('.editor-note-badge');
+    var img = e.target.closest('[data-ekey^="i"]');
+    var doodle = e.target.closest('[data-doodle-ekey]');
+    var link = e.target.closest('[data-href-ekey]');
+    var textEl = e.target.closest('[data-ekey^="t"]');
+    if (noteBadge) {
+      e.preventDefault(); e.stopPropagation();
+      window.parent.postMessage({ type: 'openNote', subject: noteBadge.dataset.subject }, '*');
+      return;
+    }
+    if (img) {
+      e.preventDefault(); e.stopPropagation();
+      pendingImgEl = img;
+      fileInput.click();
+      return;
+    }
+    if (doodle) {
+      e.preventDefault(); e.stopPropagation();
+      pendingDoodleEl = doodle;
+      fileInput.click();
+      return;
+    }
+    if (link) {
+      e.preventDefault(); e.stopPropagation();
+      var current = link.getAttribute('href') || '';
+      var next = window.prompt('Edit link URL:', current);
+      if (next !== null && next !== current) {
+        link.setAttribute('href', next);
+        changedHrefs[link.dataset.hrefEkey] = next;
+      }
+      return;
+    }
+    if (textEl) {
+      e.stopPropagation();
+    }
+  }, true);
+
+  // ---------------------------------------------------------------------
+  // Numbered reference overlay: a small badge pinned to every [data-num]
+  // element, always showing the same number as the legend in the toolbar.
+  // ---------------------------------------------------------------------
+  function setNumbers(on) {
+    numbersOn = on;
+    document.body.classList.toggle('numbers-mode', on);
+    if (on && !document.body.dataset.numbersBuilt) {
+      document.body.dataset.numbersBuilt = "1";
+      document.querySelectorAll('[data-num]').forEach(function (el) {
+        var badge = document.createElement('span');
+        badge.className = 'editor-num-badge';
+        badge.textContent = '#' + el.getAttribute('data-num');
+        // SVG has no HTML content model -- an appended <span> is silently
+        // dropped. Anchor the badge to the nearest HTML ancestor instead.
+        var target = el;
+        if (el instanceof SVGElement) {
+          target = el.closest(':not(svg):not(g):not(path):not(circle):not(rect)') || el.parentElement;
+          badge.classList.add('editor-num-badge-svg');
+        }
+        var cs = getComputedStyle(target);
+        if (cs.position === 'static') target.style.position = 'relative';
+        target.appendChild(badge);
+      });
+    }
+  }
+
+  window.addEventListener('message', function (e) {
+    var msg = e.data || {};
+    if (msg.type === 'editMode') {
+      setEditMode(!!msg.on);
+    } else if (msg.type === 'toggleNumbers') {
+      setNumbers(!!msg.on);
+    } else if (msg.type === 'setColor') {
+      document.documentElement.style.setProperty('--' + msg.token, msg.value);
+    } else if (msg.type === 'setPattern') {
+      var section = document.getElementById(msg.pageId);
+      if (!section) return;
+      section.classList.remove('pattern-graph', 'pattern-dots', 'pattern-stars', 'pattern-check', 'pattern-paper', 'pattern-hearts', 'pattern-cloud');
+      section.style.backgroundImage = '';
+      section.style.backgroundSize = '';
+      if (msg.preset) section.classList.add(msg.preset);
+      if (msg.customDataUrl) {
+        section.style.backgroundImage = 'url(' + msg.customDataUrl + ')';
+        section.style.backgroundSize = 'cover';
+      }
+    } else if (msg.type === 'requestState') {
+      var text = {};
+      var seen = {};
+      document.querySelectorAll('[data-ekey^="t"]').forEach(function (el) {
+        var ekey = el.dataset.ekey;
+        if (seen[ekey]) return;
+        seen[ekey] = true;
+        var current = el.textContent;
+        var original = manifest.text[ekey] && manifest.text[ekey].value;
+        if (current !== original) text[ekey] = current;
+      });
+      window.parent.postMessage({
+        type: 'editorState', text: text, images: changedImages,
+        hrefs: changedHrefs, doodles: changedDoodles
+      }, '*');
+    }
+  });
+
+  document.querySelectorAll('[data-note-widget]').forEach(function (el) {
+    var badge = document.createElement('button');
+    badge.type = 'button';
+    badge.className = 'editor-note-badge';
+    badge.textContent = '📝 note';
+    badge.dataset.subject = el.dataset.noteWidget;
+    el.style.position = el.style.position || 'relative';
+    el.appendChild(badge);
+  });
+
+  var style = document.createElement('style');
+  style.textContent =
+    '.editor-mode [data-ekey^="t"]{ outline:2px dashed #ff2d55 !important; outline-offset:2px; cursor:text; background:rgba(255,45,85,.16) !important; }' +
+    '.editor-mode [data-ekey^="t"]:hover{ background:rgba(255,45,85,.3) !important; }' +
+    '.editor-mode [data-ekey^="t"]:focus{ outline:2px solid #3ddcff !important; background:rgba(61,220,255,.22) !important; }' +
+    '.editor-mode [data-ekey^="i"]{ outline:3px dashed #ffd23f; outline-offset:-3px; cursor:pointer; }' +
+    '.editor-mode [data-ekey^="i"]:hover{ filter:brightness(.7) saturate(1.4); }' +
+    '.editor-mode [data-href-ekey]{ outline:3px dotted #3ddcff !important; outline-offset:2px; cursor:alias; background:rgba(61,220,255,.18) !important; }' +
+    '.editor-mode [data-doodle-ekey]{ outline:3px dashed #d4ff3a; outline-offset:2px; cursor:pointer; }' +
+    '.editor-note-badge{ display:none; }' +
+    '.editor-mode .editor-note-badge{ display:inline-block; position:absolute; top:4px; right:4px; z-index:40; ' +
+      'background:#16121f; color:#ffd23f; border:1px solid #ffd23f; font-size:.65rem; font-family:monospace; ' +
+      'padding:3px 6px; cursor:pointer; }' +
+    '.editor-num-badge{ display:none; }' +
+    '.numbers-mode [data-num]{ outline:1px solid rgba(255,45,85,.55) !important; }' +
+    '.numbers-mode .editor-num-badge{ display:inline-block; position:absolute; top:-2px; left:-2px; z-index:60; ' +
+      'background:#ff2d55; color:#fff; font-size:9px; line-height:1; font-family:monospace; font-weight:700; ' +
+      'padding:2px 4px; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,.6); pointer-events:none; }';
+  document.head.appendChild(style);
+})();
+</script>
