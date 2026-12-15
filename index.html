@@ -12,7 +12,7 @@
      site-native stack if the request ever fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -74,6 +74,7 @@
     <ul>
       <li><button class="toc-btn trip2026-toc-btn" data-target="rankings">RANKINGS</button></li>
       <li><button class="toc-btn trip2026-toc-btn" data-target="memories">MEMORIES</button></li>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="photo-album">PHOTO ALBUM</button></li>
     </ul>
   </nav>
 </header>
@@ -1185,6 +1186,81 @@
 
   <!-- Easter egg: click the heart for a little heart-rain -->
   <button type="button" class="memory-pin-heart" id="memoryPinHeart" aria-label="Click for a heart rain">💗</button>
+</section>
+
+<!-- ============================================================
+     PHOTO ALBUM (2026 Trip section) — scrapbook with folders
+     ============================================================ -->
+<section id="photo-album" class="page pattern-kraft" aria-labelledby="photo-album-heading">
+  <h2 id="photo-album-heading" class="section-title letters">📓 The Scrapbook 📓</h2>
+  <p class="section-kicker">100+ photos from the last six weeks, sorted by week — click a folder to open it</p>
+
+  <div class="ticker ticker-scrapbook" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">DEVELOPING PHOTOS &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">DEVELOPING PHOTOS &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-scrapbook blink" role="status" aria-label="New photos soon"><span>📸</span><span>NEW PHOTOS SOON</span></div>
+
+  <!-- PLACEHOLDER: each folder's photos array in script.js (PHOTO_ALBUM) is
+       currently empty. Send Claude real photos and they'll be copied into
+       images/photo-album/<folder-id>/ and added to that array. -->
+  <div class="photo-folders">
+    <button type="button" class="photo-folder" data-folder="week0" aria-label="Open Day 1: Touchdown folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Day 1:<br>Touchdown</span>
+      <span class="photo-folder-count" data-count-for="week0">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="week1" aria-label="Open Week 1: Vegas & Road Trip folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Week 1:<br>Vegas &amp; Road Trip</span>
+      <span class="photo-folder-count" data-count-for="week1">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="week2" aria-label="Open Week 2: Meet the Homies folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Week 2:<br>Meet the Homies</span>
+      <span class="photo-folder-count" data-count-for="week2">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="week3" aria-label="Open Week 3: Domestic Life folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Week 3:<br>Domestic Life</span>
+      <span class="photo-folder-count" data-count-for="week3">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="thanksgiving" aria-label="Open Thanksgiving: California Tour folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Thanksgiving:<br>California Tour</span>
+      <span class="photo-folder-count" data-count-for="thanksgiving">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="final" aria-label="Open Late Nov to Dec folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Late Nov-Dec:<br>Everything Else</span>
+      <span class="photo-folder-count" data-count-for="final">0 photos</span>
+    </button>
+  </div>
+
+  <!-- Folder-open modal: shows a thumbnail grid for the clicked folder -->
+  <div class="photo-modal-backdrop" id="photoModalBackdrop" hidden>
+    <div class="photo-modal">
+      <div class="photo-modal-header">
+        <h3 id="photoModalTitle">Folder</h3>
+        <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close folder">✕</button>
+      </div>
+      <div class="photo-modal-grid" id="photoModalGrid"></div>
+    </div>
+  </div>
+
+  <!-- Single-photo lightbox, opened by clicking a thumbnail -->
+  <div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" hidden>
+    <img class="photo-lightbox-img" id="photoLightboxImg" src="" alt="">
+    <div class="photo-lightbox-controls">
+      <button type="button" class="photo-lightbox-prev" id="photoLightboxPrev" aria-label="Previous photo">‹</button>
+      <span class="photo-lightbox-counter" id="photoLightboxCounter"></span>
+      <button type="button" class="photo-lightbox-next" id="photoLightboxNext" aria-label="Next photo">›</button>
+    </div>
+    <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close photo" style="position:fixed;top:24px;right:24px;">✕</button>
+  </div>
 </section>
 
 <!-- ============================================================

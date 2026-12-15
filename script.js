@@ -944,6 +944,120 @@
     });
   }
 
+  /* -----------------------------------------------------------------
+     Photo Album: 6 folders (by week), each opens a modal thumbnail grid;
+     clicking a thumbnail opens a full-size lightbox with prev/next.
+     PLACEHOLDER: every folder's `photos` array is empty. To add real
+     photos, copy image files into images/photo-album/<folder-id>/ and
+     push { src: "...", alt: "..." } entries into the matching array.
+     ----------------------------------------------------------------- */
+  var PHOTO_ALBUM = {
+    week0: { label: "Day 1: Touchdown", photos: [] },
+    week1: { label: "Week 1: Vegas & Road Trip", photos: [] },
+    week2: { label: "Week 2: Meet the Homies", photos: [] },
+    week3: { label: "Week 3: Domestic Life", photos: [] },
+    thanksgiving: { label: "Thanksgiving: California Tour", photos: [] },
+    final: { label: "Late Nov-Dec: Everything Else", photos: [] }
+  };
+
+  var photoFolderBtns = document.querySelectorAll(".photo-folder");
+  if (photoFolderBtns.length) {
+    Object.keys(PHOTO_ALBUM).forEach(function (id) {
+      var countEl = document.querySelector('[data-count-for="' + id + '"]');
+      if (countEl) {
+        var n = PHOTO_ALBUM[id].photos.length;
+        countEl.textContent = n + (n === 1 ? " photo" : " photos");
+      }
+    });
+
+    var photoModalBackdrop = document.getElementById("photoModalBackdrop");
+    var photoModalTitle = document.getElementById("photoModalTitle");
+    var photoModalGrid = document.getElementById("photoModalGrid");
+    var photoModalClose = document.getElementById("photoModalClose");
+
+    var photoLightboxBackdrop = document.getElementById("photoLightboxBackdrop");
+    var photoLightboxImg = document.getElementById("photoLightboxImg");
+    var photoLightboxCounter = document.getElementById("photoLightboxCounter");
+    var photoLightboxClose = document.getElementById("photoLightboxClose");
+    var photoLightboxPrev = document.getElementById("photoLightboxPrev");
+    var photoLightboxNext = document.getElementById("photoLightboxNext");
+
+    var currentFolderId = null;
+    var currentPhotoIndex = 0;
+
+    function openFolder(id) {
+      currentFolderId = id;
+      var folder = PHOTO_ALBUM[id];
+      photoModalTitle.textContent = folder.label;
+      photoModalGrid.innerHTML = "";
+      if (!folder.photos.length) {
+        var empty = document.createElement("p");
+        empty.className = "photo-modal-empty";
+        empty.textContent = "No photos here yet — ask Carter to add some!";
+        photoModalGrid.appendChild(empty);
+      } else {
+        folder.photos.forEach(function (photo, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "photo-modal-thumb";
+          btn.setAttribute("aria-label", "Open photo " + (i + 1));
+          var img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.alt || "";
+          btn.appendChild(img);
+          btn.addEventListener("click", function () { openLightbox(id, i); });
+          photoModalGrid.appendChild(btn);
+        });
+      }
+      photoModalBackdrop.hidden = false;
+    }
+    function closeFolder() { photoModalBackdrop.hidden = true; }
+
+    function openLightbox(id, index) {
+      currentFolderId = id;
+      currentPhotoIndex = index;
+      renderLightbox();
+      photoLightboxBackdrop.hidden = false;
+    }
+    function renderLightbox() {
+      var photos = PHOTO_ALBUM[currentFolderId].photos;
+      var photo = photos[currentPhotoIndex];
+      photoLightboxImg.src = photo.src;
+      photoLightboxImg.alt = photo.alt || "";
+      photoLightboxCounter.textContent = (currentPhotoIndex + 1) + " / " + photos.length;
+    }
+    function closeLightbox() { photoLightboxBackdrop.hidden = true; }
+    function stepLightbox(delta) {
+      var photos = PHOTO_ALBUM[currentFolderId].photos;
+      currentPhotoIndex = (currentPhotoIndex + delta + photos.length) % photos.length;
+      renderLightbox();
+    }
+
+    photoFolderBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { openFolder(btn.dataset.folder); });
+    });
+    photoModalClose.addEventListener("click", closeFolder);
+    photoModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === photoModalBackdrop) closeFolder();
+    });
+    photoLightboxClose.addEventListener("click", closeLightbox);
+    photoLightboxBackdrop.addEventListener("click", function (e) {
+      if (e.target === photoLightboxBackdrop) closeLightbox();
+    });
+    photoLightboxPrev.addEventListener("click", function () { stepLightbox(-1); });
+    photoLightboxNext.addEventListener("click", function () { stepLightbox(1); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!photoLightboxBackdrop.hidden) closeLightbox();
+        else if (!photoModalBackdrop.hidden) closeFolder();
+      }
+      if (!photoLightboxBackdrop.hidden) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      }
+    });
+  }
+
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
   var dateIdeasCluePopup = document.getElementById("dateIdeasCluePopup");
