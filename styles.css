@@ -1171,6 +1171,23 @@ main{ display: block; }
 .rankings-name{ font-family: var(--font-marquee); font-size: 1.3rem; letter-spacing: .02em; color: var(--award-gold); margin: 0 0 2px; }
 .rankings-reason{ font-family: var(--font-body); font-size: .88rem; color: var(--paper-dim); margin: 0; }
 
+.rankings-shortlist{
+  list-style: decimal;
+  max-width: 760px;
+  margin: 18px auto 28px;
+  padding-left: 1.5em;
+  columns: 2;
+  column-gap: 34px;
+  font-family: var(--font-zine);
+  font-size: .76rem;
+  line-height: 1.7;
+  color: var(--award-gold);
+}
+.rankings-shortlist li{ margin-bottom: 2px; break-inside: avoid; }
+@media (max-width: 640px){
+  .rankings-shortlist{ columns: 1; }
+}
+
 .rankings-photo-slot{
   display: flex;
   flex-direction: column;
@@ -1307,6 +1324,17 @@ main{ display: block; }
 .memory-column-betty .memory-item{ border-left: 5px solid var(--memory-betty); }
 .memory-name{ font-family: var(--font-journal); font-weight: 700; font-size: 1.2rem; margin: 0 0 2px; color: var(--memory-ink); }
 .memory-desc{ font-family: var(--font-body); font-size: .85rem; margin: 0; color: #5a4a3a; }
+
+.memory-shortlist{
+  list-style: decimal;
+  margin: 14px 0 0;
+  padding-left: 1.4em;
+  font-family: var(--font-zine);
+  font-size: .72rem;
+  line-height: 1.65;
+  color: #6a5a4a;
+}
+.memory-shortlist li{ margin-bottom: 2px; }
 
 .memory-photo-slot{
   display: flex;
