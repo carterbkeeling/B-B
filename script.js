@@ -829,6 +829,49 @@
     });
   }
 
+  /* Egg 15: Fortune Sticks on Betty's B+B History page -> shake for a random omen. */
+  var fortuneSticksBtn = document.getElementById("fortuneSticksBtn");
+  var fortuneResult = document.getElementById("fortuneResult");
+  var fortunes = [
+    "A long-distance phone call will run four hours over. Let it.",
+    "The Year of the Snake favors old flames finding their way back.",
+    "Fortune favors the one who books the nice dinner reservation.",
+    "What was lost for seven years returns stronger in the eighth.",
+    "A red string, once tied, does not come undone by distance.",
+    "The one who texts first tonight will be glad they did.",
+    "Thirteen years of almost ends in a very large yes.",
+    "Good things come to those who steam their curtains first."
+  ];
+  if (fortuneSticksBtn && fortuneResult) {
+    fortuneSticksBtn.addEventListener("click", function () {
+      fortuneSticksBtn.classList.remove("shaking");
+      void fortuneSticksBtn.offsetWidth;
+      fortuneSticksBtn.classList.add("shaking");
+      fortuneResult.hidden = false;
+      fortuneResult.textContent = fortunes[Math.floor(Math.random() * fortunes.length)];
+    });
+  }
+
+  /* Egg 16: red seal stamp on Betty's B+B History page -> stamps a little blessing. */
+  var sealStampBtn = document.getElementById("sealStampBtn");
+  var sealStampResult = document.getElementById("sealStampResult");
+  var sealBlessings = [
+    "approved: forever",
+    "stamped with luck",
+    "officially meant to be",
+    "chop of good fortune",
+    "sealed, 13 years in the making"
+  ];
+  if (sealStampBtn && sealStampResult) {
+    sealStampBtn.addEventListener("click", function () {
+      sealStampBtn.classList.remove("stamped");
+      void sealStampBtn.offsetWidth;
+      sealStampBtn.classList.add("stamped");
+      sealStampResult.hidden = false;
+      sealStampResult.textContent = sealBlessings[Math.floor(Math.random() * sealBlessings.length)];
+    });
+  }
+
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
   var dateIdeasCluePopup = document.getElementById("dateIdeasCluePopup");

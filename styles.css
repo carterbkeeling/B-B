@@ -1,7 +1,10 @@
 /* =====================================================================
    B+B's Umerica Adventure 2026 — styles.css
    Punk zine / cut-and-paste collage aesthetic, no external font/CDN deps.
-   Only system fonts are used so this works fully offline.
+   Only system fonts are used so this works fully offline, with ONE
+   deliberate exception: the Betty's B+B History page loads a single
+   Google Font (Ma Shan Zheng) for its calligraphy display type, with a
+   cursive system-font fallback if that request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -25,6 +28,15 @@
   --font-body:    Georgia, "Times New Roman", serif;
 
   --border-thick: 4px solid var(--ink);
+
+  /* Betty's B+B History page only */
+  --font-china:     "Ma Shan Zheng", var(--font-hand);
+  --china-red:      #a3161c;
+  --china-red-dark: #6e1313;
+  --china-gold:     #d4af37;
+  --china-gold-dim: #a9842a;
+  --china-parchment:#fbf1dc;
+  --china-ink:      #2a0a0a;
 }
 
 /* ---------------------------------------------------------------------
@@ -706,6 +718,269 @@ main{ display: block; }
   background: rgba(0,0,0,.25);
   padding: 8px 10px;
 }
+
+/* ---------------------------------------------------------------------
+   6B. BETTY'S B+B HISTORY (Chinese-decorative chronicle page)
+   --------------------------------------------------------------------- */
+#betty-history{ position: relative; }
+.pattern-cloud{
+  background-color: var(--china-red-dark);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(212,175,55,.16) 0 58px, transparent 60px),
+    radial-gradient(circle at 68% 8%,  rgba(212,175,55,.13) 0 46px, transparent 48px),
+    radial-gradient(circle at 38% 48%, rgba(212,175,55,.11) 0 70px, transparent 72px),
+    radial-gradient(circle at 88% 55%, rgba(212,175,55,.13) 0 52px, transparent 54px),
+    radial-gradient(circle at 8% 82%,  rgba(212,175,55,.11) 0 62px, transparent 64px),
+    radial-gradient(circle at 60% 90%, rgba(212,175,55,.1)  0 56px, transparent 58px);
+  color: var(--china-parchment);
+}
+#betty-history .section-title{
+  font-family: var(--font-china);
+  font-weight: 400;
+  background: var(--china-gold);
+  color: var(--china-ink);
+  box-shadow: 5px 5px 0 var(--china-red);
+}
+#betty-history .section-kicker{ color: var(--china-gold); font-family: var(--font-hand); }
+
+.lantern-row{
+  display: flex;
+  justify-content: center;
+  gap: 8vw;
+  margin-bottom: 18px;
+}
+.lantern{
+  width: 34px;
+  height: 44px;
+  border-radius: 50% / 40%;
+  background: linear-gradient(180deg, #ff5a3c, var(--china-red));
+  border: 2px solid var(--china-gold);
+  position: relative;
+  animation: lanternSway 3.4s ease-in-out infinite;
+  transform-origin: top center;
+}
+.lantern:nth-child(even){ animation-delay: .6s; }
+.lantern:nth-child(3n){ animation-delay: 1.2s; }
+.lantern::before{
+  content: "";
+  position: absolute;
+  left: 50%; top: -10px;
+  width: 2px; height: 10px;
+  background: var(--china-gold);
+  transform: translateX(-50%);
+}
+.lantern::after{
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -14px;
+  width: 2px; height: 14px;
+  background: var(--china-gold);
+  transform: translateX(-50%);
+}
+@keyframes lanternSway{
+  0%,100%{ transform: rotate(-6deg); }
+  50%{ transform: rotate(6deg); }
+}
+
+.ticker-china{ background: var(--china-ink); border: 2px solid var(--china-gold); }
+.ticker-china .ticker-content{ color: var(--china-gold); font-family: var(--font-zine); }
+
+.china-scroll-intro{
+  background: var(--china-parchment);
+  color: var(--china-ink);
+  border: 3px solid var(--china-gold);
+  box-shadow: 6px 6px 0 var(--china-red);
+  padding: 20px 22px;
+  margin: 24px 0;
+}
+.china-scroll-label{
+  font-family: var(--font-china);
+  font-size: 1.3rem;
+  color: var(--china-red);
+  margin: 0 0 8px;
+}
+
+.china-photo-slot{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 320px;
+  margin: 24px auto;
+  padding: 30px 16px;
+  border: 3px dashed var(--china-gold);
+  color: var(--china-gold);
+  font-family: var(--font-zine);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-align: center;
+}
+.china-photo-slot-icon{ font-size: 1.8rem; }
+
+.china-timeline{
+  list-style: none;
+  margin: 30px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.china-entry{
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.china-year-badge{
+  flex-shrink: 0;
+  width: 78px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  background: var(--china-gold);
+  color: var(--china-ink);
+  border: 2px solid var(--china-ink);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  box-shadow: 3px 3px 0 var(--china-ink);
+}
+.china-year-badge small{ font-size: .62rem; font-weight: 400; }
+.china-scroll-card{
+  flex: 1;
+  background: var(--china-parchment);
+  color: var(--china-ink);
+  border: 3px solid var(--china-gold);
+  box-shadow: 6px 6px 0 var(--china-red);
+  padding: 18px 20px;
+}
+.china-chapter-label{
+  font-family: var(--font-zine);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--china-red);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+.china-scroll-card h3{ margin: 0 0 8px; font-family: var(--font-china); font-size: 1.6rem; font-weight: 400; }
+.china-scroll-card-final{ border-color: var(--china-red); box-shadow: 6px 6px 0 var(--china-gold); }
+
+.china-envelope-card{
+  flex: 1;
+  background: linear-gradient(160deg, var(--china-red), var(--china-red-dark));
+  color: var(--china-parchment);
+  border: 3px solid var(--china-gold);
+  box-shadow: 6px 6px 0 var(--china-ink);
+  padding: 18px 20px;
+}
+.china-envelope-card h3{ margin: 0 0 8px; font-family: var(--font-china); font-size: 1.6rem; font-weight: 400; color: var(--china-gold); }
+.china-envelope-seal{
+  font-family: var(--font-zine);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--china-gold);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.china-plaque-card{
+  flex: 1;
+  background: #4a2f18;
+  color: var(--china-gold);
+  border: 3px solid var(--china-gold);
+  box-shadow: 6px 6px 0 var(--china-ink);
+  padding: 18px 20px;
+  font-family: var(--font-zine);
+}
+.china-plaque-card h3{ margin: 0 0 8px; font-family: var(--font-china); font-size: 1.6rem; font-weight: 400; }
+.china-plaque-eyebrow{
+  font-size: .72rem;
+  letter-spacing: .1em;
+  color: #c9a85f;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px){
+  .china-entry{ flex-direction: column; align-items: center; text-align: center; }
+  .china-year-badge{ width: 66px; }
+  .lantern-row{ gap: 5vw; }
+}
+
+.fortune-sticks{
+  margin: 36px 0;
+  background: var(--china-ink);
+  color: var(--china-gold);
+  border: 3px solid var(--china-gold);
+  box-shadow: 7px 7px 0 var(--china-red);
+  padding: 22px;
+  text-align: center;
+}
+.fortune-sticks-title{ font-family: var(--font-china); font-size: 1.4rem; font-weight: 400; margin: 0 0 4px; }
+.fortune-sticks-hint{ font-family: var(--font-zine); font-size: .75rem; margin: 0 0 14px; opacity: .8; }
+.fortune-sticks-btn{
+  font-size: 1.6rem;
+  background: none;
+  border: 2px solid var(--china-gold);
+  color: var(--china-gold);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.fortune-sticks-btn:hover{ transform: scale(1.05); }
+.fortune-sticks-btn.shaking{ animation: fortuneShake .5s ease; }
+@keyframes fortuneShake{
+  0%,100%{ transform: rotate(0); }
+  20%{ transform: rotate(-10deg); }
+  40%{ transform: rotate(8deg); }
+  60%{ transform: rotate(-6deg); }
+  80%{ transform: rotate(4deg); }
+}
+.fortune-result{
+  margin: 16px auto 0;
+  max-width: 420px;
+  background: var(--china-parchment);
+  color: var(--china-ink);
+  font-family: var(--font-body);
+  font-style: italic;
+  padding: 12px 16px;
+  border: 2px solid var(--china-gold);
+}
+
+.seal-stamp-wrap{ margin: 30px 0; text-align: center; }
+.seal-stamp-btn{
+  width: 72px;
+  height: 72px;
+  font-family: var(--font-china);
+  font-size: 2rem;
+  font-weight: 400;
+  background: var(--china-red);
+  color: var(--china-gold);
+  border: 3px solid var(--china-gold);
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.seal-stamp-btn:hover{ transform: scale(1.06) rotate(-3deg); }
+.seal-stamp-btn.stamped{ animation: sealStamp .35s ease; }
+@keyframes sealStamp{
+  0%{ transform: scale(1.5) rotate(-12deg); opacity: .4; }
+  100%{ transform: scale(1) rotate(0); opacity: 1; }
+}
+.seal-stamp-hint{ font-family: var(--font-zine); font-size: .72rem; color: var(--china-gold); opacity: .8; margin: 8px 0 0; }
+.seal-stamp-result{
+  margin: 10px auto 0;
+  max-width: 320px;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--china-gold);
+}
+
+.blinkie-china{ background: linear-gradient(180deg, var(--china-red), var(--china-red-dark)); margin: 30px auto 0; }
+.blinkie-china span:first-child{ font-family: var(--font-china); font-size: 14px; }
 
 /* ---------------------------------------------------------------------
    7. ITINERARY
