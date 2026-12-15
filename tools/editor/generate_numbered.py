@@ -381,6 +381,7 @@ def main():
         'betty-history': {'preset': 'pattern-cloud'},
         'rankings': {'preset': 'pattern-spotlight'},
         'memories': {'preset': 'pattern-sunset'},
+        'photo-album': {'preset': 'pattern-kraft'},
         'itinerary': {'preset': 'pattern-dots'},
         'date-ideas': {'preset': 'pattern-hearts'},
         'prep-guide': {'preset': 'pattern-check'},
