@@ -829,6 +829,100 @@
     });
   }
 
+  /* Egg 15: Fortune Sticks on Betty's B+B History page -> shake for a random omen. */
+  var fortuneSticksBtn = document.getElementById("fortuneSticksBtn");
+  var fortuneResult = document.getElementById("fortuneResult");
+  var fortunes = [
+    "A long-distance phone call will run four hours over. Let it.",
+    "The Year of the Snake favors old flames finding their way back.",
+    "Fortune favors the one who books the nice dinner reservation.",
+    "What was lost for seven years returns stronger in the eighth.",
+    "A red string, once tied, does not come undone by distance.",
+    "The one who texts first tonight will be glad they did.",
+    "Thirteen years of almost ends in a very large yes.",
+    "Good things come to those who steam their curtains first."
+  ];
+  if (fortuneSticksBtn && fortuneResult) {
+    fortuneSticksBtn.addEventListener("click", function () {
+      fortuneSticksBtn.classList.remove("shaking");
+      void fortuneSticksBtn.offsetWidth;
+      fortuneSticksBtn.classList.add("shaking");
+      fortuneResult.hidden = false;
+      fortuneResult.textContent = fortunes[Math.floor(Math.random() * fortunes.length)];
+    });
+  }
+
+  /* Egg 16: red seal stamp on Betty's B+B History page -> stamps a little blessing. */
+  var sealStampBtn = document.getElementById("sealStampBtn");
+  var sealStampResult = document.getElementById("sealStampResult");
+  var sealBlessings = [
+    "approved: forever",
+    "stamped with luck",
+    "officially meant to be",
+    "chop of good fortune",
+    "sealed, 13 years in the making"
+  ];
+  if (sealStampBtn && sealStampResult) {
+    sealStampBtn.addEventListener("click", function () {
+      sealStampBtn.classList.remove("stamped");
+      void sealStampBtn.offsetWidth;
+      sealStampBtn.classList.add("stamped");
+      sealStampResult.hidden = false;
+      sealStampResult.textContent = sealBlessings[Math.floor(Math.random() * sealBlessings.length)];
+    });
+  }
+
+  /* Rankings page: Food/People tab toggle. */
+  var rankingsTabFood = document.getElementById("rankingsTabFood");
+  var rankingsTabPeople = document.getElementById("rankingsTabPeople");
+  var rankingsFoodPanel = document.getElementById("rankingsFoodPanel");
+  var rankingsPeoplePanel = document.getElementById("rankingsPeoplePanel");
+  if (rankingsTabFood && rankingsTabPeople) {
+    var rankingsTabs = [rankingsTabFood, rankingsTabPeople];
+    rankingsTabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var showFood = btn === rankingsTabFood;
+        rankingsTabFood.classList.toggle("active", showFood);
+        rankingsTabFood.setAttribute("aria-selected", showFood ? "true" : "false");
+        rankingsTabPeople.classList.toggle("active", !showFood);
+        rankingsTabPeople.setAttribute("aria-selected", !showFood ? "true" : "false");
+        rankingsFoodPanel.hidden = !showFood;
+        rankingsPeoplePanel.hidden = showFood;
+      });
+    });
+  }
+
+  /* Egg 17: click the Rankings trophy for a random judge's remark. */
+  var trophyClickBtn = document.getElementById("trophyClickBtn");
+  var trophyResult = document.getElementById("trophyResult");
+  var trophyRemarks = [
+    "The judges' decision is final and also made up on the spot.",
+    "Honorable mention to everyone who disagrees with this list.",
+    "A controversial pick, but Carter's website, Carter's rules.",
+    "Rankings subject to change after the next good meal.",
+    "This trophy has been awarded with zero conflicts of interest."
+  ];
+  if (trophyClickBtn && trophyResult) {
+    trophyClickBtn.addEventListener("click", function () {
+      trophyClickBtn.classList.remove("spin");
+      void trophyClickBtn.offsetWidth;
+      trophyClickBtn.classList.add("spin");
+      trophyResult.hidden = false;
+      trophyResult.textContent = trophyRemarks[Math.floor(Math.random() * trophyRemarks.length)];
+    });
+  }
+
+  /* Egg 18: Sound the Fanfare -> confetti burst on the Rankings page. */
+  var fanfareBtn = document.getElementById("fanfareBtn");
+  if (fanfareBtn) {
+    fanfareBtn.addEventListener("click", function () {
+      fanfareBtn.classList.remove("popped");
+      void fanfareBtn.offsetWidth;
+      fanfareBtn.classList.add("popped");
+      launchConfetti(2500);
+    });
+  }
+
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
   var dateIdeasCluePopup = document.getElementById("dateIdeasCluePopup");
@@ -1232,7 +1326,7 @@
     var text = el.textContent;
     el.textContent = "";
     var i = 0;
-    text.split("").forEach(function (ch) {
+    Array.from(text).forEach(function (ch) {
       if (ch === " ") {
         el.appendChild(document.createTextNode(" "));
         return;

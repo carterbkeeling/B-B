@@ -6,6 +6,13 @@
 <title>B+B's Umerica Adventure 2026</title>
 <meta name="description" content="A chaotic zine-style countdown to Betty's Shanghai-to-Las-Vegas adventure, starting November 1, 2026.">
 <link rel="stylesheet" href="styles.css">
+<!-- Deliberate exceptions to the site's "no external fonts" rule: a
+     calligraphy font for Betty's B+B History and a bold condensed
+     "countdown show" font for the Rankings page. Both fall back to a
+     site-native stack if the request ever fails. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -49,15 +56,23 @@
     <ul>
       <li><button class="toc-btn" data-target="home" aria-current="page">01. COUNTDOWN</button></li>
       <li><button class="toc-btn" data-target="history-of-us">02. B+B HISTORY</button></li>
-      <li><button class="toc-btn" data-target="itinerary">03. ITINERARY</button></li>
-      <li><button class="toc-btn" data-target="date-ideas">04. DATE IDEAS</button></li>
-      <li><button class="toc-btn" data-target="prep-guide">05. PREP GUIDE</button></li>
-      <li><button class="toc-btn" data-target="todo">06. CARTER'S TO-DO</button></li>
-      <li><button class="toc-btn" data-target="vegas-history">07. HISTORY OF VEGAS</button></li>
+      <li><button class="toc-btn" data-target="betty-history">03. BETTY'S B+B HISTORY</button></li>
+      <li><button class="toc-btn" data-target="itinerary">04. ITINERARY</button></li>
+      <li><button class="toc-btn" data-target="date-ideas">05. DATE IDEAS</button></li>
+      <li><button class="toc-btn" data-target="prep-guide">06. PREP GUIDE</button></li>
+      <li><button class="toc-btn" data-target="todo">07. CARTER'S TO-DO</button></li>
+      <li><button class="toc-btn" data-target="vegas-history">08. HISTORY OF VEGAS</button></li>
       <!-- Secret 7th tab — hidden until the Konami code is entered. See script.js -->
       <li id="secretTocItem" hidden><button class="toc-btn secret-toc-btn" data-target="secret">BONUS BANANA ROOM</button></li>
       <!-- The Diner — hidden until the History of Vegas quiz is aced. See script.js -->
       <li id="dinerTocItem" hidden><button class="toc-btn diner-toc-btn" data-target="diner">THE DINER</button></li>
+    </ul>
+  </nav>
+
+  <nav class="zine-toc zine-toc-2026" aria-label="2026 Trip sections">
+    <p class="toc-label">🏆 2026 TRIP</p>
+    <ul>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="rankings">RANKINGS</button></li>
     </ul>
   </nav>
 </header>
@@ -263,10 +278,136 @@
 </section>
 
 <!-- ============================================================
-     SECTION 3: ITINERARY
+     SECTION 3: BETTY'S B+B HISTORY (Chinese-decorative retelling)
+     ============================================================ -->
+<section id="betty-history" class="page pattern-cloud" aria-labelledby="betty-history-heading">
+
+  <div class="lantern-row" aria-hidden="true">
+    <span class="lantern"></span>
+    <span class="lantern"></span>
+    <span class="lantern"></span>
+    <span class="lantern"></span>
+  </div>
+
+  <h2 id="betty-history-heading" class="section-title letters">囍 Betty &amp; Carter's Chronicle 囍</h2>
+  <p class="section-kicker">The same true story, retold in red and gold for luck</p>
+
+  <!-- Marquee ticker: auspicious phrases -->
+  <div class="ticker ticker-china" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">缘分 FATE BROUGHT YOU BACK &nbsp;•&nbsp; 囍 DOUBLE HAPPINESS &nbsp;•&nbsp; 福 GOOD FORTUNE &nbsp;•&nbsp; 爱 LOVE &nbsp;•&nbsp; 吉祥如意 MAY ALL YOUR WISHES COME TRUE &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">缘分 FATE BROUGHT YOU BACK &nbsp;•&nbsp; 囍 DOUBLE HAPPINESS &nbsp;•&nbsp; 福 GOOD FORTUNE &nbsp;•&nbsp; 爱 LOVE &nbsp;•&nbsp; 吉祥如意 MAY ALL YOUR WISHES COME TRUE &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="china-scroll-intro">
+    <p class="china-scroll-label">缘分卷 &middot; The Scroll of Fate</p>
+    <p>Thirteen years, two long silences, and one very stubborn thread of fate. Here is the same true chronicle from "02. B+B History" — retold chapter by chapter, dressed in red and gold for luck.</p>
+  </div>
+
+  <!-- PLACEHOLDER: replace this div with a real <img> when you have a photo for this spot -->
+  <div class="china-photo-slot" aria-hidden="true">
+    <span class="china-photo-slot-icon">📷</span>
+    <span class="china-photo-slot-label">Add a Photo</span>
+  </div>
+
+  <ol class="china-timeline">
+
+    <li class="china-entry">
+      <div class="china-year-badge">2013<br><small>🐍 Snake</small></div>
+      <div class="china-scroll-card">
+        <p class="china-chapter-label">Chapter One &middot; 相遇 (Xiāngyù — "The Encounter")</p>
+        <h3>First Contact</h3>
+        <p>Betty and Carter crossed paths for the first time on a college Facebook page. He talked her ear off about Japanese psychedelia and sad British bands; she talked circles around everyone with her bold, funny way of putting things. Something sparked fast — but both called it "just friends" and left it there.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2016<br><small>🐒 Monkey</small></div>
+      <div class="china-envelope-card">
+        <p class="china-envelope-seal">Chapter Two &middot; 红包 (Campus Gossip)</p>
+        <h3>A Kiss, and a Quiet Retreat</h3>
+        <p>A makeout session finally happened. It didn't untangle anything — if anything it tangled things worse — so they shook hands on staying "just friends," again.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2018<br><small>🐶 Dog</small></div>
+      <div class="china-plaque-card">
+        <p class="china-plaque-eyebrow">Chapter Three &middot; 匾额 (A Solemn Record)</p>
+        <h3>The Long Goodbye</h3>
+        <p>Distance grew. A strange, half-joking text about vape smoke through the nose turned out to be the last real exchange for seven years. Neither one planned it that way.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2025<br><small>🐍 Snake</small></div>
+      <div class="china-scroll-card">
+        <p class="china-chapter-label">Chapter Four &middot; 重逢 (Chóngféng — "Reunion")</p>
+        <h3>Hey, How've You Been?</h3>
+        <p>Seven years on, Betty wished Carter a happy 30th birthday out of nowhere. One call turned into four straight hours on the phone — him sweating in a treehouse hotel room, her thoroughly, gloriously high. Fittingly, it was a Snake year again: the same sign that brought them together once brought them back a second time.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2026<br><small>🐴 Horse</small></div>
+      <div class="china-scroll-card">
+        <p class="china-chapter-label">Chapter Five &middot; 预兆 (Yùzhào — "The Omen")</p>
+        <h3>A Premonition</h3>
+        <p>Another stretch of silence, then another coincidence: Carter spotted, via Instagram, that Betty would be in San Diego the same week he would. He asked to meet up. When she mentioned a Rosalía concert, something in his chest changed keys entirely.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2026<br><small>🐴 Horse</small></div>
+      <div class="china-scroll-card">
+        <p class="china-chapter-label">Chapter Six &middot; 心动 (Xīndòng — "The Heart Moves")</p>
+        <h3>Love Crashes to Earth</h3>
+        <p>They spent the Fourth of July together in San Diego, and eight years of distance evaporated in an afternoon. Beach talk, a Rosalía show, dancing shoulder to shoulder in the crowd — by the next morning, spent with his family, Carter already knew he wanted her in his life for good.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2026<br><small>至今 Ongoing</small></div>
+      <div class="china-scroll-card china-scroll-card-final">
+        <p class="china-chapter-label">Final Chapter &middot; 永远 (Yǒngyuǎn — "Forever")</p>
+        <h3>Moving In</h3>
+        <p>The rest is still unfolding, and it still feels unbelievable. Thousands of texts, hundreds of calls, a mountain of photos later — Carter just wants Betty, for as long as she'll have him. I love you so much, Betty.</p>
+      </div>
+    </li>
+
+  </ol>
+
+  <!-- PLACEHOLDER: replace this div with a real <img> when you have a photo for this spot -->
+  <div class="china-photo-slot" aria-hidden="true">
+    <span class="china-photo-slot-icon">📷</span>
+    <span class="china-photo-slot-label">Add a Photo</span>
+  </div>
+
+  <!-- Easter egg: Fortune Sticks — shake for a random omen -->
+  <div class="fortune-sticks">
+    <h3 class="fortune-sticks-title">求签 &middot; Shake the Fortune Sticks</h3>
+    <p class="fortune-sticks-hint">One good shake for a little omen</p>
+    <button type="button" id="fortuneSticksBtn" class="fortune-sticks-btn" aria-label="Shake the fortune sticks">🥢🥢🥢</button>
+    <p class="fortune-result" id="fortuneResult" hidden></p>
+  </div>
+
+  <!-- Easter egg: red seal stamp that "chops" the page with a little blessing -->
+  <div class="seal-stamp-wrap">
+    <button type="button" id="sealStampBtn" class="seal-stamp-btn" aria-label="Press the seal stamp">印</button>
+    <p class="seal-stamp-hint">press the seal</p>
+    <p class="seal-stamp-result" id="sealStampResult" hidden></p>
+  </div>
+
+  <div class="blinkie blinkie-china blink" role="status" aria-label="Double happiness"><span>囍</span><span>DOUBLE HAPPINESS</span></div>
+
+</section>
+
+<!-- ============================================================
+     SECTION 4: ITINERARY
      ============================================================ -->
 <section id="itinerary" class="page pattern-dots" aria-labelledby="itinerary-heading">
-  <h2 id="itinerary-heading" class="section-title letters">03. ITINERARY</h2>
+  <h2 id="itinerary-heading" class="section-title letters">04. ITINERARY</h2>
   <p class="section-kicker">A rough outline of what to do and where to go and who to see!</p>
 
   <!-- Marquee ticker #2: "coming up next" -->
@@ -376,10 +517,10 @@
 </section>
 
 <!-- ============================================================
-     SECTION 4: DATE IDEAS
+     SECTION 5: DATE IDEAS
      ============================================================ -->
 <section id="date-ideas" class="page pattern-hearts" aria-labelledby="date-ideas-heading">
-  <h2 id="date-ideas-heading" class="section-title letters">04. DATE IDEAS</h2>
+  <h2 id="date-ideas-heading" class="section-title letters">05. DATE IDEAS</h2>
   <p class="section-kicker">A live list of things to do whilst together in Las Vegas</p>
 
   <!-- Easter egg: click the fishbowl to pull out a random date idea -->
@@ -558,10 +699,10 @@
 </section>
 
 <!-- ============================================================
-     SECTION 5: PREP GUIDE FOR BETTY
+     SECTION 6: PREP GUIDE FOR BETTY
      ============================================================ -->
 <section id="prep-guide" class="page pattern-check" aria-labelledby="prep-heading">
-  <h2 id="prep-heading" class="section-title letters">05. PREP GUIDE FOR BETTY</h2>
+  <h2 id="prep-heading" class="section-title letters">06. PREP GUIDE FOR BETTY</h2>
   <p class="section-kicker">Everything you need to be ready for living La Vida Las Vegas</p>
 
   <div class="prep-grid">
@@ -652,10 +793,10 @@
 </section>
 
 <!-- ============================================================
-     SECTION 6: CARTER'S TO-DO LIST
+     SECTION 7: CARTER'S TO-DO LIST
      ============================================================ -->
 <section id="todo" class="page pattern-paper" aria-labelledby="todo-heading">
-  <h2 id="todo-heading" class="section-title letters">06. CARTER'S TO-DO LIST</h2>
+  <h2 id="todo-heading" class="section-title letters">07. CARTER'S TO-DO LIST</h2>
   <p class="section-kicker">A working list of everything Carter needs to get done before Betty's arrival</p>
 
   <div class="polaroid tilt-r todo-photo">
@@ -703,10 +844,10 @@
 </section>
 
 <!-- ============================================================
-     SECTION 7: HISTORY OF LAS VEGAS
+     SECTION 8: HISTORY OF LAS VEGAS
      ============================================================ -->
 <section id="vegas-history" class="page pattern-stars" aria-labelledby="vegas-history-heading">
-  <h2 id="vegas-history-heading" class="section-title letters">07. HISTORY OF LAS VEGAS</h2>
+  <h2 id="vegas-history-heading" class="section-title letters">08. HISTORY OF LAS VEGAS</h2>
   <p class="section-kicker">A mostly AI-generated history of Las Vegas with a Very Special Pop Quiz to test ur knowledge</p>
 
   <!-- Marquee ticker #3: did-you-know facts -->
@@ -825,6 +966,79 @@
       <p class="quiz-reward-text">You unlocked a secret room. Please take a step into <strong>THE DINER</strong>.</p>
       <button type="button" class="quiz-reward-btn" id="vegasQuizRewardBtn">Enter The Diner &rarr;</button>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RANKINGS (2026 Trip section) — awards-show countdown page
+     ============================================================ -->
+<section id="rankings" class="page pattern-spotlight" aria-labelledby="rankings-heading">
+  <h2 id="rankings-heading" class="section-title letters">🏆 Rankings from the 2026 Umerica Trip 🏆</h2>
+  <p class="section-kicker">The definitive, highly scientific, occasionally biased countdown</p>
+
+  <div class="ticker ticker-award" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">AND THE AWARD GOES TO... &nbsp;•&nbsp; BEST SUPPORTING SNACK &nbsp;•&nbsp; MOST VALUABLE PERSON &nbsp;•&nbsp; JUDGES' DECISION IS FINAL &nbsp;•&nbsp; NO TAKEBACKS &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">AND THE AWARD GOES TO... &nbsp;•&nbsp; BEST SUPPORTING SNACK &nbsp;•&nbsp; MOST VALUABLE PERSON &nbsp;•&nbsp; JUDGES' DECISION IS FINAL &nbsp;•&nbsp; NO TAKEBACKS &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-award blink" role="status" aria-label="Champion"><span>🏆</span><span>CHAMPION</span></div>
+
+  <div class="rankings-tabs" role="tablist">
+    <button type="button" class="rankings-tab-btn active" id="rankingsTabFood" role="tab" aria-selected="true" data-panel="rankingsFoodPanel">🍔 FOOD RANKINGS</button>
+    <button type="button" class="rankings-tab-btn" id="rankingsTabPeople" role="tab" aria-selected="false" data-panel="rankingsPeoplePanel">👥 PEOPLE RANKINGS</button>
+  </div>
+
+  <div class="rankings-panel" id="rankingsFoodPanel">
+    <!-- PLACEHOLDER: send Claude the real Food Rankings list to replace these 10 entries -->
+    <ol class="rankings-list">
+      <li class="rankings-item"><span class="rankings-rank">🥇</span><div class="rankings-body"><p class="rankings-name">[TBD: Carter's #1 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥈</span><div class="rankings-body"><p class="rankings-name">[TBD: #2 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥉</span><div class="rankings-body"><p class="rankings-name">[TBD: #3 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">4</span><div class="rankings-body"><p class="rankings-name">[TBD: #4 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">5</span><div class="rankings-body"><p class="rankings-name">[TBD: #5 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">6</span><div class="rankings-body"><p class="rankings-name">[TBD: #6 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">7</span><div class="rankings-body"><p class="rankings-name">[TBD: #7 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">8</span><div class="rankings-body"><p class="rankings-name">[TBD: #8 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+    </ol>
+    <!-- PLACEHOLDER: swap this div for a real photo of the #1 food pick -->
+    <div class="rankings-photo-slot" aria-hidden="true">
+      <span class="rankings-photo-slot-icon">📷</span>
+      <span class="rankings-photo-slot-label">Add a Photo of #1</span>
+    </div>
+  </div>
+
+  <div class="rankings-panel" id="rankingsPeoplePanel" hidden>
+    <!-- PLACEHOLDER: send Claude the real People Rankings list to replace these 10 entries -->
+    <ol class="rankings-list">
+      <li class="rankings-item"><span class="rankings-rank">🥇</span><div class="rankings-body"><p class="rankings-name">[TBD: Carter's #1 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥈</span><div class="rankings-body"><p class="rankings-name">[TBD: #2 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥉</span><div class="rankings-body"><p class="rankings-name">[TBD: #3 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">4</span><div class="rankings-body"><p class="rankings-name">[TBD: #4 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">5</span><div class="rankings-body"><p class="rankings-name">[TBD: #5 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">6</span><div class="rankings-body"><p class="rankings-name">[TBD: #6 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">7</span><div class="rankings-body"><p class="rankings-name">[TBD: #7 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">8</span><div class="rankings-body"><p class="rankings-name">[TBD: #8 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+    </ol>
+    <!-- PLACEHOLDER: swap this div for a real photo of the #1 person pick -->
+    <div class="rankings-photo-slot" aria-hidden="true">
+      <span class="rankings-photo-slot-icon">📷</span>
+      <span class="rankings-photo-slot-label">Add a Photo of #1</span>
+    </div>
+  </div>
+
+  <!-- Easter egg: click the trophy for a random judge's remark -->
+  <button type="button" class="trophy-click" id="trophyClickBtn" aria-label="Click the trophy">🏆</button>
+  <p class="trophy-result" id="trophyResult" hidden></p>
+
+  <!-- Easter egg: Sound the Fanfare -> confetti burst -->
+  <div class="fanfare-wrap">
+    <button type="button" class="fanfare-btn" id="fanfareBtn">📯 Sound the Fanfare</button>
   </div>
 </section>
 
