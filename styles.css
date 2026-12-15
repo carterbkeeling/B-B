@@ -4,9 +4,10 @@
    Only system fonts are used so this works fully offline, with a few
    deliberate exceptions: Betty's B+B History (Ma Shan Zheng calligraphy),
    Rankings (Bebas Neue condensed display), Memories (Caveat handwriting),
-   and Photo Album (Permanent Marker sticker/label lettering) each load
-   one Google Font for their own display type, all with a site-native
-   fallback if the request ever fails.
+   Photo Album (Permanent Marker sticker/label lettering), and Shanghai
+   Planning (Special Elite typewriter) each load one Google Font for
+   their own display type, all with a site-native fallback if the
+   request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -62,6 +63,16 @@
   --kraft-darker:   #5f4729;
   --scrap-cream:    #fff9ef;
   --scrap-ink:      #3a2a1f;
+
+  /* Shanghai Planning page only */
+  --font-stamp:        "Special Elite", var(--font-zine);
+  --passport-cream:    #ece3cf;
+  --passport-cream-dark: #ddd0ac;
+  --passport-red:      #b8302f;
+  --passport-red-dark: #8a211f;
+  --passport-blue:     #1f4e8a;
+  --passport-blue-dark:#15355c;
+  --passport-ink:      #2a2318;
 }
 
 /* ---------------------------------------------------------------------
@@ -1566,6 +1577,185 @@ main{ display: block; }
   cursor: pointer;
 }
 .photo-lightbox-counter{ font-family: var(--font-zine); color: var(--scrap-cream); font-size: .8rem; }
+
+/* ---------------------------------------------------------------------
+   8E. SHANGHAI PLANNING (passport/customs checklist page)
+   --------------------------------------------------------------------- */
+#shanghai{ position: relative; }
+.pattern-passport{
+  background-color: var(--passport-cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(42,35,24,.045) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at top 34px left 34px, transparent 0 44px, rgba(184,48,47,.5) 44px 48px, transparent 48px 100%),
+    radial-gradient(circle at bottom 40px right 40px, transparent 0 40px, rgba(31,78,138,.5) 40px 44px, transparent 44px 100%),
+    radial-gradient(circle at top 34px right 70px, transparent 0 22px, rgba(184,48,47,.35) 22px 25px, transparent 25px 100%);
+  color: var(--passport-ink);
+}
+#shanghai .section-title{
+  font-family: var(--font-stamp);
+  font-weight: 400;
+  background: var(--passport-cream-dark);
+  color: var(--passport-red);
+  box-shadow: 5px 5px 0 var(--passport-ink);
+}
+#shanghai .section-kicker{ color: var(--passport-blue-dark); font-family: var(--font-zine); }
+
+.ticker-passport{ background: var(--passport-blue-dark); border: 2px solid var(--passport-cream); }
+.ticker-passport .ticker-content{ color: var(--passport-cream); font-family: var(--font-stamp); font-size: .85rem; letter-spacing: .02em; }
+
+.blinkie-passport{ background: linear-gradient(180deg, var(--passport-red), var(--passport-red-dark)); margin: 10px auto 30px; }
+
+.shanghai-intro{
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin: 28px 0;
+}
+.shanghai-passport-card{
+  flex: 1 1 280px;
+  max-width: 360px;
+  background: var(--passport-cream-dark);
+  border: 3px solid var(--passport-ink);
+  box-shadow: 6px 6px 0 var(--passport-blue);
+  padding: 18px 20px;
+  font-family: var(--font-stamp);
+}
+.shanghai-passport-row{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--passport-ink);
+  font-size: .82rem;
+}
+.shanghai-passport-row:last-child{ border-bottom: none; }
+.shanghai-passport-label{ opacity: .7; letter-spacing: .06em; }
+.shanghai-passport-value{ font-weight: 400; color: var(--passport-red); text-align: right; }
+
+.shanghai-photo-slot{
+  flex: 1 1 200px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 16px;
+  border: 3px dashed var(--passport-blue);
+  color: var(--passport-blue-dark);
+  font-family: var(--font-zine);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-align: center;
+}
+.shanghai-photo-slot-icon{ font-size: 1.8rem; }
+
+.shanghai-categories{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+.shanghai-category{
+  background: #fff;
+  border: 3px solid var(--passport-ink);
+  box-shadow: 5px 5px 0 var(--passport-cream-dark);
+  padding: 16px 18px;
+}
+.shanghai-category-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--passport-ink);
+  padding-bottom: 8px;
+}
+.shanghai-category-head h3{ margin: 0; font-size: 1.05rem; font-family: var(--font-stamp); font-weight: 400; color: var(--passport-red); }
+.shanghai-category-progress{ font-family: var(--font-zine); font-size: .72rem; color: var(--passport-blue-dark); white-space: nowrap; }
+.shanghai-checklist{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.shanghai-checklist li{ font-size: .86rem; }
+.shanghai-checklist label{ display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.shanghai-checklist input[type="checkbox"]{ width: 17px; height: 17px; accent-color: var(--passport-red); flex-shrink: 0; }
+.shanghai-checklist li:has(input:checked){ text-decoration: line-through; opacity: .55; }
+
+.shanghai-overall-progress{
+  margin: 10px auto 30px;
+  max-width: 420px;
+  text-align: center;
+  font-family: var(--font-stamp);
+  font-size: 1.1rem;
+  background: var(--passport-cream-dark);
+  color: var(--passport-ink);
+  padding: 10px 16px;
+  border: 2px solid var(--passport-ink);
+  transform: rotate(-1deg);
+}
+.shanghai-overall-progress.all-done{
+  background: var(--passport-red);
+  color: var(--passport-cream);
+  animation: pulseHere 1s ease-in-out infinite;
+}
+
+.shanghai-stamp-wrap{ text-align: center; margin: 30px 0; }
+.shanghai-stamp-btn{
+  font-family: var(--font-stamp);
+  font-size: 1.1rem;
+  background: var(--passport-cream-dark);
+  color: var(--passport-red);
+  border: 3px solid var(--passport-red);
+  padding: 12px 22px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--passport-ink);
+  transition: transform .15s ease;
+}
+.shanghai-stamp-btn:hover{ transform: scale(1.04); }
+.shanghai-stamp-btn.stamped{ animation: shanghaiStamp .35s ease; }
+@keyframes shanghaiStamp{
+  0%{ transform: scale(1.5) rotate(-10deg); opacity: .4; }
+  100%{ transform: scale(1) rotate(0); opacity: 1; }
+}
+.shanghai-stamp-hint{ font-family: var(--font-zine); font-size: .72rem; color: var(--passport-blue-dark); opacity: .85; margin: 8px 0 0; }
+.shanghai-stamp-result{
+  margin: 10px auto 0;
+  max-width: 360px;
+  font-family: var(--font-stamp);
+  font-size: .95rem;
+  color: var(--passport-ink);
+}
+
+.shanghai-suitcase-wrap{ text-align: center; margin: 10px 0 30px; }
+.shanghai-suitcase-btn{
+  display: block;
+  margin: 0 auto;
+  font-size: 2.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.shanghai-suitcase-btn:hover{ transform: scale(1.1) rotate(-4deg); }
+.shanghai-suitcase-btn.packed{ animation: shanghaiSuitcaseShake .4s ease; }
+@keyframes shanghaiSuitcaseShake{
+  0%,100%{ transform: rotate(0); }
+  25%{ transform: rotate(-8deg); }
+  75%{ transform: rotate(8deg); }
+}
+.shanghai-suitcase-result{
+  margin: 10px auto 0;
+  max-width: 360px;
+  font-family: var(--font-zine);
+  font-size: .85rem;
+  color: var(--passport-ink);
+}
+
+@media (max-width: 640px){
+  .shanghai-intro{ flex-direction: column; align-items: stretch; }
+  .shanghai-passport-card, .shanghai-photo-slot{ max-width: none; }
+}
 
 /* ---------------------------------------------------------------------
    9. PREP GUIDE

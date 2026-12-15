@@ -1058,6 +1058,121 @@
     });
   }
 
+  /* -------------------------------------------------------------------
+     Shanghai Planning: a categorized to-do checklist (same localStorage
+     pattern as the Carter's To-Do page, but grouped into sections with
+     their own sub-progress counters). PLACEHOLDER: every item is [TBD]
+     until Carter sends his real Shanghai-move list.
+     ------------------------------------------------------------------- */
+  var SHANGHAI_STORAGE_KEY = "bb-umerica-shanghai-state-v1";
+  var shanghaiInputs = document.querySelectorAll("#shanghaiCategories input[type=checkbox]");
+  var shanghaiOverallProgress = document.getElementById("shanghaiOverallProgress");
+
+  function loadShanghaiState() {
+    try {
+      var raw = localStorage.getItem(SHANGHAI_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveShanghaiState(state) {
+    try {
+      localStorage.setItem(SHANGHAI_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      /* localStorage unavailable (private mode etc.) -- fail silently */
+    }
+  }
+
+  function refreshShanghaiProgress() {
+    if (!shanghaiInputs.length) return;
+    var totalAll = shanghaiInputs.length;
+    var doneAll = 0;
+    var byCategory = {};
+    shanghaiInputs.forEach(function (input) {
+      var cat = input.dataset.category;
+      if (!byCategory[cat]) byCategory[cat] = { done: 0, total: 0 };
+      byCategory[cat].total++;
+      if (input.checked) {
+        byCategory[cat].done++;
+        doneAll++;
+      }
+    });
+    Object.keys(byCategory).forEach(function (cat) {
+      var el = document.querySelector('[data-progress-for="' + cat + '"]');
+      if (el) el.textContent = byCategory[cat].done + " / " + byCategory[cat].total;
+    });
+    shanghaiOverallProgress.textContent = doneAll + " / " + totalAll + " done - " +
+      (doneAll === totalAll ? "READY TO BOARD. probably. maybe pack first." : "the move is getting real");
+    shanghaiOverallProgress.classList.toggle("all-done", doneAll === totalAll && totalAll > 0);
+    if (doneAll === totalAll && totalAll > 0) {
+      launchConfetti(2500);
+    }
+  }
+
+  (function initShanghaiChecklist() {
+    if (!shanghaiInputs.length) return;
+    var state = loadShanghaiState();
+    shanghaiInputs.forEach(function (input) {
+      var id = input.dataset.id;
+      if (state[id]) input.checked = true;
+      input.addEventListener("change", function () {
+        var s = loadShanghaiState();
+        s[id] = input.checked;
+        saveShanghaiState(s);
+        refreshShanghaiProgress();
+      });
+    });
+    refreshShanghaiProgress();
+  })();
+
+  /* Egg 21: stamp the passport for a random customs-style remark. */
+  var shanghaiStampBtn = document.getElementById("shanghaiStampBtn");
+  var shanghaiStampResult = document.getElementById("shanghaiStampResult");
+  var shanghaiStamps = [
+    "APPROVED FOR ADVENTURE. Welcome aboard.",
+    "ENTRY GRANTED. Declared: zero chill, maximum excitement.",
+    "VISA STATUS: VIBES ARE IMMACULATE.",
+    "STAMPED. No turning back now.",
+    "CUSTOMS NOTE: bringing one (1) black cat's worth of anxiety.",
+    "WELCOME TO SHANGHAI. Please remain seated until the panic has come to a complete stop.",
+    "OFFICIALLY A FOREIGNER NOW. Act accordingly.",
+    "APPROVED. Noodles await on the other side."
+  ];
+  if (shanghaiStampBtn) {
+    shanghaiStampBtn.addEventListener("click", function () {
+      shanghaiStampBtn.classList.remove("stamped");
+      void shanghaiStampBtn.offsetWidth;
+      shanghaiStampBtn.classList.add("stamped");
+      shanghaiStampResult.textContent = shanghaiStamps[Math.floor(Math.random() * shanghaiStamps.length)];
+      shanghaiStampResult.hidden = false;
+    });
+  }
+
+  /* Egg 22: suitcase button packs a random (silly) item. */
+  var shanghaiSuitcaseBtn = document.getElementById("shanghaiSuitcaseBtn");
+  var shanghaiSuitcaseResult = document.getElementById("shanghaiSuitcaseResult");
+  var shanghaiSuitcaseItems = [
+    "A phrasebook you will absolutely never open.",
+    "One (1) jar of peanut butter, because apparently that's a whole thing.",
+    "A photo of the cat, for emotional support.",
+    "Way too many power adapters.",
+    "A single hoodie that will not be warm enough.",
+    "Every USB cable you own, none of which you'll need.",
+    "An empty suitcase pocket specifically reserved for regret.",
+    "Snacks that will not survive the flight."
+  ];
+  if (shanghaiSuitcaseBtn) {
+    shanghaiSuitcaseBtn.addEventListener("click", function () {
+      shanghaiSuitcaseBtn.classList.remove("packed");
+      void shanghaiSuitcaseBtn.offsetWidth;
+      shanghaiSuitcaseBtn.classList.add("packed");
+      shanghaiSuitcaseResult.textContent = "📦 " + shanghaiSuitcaseItems[Math.floor(Math.random() * shanghaiSuitcaseItems.length)];
+      shanghaiSuitcaseResult.hidden = false;
+    });
+  }
+
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
   var dateIdeasCluePopup = document.getElementById("dateIdeasCluePopup");

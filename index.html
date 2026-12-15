@@ -6,13 +6,14 @@
 <title>B+B's Umerica Adventure 2026</title>
 <meta name="description" content="A chaotic zine-style countdown to Betty's Shanghai-to-Las-Vegas adventure, starting November 1, 2026.">
 <link rel="stylesheet" href="styles.css">
-<!-- Deliberate exceptions to the site's "no external fonts" rule: a
-     calligraphy font for Betty's B+B History and a bold condensed
-     "countdown show" font for the Rankings page. Both fall back to a
-     site-native stack if the request ever fails. -->
+<!-- Deliberate exceptions to the site's "no external fonts" rule: Betty's
+     B+B History (calligraphy), Rankings (condensed "countdown show"),
+     Memories (handwriting), Photo Album (sticker/label), and Shanghai
+     Planning (typewriter). All fall back to a site-native stack if the
+     request ever fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -75,6 +76,7 @@
       <li><button class="toc-btn trip2026-toc-btn" data-target="rankings">RANKINGS</button></li>
       <li><button class="toc-btn trip2026-toc-btn" data-target="memories">MEMORIES</button></li>
       <li><button class="toc-btn trip2026-toc-btn" data-target="photo-album">PHOTO ALBUM</button></li>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="shanghai">SHANGHAI PLANNING</button></li>
     </ul>
   </nav>
 </header>
@@ -1260,6 +1262,144 @@
       <button type="button" class="photo-lightbox-next" id="photoLightboxNext" aria-label="Next photo">›</button>
     </div>
     <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close photo" style="position:fixed;top:24px;right:24px;">✕</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SHANGHAI PLANNING (2026 Trip section) — Carter's own move checklist
+     ============================================================ -->
+<section id="shanghai" class="page pattern-passport" aria-labelledby="shanghai-heading">
+  <h2 id="shanghai-heading" class="section-title letters">🛂 Planning for Shanghai 🛂</h2>
+  <p class="section-kicker">Carter's own to-do list before the big move — no relation to Betty's visit, no relation to his sanity</p>
+
+  <div class="ticker ticker-passport" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">NOW PROCESSING &nbsp;•&nbsp; VISA STATUS: PENDING &nbsp;•&nbsp; DEPARTURE DATE: TBD &nbsp;•&nbsp; DECLARING: NOTHING BUT NERVES &nbsp;•&nbsp; 外国人 MODE: LOADING... &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">NOW PROCESSING &nbsp;•&nbsp; VISA STATUS: PENDING &nbsp;•&nbsp; DEPARTURE DATE: TBD &nbsp;•&nbsp; DECLARING: NOTHING BUT NERVES &nbsp;•&nbsp; 外国人 MODE: LOADING... &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-passport blink" role="status" aria-label="Now boarding Shanghai"><span>✈️</span><span>NOW BOARDING: SHANGHAI</span></div>
+
+  <div class="shanghai-intro">
+    <div class="shanghai-passport-card">
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">TYPE</span><span class="shanghai-passport-value">ONE-WAY</span></p>
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">DESTINATION</span><span class="shanghai-passport-value">SHANGHAI, CN</span></p>
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">DEPARTS</span><span class="shanghai-passport-value">[TBD: date not yet set]</span></p>
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">STATUS</span><span class="shanghai-passport-value">PLANNING NOT YET STARTED</span></p>
+    </div>
+    <!-- PLACEHOLDER: swap this div for a real photo -->
+    <div class="shanghai-photo-slot" aria-hidden="true">
+      <span class="shanghai-photo-slot-icon">📷</span>
+      <span class="shanghai-photo-slot-label">Add a Photo</span>
+    </div>
+  </div>
+
+  <!-- PLACEHOLDER: every checklist item below is [TBD] until Carter sends
+       his real Shanghai-move list. Categories/items can be freely renamed,
+       added to, or removed — the JS just reads whatever data-category
+       groups exist here. -->
+  <div class="shanghai-categories" id="shanghaiCategories">
+
+    <div class="shanghai-category" data-category="visa">
+      <div class="shanghai-category-head">
+        <h3>🛂 Visa &amp; Legal</h3>
+        <span class="shanghai-category-progress" data-progress-for="visa">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-visa-1" data-category="visa"> [TBD: Visa task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-2" data-category="visa"> [TBD: Visa task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-3" data-category="visa"> [TBD: Visa task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-4" data-category="visa"> [TBD: Visa task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-5" data-category="visa"> [TBD: Visa task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="housing">
+      <div class="shanghai-category-head">
+        <h3>🏠 Housing &amp; Lease</h3>
+        <span class="shanghai-category-progress" data-progress-for="housing">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-housing-1" data-category="housing"> [TBD: Housing task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-2" data-category="housing"> [TBD: Housing task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-3" data-category="housing"> [TBD: Housing task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-4" data-category="housing"> [TBD: Housing task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-5" data-category="housing"> [TBD: Housing task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="work">
+      <div class="shanghai-category-head">
+        <h3>💼 Work &amp; Logistics</h3>
+        <span class="shanghai-category-progress" data-progress-for="work">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-work-1" data-category="work"> [TBD: Work task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-2" data-category="work"> [TBD: Work task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-3" data-category="work"> [TBD: Work task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-4" data-category="work"> [TBD: Work task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-5" data-category="work"> [TBD: Work task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="banking">
+      <div class="shanghai-category-head">
+        <h3>💳 Banking &amp; Money</h3>
+        <span class="shanghai-category-progress" data-progress-for="banking">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-banking-1" data-category="banking"> [TBD: Banking task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-2" data-category="banking"> [TBD: Banking task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-3" data-category="banking"> [TBD: Banking task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-4" data-category="banking"> [TBD: Banking task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-5" data-category="banking"> [TBD: Banking task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="language">
+      <div class="shanghai-category-head">
+        <h3>🗣️ Language &amp; Culture</h3>
+        <span class="shanghai-category-progress" data-progress-for="language">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-language-1" data-category="language"> [TBD: Language task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-2" data-category="language"> [TBD: Language task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-3" data-category="language"> [TBD: Language task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-4" data-category="language"> [TBD: Language task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-5" data-category="language"> [TBD: Language task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="shipping">
+      <div class="shanghai-category-head">
+        <h3>📦 Shipping &amp; Packing</h3>
+        <span class="shanghai-category-progress" data-progress-for="shipping">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-shipping-1" data-category="shipping"> [TBD: Shipping task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-2" data-category="shipping"> [TBD: Shipping task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-3" data-category="shipping"> [TBD: Shipping task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-4" data-category="shipping"> [TBD: Shipping task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-5" data-category="shipping"> [TBD: Shipping task #5]</label></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <p class="shanghai-overall-progress" id="shanghaiOverallProgress" aria-live="polite">0 / 30 done - the move is getting real</p>
+
+  <!-- Easter egg: stamp the passport for a random customs-style remark -->
+  <div class="shanghai-stamp-wrap">
+    <button type="button" class="shanghai-stamp-btn" id="shanghaiStampBtn">🔴 STAMP MY PASSPORT</button>
+    <p class="shanghai-stamp-hint">approved for entry, apparently</p>
+    <p class="shanghai-stamp-result" id="shanghaiStampResult" hidden></p>
+  </div>
+
+  <!-- Easter egg: suitcase randomizer -->
+  <div class="shanghai-suitcase-wrap">
+    <button type="button" class="shanghai-suitcase-btn" id="shanghaiSuitcaseBtn" aria-label="Pack a random item">🧳</button>
+    <p class="shanghai-suitcase-result" id="shanghaiSuitcaseResult" hidden></p>
   </div>
 </section>
 
