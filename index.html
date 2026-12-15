@@ -6,12 +6,13 @@
 <title>B+B's Umerica Adventure 2026</title>
 <meta name="description" content="A chaotic zine-style countdown to Betty's Shanghai-to-Las-Vegas adventure, starting November 1, 2026.">
 <link rel="stylesheet" href="styles.css">
-<!-- One intentional exception to the site's "no external fonts" rule, used
-     only on the Betty's B+B History page for its calligraphy-style display
-     font. Falls back to the site's own cursive stack if this fails to load. -->
+<!-- Deliberate exceptions to the site's "no external fonts" rule: a
+     calligraphy font for Betty's B+B History and a bold condensed
+     "countdown show" font for the Rankings page. Both fall back to a
+     site-native stack if the request ever fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -65,6 +66,13 @@
       <li id="secretTocItem" hidden><button class="toc-btn secret-toc-btn" data-target="secret">BONUS BANANA ROOM</button></li>
       <!-- The Diner — hidden until the History of Vegas quiz is aced. See script.js -->
       <li id="dinerTocItem" hidden><button class="toc-btn diner-toc-btn" data-target="diner">THE DINER</button></li>
+    </ul>
+  </nav>
+
+  <nav class="zine-toc zine-toc-2026" aria-label="2026 Trip sections">
+    <p class="toc-label">🏆 2026 TRIP</p>
+    <ul>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="rankings">RANKINGS</button></li>
     </ul>
   </nav>
 </header>
@@ -958,6 +966,79 @@
       <p class="quiz-reward-text">You unlocked a secret room. Please take a step into <strong>THE DINER</strong>.</p>
       <button type="button" class="quiz-reward-btn" id="vegasQuizRewardBtn">Enter The Diner &rarr;</button>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RANKINGS (2026 Trip section) — awards-show countdown page
+     ============================================================ -->
+<section id="rankings" class="page pattern-spotlight" aria-labelledby="rankings-heading">
+  <h2 id="rankings-heading" class="section-title letters">🏆 Rankings from the 2026 Umerica Trip 🏆</h2>
+  <p class="section-kicker">The definitive, highly scientific, occasionally biased countdown</p>
+
+  <div class="ticker ticker-award" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">AND THE AWARD GOES TO... &nbsp;•&nbsp; BEST SUPPORTING SNACK &nbsp;•&nbsp; MOST VALUABLE PERSON &nbsp;•&nbsp; JUDGES' DECISION IS FINAL &nbsp;•&nbsp; NO TAKEBACKS &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">AND THE AWARD GOES TO... &nbsp;•&nbsp; BEST SUPPORTING SNACK &nbsp;•&nbsp; MOST VALUABLE PERSON &nbsp;•&nbsp; JUDGES' DECISION IS FINAL &nbsp;•&nbsp; NO TAKEBACKS &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-award blink" role="status" aria-label="Champion"><span>🏆</span><span>CHAMPION</span></div>
+
+  <div class="rankings-tabs" role="tablist">
+    <button type="button" class="rankings-tab-btn active" id="rankingsTabFood" role="tab" aria-selected="true" data-panel="rankingsFoodPanel">🍔 FOOD RANKINGS</button>
+    <button type="button" class="rankings-tab-btn" id="rankingsTabPeople" role="tab" aria-selected="false" data-panel="rankingsPeoplePanel">👥 PEOPLE RANKINGS</button>
+  </div>
+
+  <div class="rankings-panel" id="rankingsFoodPanel">
+    <!-- PLACEHOLDER: send Claude the real Food Rankings list to replace these 10 entries -->
+    <ol class="rankings-list">
+      <li class="rankings-item"><span class="rankings-rank">🥇</span><div class="rankings-body"><p class="rankings-name">[TBD: Carter's #1 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥈</span><div class="rankings-body"><p class="rankings-name">[TBD: #2 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥉</span><div class="rankings-body"><p class="rankings-name">[TBD: #3 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">4</span><div class="rankings-body"><p class="rankings-name">[TBD: #4 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">5</span><div class="rankings-body"><p class="rankings-name">[TBD: #5 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">6</span><div class="rankings-body"><p class="rankings-name">[TBD: #6 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">7</span><div class="rankings-body"><p class="rankings-name">[TBD: #7 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">8</span><div class="rankings-body"><p class="rankings-name">[TBD: #8 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+    </ol>
+    <!-- PLACEHOLDER: swap this div for a real photo of the #1 food pick -->
+    <div class="rankings-photo-slot" aria-hidden="true">
+      <span class="rankings-photo-slot-icon">📷</span>
+      <span class="rankings-photo-slot-label">Add a Photo of #1</span>
+    </div>
+  </div>
+
+  <div class="rankings-panel" id="rankingsPeoplePanel" hidden>
+    <!-- PLACEHOLDER: send Claude the real People Rankings list to replace these 10 entries -->
+    <ol class="rankings-list">
+      <li class="rankings-item"><span class="rankings-rank">🥇</span><div class="rankings-body"><p class="rankings-name">[TBD: Carter's #1 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥈</span><div class="rankings-body"><p class="rankings-name">[TBD: #2 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">🥉</span><div class="rankings-body"><p class="rankings-name">[TBD: #3 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">4</span><div class="rankings-body"><p class="rankings-name">[TBD: #4 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">5</span><div class="rankings-body"><p class="rankings-name">[TBD: #5 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">6</span><div class="rankings-body"><p class="rankings-name">[TBD: #6 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">7</span><div class="rankings-body"><p class="rankings-name">[TBD: #7 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">8</span><div class="rankings-body"><p class="rankings-name">[TBD: #8 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+      <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
+    </ol>
+    <!-- PLACEHOLDER: swap this div for a real photo of the #1 person pick -->
+    <div class="rankings-photo-slot" aria-hidden="true">
+      <span class="rankings-photo-slot-icon">📷</span>
+      <span class="rankings-photo-slot-label">Add a Photo of #1</span>
+    </div>
+  </div>
+
+  <!-- Easter egg: click the trophy for a random judge's remark -->
+  <button type="button" class="trophy-click" id="trophyClickBtn" aria-label="Click the trophy">🏆</button>
+  <p class="trophy-result" id="trophyResult" hidden></p>
+
+  <!-- Easter egg: Sound the Fanfare -> confetti burst -->
+  <div class="fanfare-wrap">
+    <button type="button" class="fanfare-btn" id="fanfareBtn">📯 Sound the Fanfare</button>
   </div>
 </section>
 
