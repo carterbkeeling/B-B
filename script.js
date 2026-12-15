@@ -923,6 +923,27 @@
     });
   }
 
+  /* Egg 19: Memories page -> pick a random memory from either column. */
+  var randomMemoryBtn = document.getElementById("randomMemoryBtn");
+  var randomMemoryResult = document.getElementById("randomMemoryResult");
+  if (randomMemoryBtn && randomMemoryResult) {
+    randomMemoryBtn.addEventListener("click", function () {
+      var allNames = Array.prototype.slice.call(document.querySelectorAll("#memories .memory-name"));
+      if (!allNames.length) return;
+      var pick = allNames[Math.floor(Math.random() * allNames.length)];
+      randomMemoryResult.hidden = false;
+      randomMemoryResult.textContent = pick.textContent;
+    });
+  }
+
+  /* Egg 20: click the heart pin on the Memories page -> heart rain. */
+  var memoryPinHeart = document.getElementById("memoryPinHeart");
+  if (memoryPinHeart) {
+    memoryPinHeart.addEventListener("click", function () {
+      rainHearts();
+    });
+  }
+
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
   var dateIdeasCluePopup = document.getElementById("dateIdeasCluePopup");

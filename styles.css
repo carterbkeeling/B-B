@@ -1,10 +1,11 @@
 /* =====================================================================
    B+B's Umerica Adventure 2026 — styles.css
    Punk zine / cut-and-paste collage aesthetic, no external font/CDN deps.
-   Only system fonts are used so this works fully offline, with ONE
-   deliberate exception: the Betty's B+B History page loads a single
-   Google Font (Ma Shan Zheng) for its calligraphy display type, with a
-   cursive system-font fallback if that request ever fails.
+   Only system fonts are used so this works fully offline, with a few
+   deliberate exceptions: Betty's B+B History (Ma Shan Zheng calligraphy),
+   Rankings (Bebas Neue condensed display), and Memories (Caveat
+   handwriting) each load one Google Font for their own display type, all
+   with a site-native fallback if the request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -45,6 +46,13 @@
   --award-velvet:   #5a0f1d;
   --award-velvet-dark: #2e0810;
   --award-navy:     #0c0f1f;
+
+  /* Memories page only */
+  --font-journal:   "Caveat", var(--font-hand);
+  --memory-carter:  #3ddcff;
+  --memory-betty:   #ff6fa5;
+  --memory-cream:   #fff7ec;
+  --memory-ink:     #3a2a1f;
 }
 
 /* ---------------------------------------------------------------------
@@ -1228,6 +1236,133 @@ main{ display: block; }
 }
 
 .blinkie-award{ background: linear-gradient(180deg, var(--award-gold), var(--award-gold-dim)); color: var(--award-velvet-dark); text-shadow: none; margin: 10px auto 30px; }
+
+/* ---------------------------------------------------------------------
+   8C. MEMORIES (side-by-side journal page)
+   --------------------------------------------------------------------- */
+#memories{ position: relative; }
+.pattern-sunset{
+  background-color: #2b1a33;
+  background-image: linear-gradient(180deg, #4a2a52 0%, #8a3b5a 35%, #c9633f 70%, #e8954a 100%);
+  color: var(--memory-ink);
+}
+#memories .section-title{
+  font-family: var(--font-journal);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3rem);
+  background: var(--memory-cream);
+  color: var(--memory-ink);
+  box-shadow: 5px 5px 0 var(--memory-betty);
+}
+#memories .section-kicker{ color: var(--memory-cream); font-family: var(--font-hand); }
+
+.ticker-memory{ background: rgba(58,42,31,.55); border: 2px solid var(--memory-cream); }
+.ticker-memory .ticker-content{ color: var(--memory-cream); font-family: var(--font-journal); font-size: 1rem; letter-spacing: .03em; }
+
+.blinkie-memory{ background: linear-gradient(180deg, var(--memory-betty), #d1437d); margin: 10px auto 30px; }
+
+.memory-columns{
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 30px 0;
+}
+.memory-column{
+  flex: 1 1 320px;
+  max-width: 440px;
+  background: var(--memory-cream);
+  border: var(--border-thick);
+  padding: 20px;
+  box-shadow: 7px 7px 0 rgba(0,0,0,.35);
+}
+.memory-column-carter{ border-top: 10px solid var(--memory-carter); }
+.memory-column-betty{ border-top: 10px solid var(--memory-betty); }
+.memory-column h3{
+  font-family: var(--font-journal);
+  font-size: 2rem;
+  margin: 0 0 4px;
+  text-align: center;
+}
+.memory-column-carter h3{ color: #0f7fa8; }
+.memory-column-betty h3{ color: #c43d75; }
+.memory-column-hint{ text-align: center; font-family: var(--font-zine); font-size: .72rem; color: #8a7a6a; margin: 0 0 16px; }
+
+.memory-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.memory-item{
+  background: #fff;
+  border: 2px solid var(--memory-ink);
+  padding: 10px 14px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.2);
+}
+.memory-column-carter .memory-item{ border-left: 5px solid var(--memory-carter); }
+.memory-column-betty .memory-item{ border-left: 5px solid var(--memory-betty); }
+.memory-name{ font-family: var(--font-journal); font-weight: 700; font-size: 1.2rem; margin: 0 0 2px; color: var(--memory-ink); }
+.memory-desc{ font-family: var(--font-body); font-size: .85rem; margin: 0; color: #5a4a3a; }
+
+.memory-photo-slot{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px auto 0;
+  padding: 20px 14px;
+  border: 3px dashed #8a7a6a;
+  color: #8a7a6a;
+  font-family: var(--font-zine);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.memory-photo-slot-icon{ font-size: 1.6rem; }
+@media (max-width: 760px){
+  .memory-columns{ flex-direction: column; align-items: stretch; }
+  .memory-column{ max-width: none; }
+}
+
+.random-memory-wrap{ text-align: center; margin: 30px 0 10px; }
+.random-memory-btn{
+  font-family: var(--font-journal);
+  font-weight: 700;
+  font-size: 1.3rem;
+  background: var(--memory-cream);
+  color: var(--memory-ink);
+  border: 3px solid var(--memory-ink);
+  padding: 12px 22px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--memory-betty);
+  transition: transform .15s ease;
+}
+.random-memory-btn:hover{ transform: scale(1.04); }
+.random-memory-result{
+  margin: 14px auto 20px;
+  max-width: 460px;
+  background: var(--memory-cream);
+  border: 2px dashed var(--memory-ink);
+  padding: 12px 16px;
+  font-family: var(--font-hand);
+  color: var(--memory-ink);
+}
+
+.memory-pin-heart{
+  display: block;
+  margin: 10px auto 30px;
+  font-size: 2.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.memory-pin-heart:hover{ transform: scale(1.2); }
 
 /* ---------------------------------------------------------------------
    9. PREP GUIDE

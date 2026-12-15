@@ -12,7 +12,7 @@
      site-native stack if the request ever fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -73,6 +73,7 @@
     <p class="toc-label">🏆 2026 TRIP</p>
     <ul>
       <li><button class="toc-btn trip2026-toc-btn" data-target="rankings">RANKINGS</button></li>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="memories">MEMORIES</button></li>
     </ul>
   </nav>
 </header>
@@ -1040,6 +1041,74 @@
   <div class="fanfare-wrap">
     <button type="button" class="fanfare-btn" id="fanfareBtn">📯 Sound the Fanfare</button>
   </div>
+</section>
+
+<!-- ============================================================
+     MEMORIES (2026 Trip section) — side-by-side journal page
+     ============================================================ -->
+<section id="memories" class="page pattern-sunset" aria-labelledby="memories-heading">
+  <h2 id="memories-heading" class="section-title letters">📔 Top Memories from the 2026 Umerica Trip 📔</h2>
+  <p class="section-kicker">Two takes on the same trip, written down before we forget</p>
+
+  <div class="ticker ticker-memory" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">MEMORIES MADE &nbsp;•&nbsp; INSIDE JOKES EARNED &nbsp;•&nbsp; ADVENTURE LOGGED &nbsp;•&nbsp; DO IT AGAIN SOMETIME &nbsp;•&nbsp; KEEP THIS ONE FOREVER &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">MEMORIES MADE &nbsp;•&nbsp; INSIDE JOKES EARNED &nbsp;•&nbsp; ADVENTURE LOGGED &nbsp;•&nbsp; DO IT AGAIN SOMETIME &nbsp;•&nbsp; KEEP THIS ONE FOREVER &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-memory blink" role="status" aria-label="Best trip ever"><span>💕</span><span>BEST TRIP EVER</span></div>
+
+  <div class="memory-columns">
+    <div class="memory-column memory-column-carter">
+      <h3>Carter's</h3>
+      <p class="memory-column-hint">[TBD: send Claude Carter's real list]</p>
+      <ol class="memory-list">
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #1]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #2]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #3]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #4]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #5]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #6]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #7]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #8]</p><p class="memory-desc">[short description goes here]</p></li>
+      </ol>
+      <!-- PLACEHOLDER: swap this div for a real photo -->
+      <div class="memory-photo-slot" aria-hidden="true">
+        <span class="memory-photo-slot-icon">📷</span>
+        <span class="memory-photo-slot-label">Add a Photo</span>
+      </div>
+    </div>
+
+    <div class="memory-column memory-column-betty">
+      <h3>Betty's</h3>
+      <p class="memory-column-hint">[TBD: send Claude Betty's real list]</p>
+      <ol class="memory-list">
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #1]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #2]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #3]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #4]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #5]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #6]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #7]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #8]</p><p class="memory-desc">[short description goes here]</p></li>
+      </ol>
+      <!-- PLACEHOLDER: swap this div for a real photo -->
+      <div class="memory-photo-slot" aria-hidden="true">
+        <span class="memory-photo-slot-icon">📷</span>
+        <span class="memory-photo-slot-label">Add a Photo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter egg: pick a random memory from either list -->
+  <div class="random-memory-wrap">
+    <button type="button" class="random-memory-btn" id="randomMemoryBtn">🎲 Remember Something Random</button>
+    <p class="random-memory-result" id="randomMemoryResult" hidden></p>
+  </div>
+
+  <!-- Easter egg: click the heart for a little heart-rain -->
+  <button type="button" class="memory-pin-heart" id="memoryPinHeart" aria-label="Click for a heart rain">💗</button>
 </section>
 
 <!-- ============================================================
