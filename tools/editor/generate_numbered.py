@@ -382,6 +382,7 @@ def main():
         'rankings': {'preset': 'pattern-spotlight'},
         'memories': {'preset': 'pattern-sunset'},
         'photo-album': {'preset': 'pattern-kraft'},
+        'shanghai': {'preset': 'pattern-passport'},
         'itinerary': {'preset': 'pattern-dots'},
         'date-ideas': {'preset': 'pattern-hearts'},
         'prep-guide': {'preset': 'pattern-check'},
