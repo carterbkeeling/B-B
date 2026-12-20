@@ -6,13 +6,15 @@
 <title>B+B's Umerica Adventure 2026</title>
 <meta name="description" content="A chaotic zine-style countdown to Betty's Shanghai-to-Las-Vegas adventure, starting November 1, 2026.">
 <link rel="stylesheet" href="styles.css">
-<!-- Deliberate exceptions to the site's "no external fonts" rule: a
-     calligraphy font for Betty's B+B History and a bold condensed
-     "countdown show" font for the Rankings page. Both fall back to a
-     site-native stack if the request ever fails. -->
+<!-- Deliberate exceptions to the site's "no external fonts" rule: Betty's
+     B+B History (calligraphy), Rankings (condensed "countdown show"),
+     Memories (handwriting), Photo Album (sticker/label), Shanghai
+     Planning (typewriter), and Christmas Mode (festive display script +
+     an elegant serif, swapped in site-wide only while that mode is on).
+     All fall back to a site-native stack if the request ever fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -24,6 +26,125 @@
     <feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="3" seed="7" result="noise"/>
     <feDisplacementMap in="SourceGraphic" in2="noise" scale="9"/>
   </filter>
+</svg>
+
+<!-- ============================================================
+     CHRISTMAS MODE — reusable icon sprite sheet (never rendered
+     directly; each icon below is instanced via <use href="#xmas-*">
+     in the decor layers script.js injects into every page). Toggle
+     the whole theme with the "Christmas Mode" widget in the footer —
+     it flips one "xmas-mode" class on <html> and everything here,
+     the snow confetti, the holiday cursors, and the red/white/green
+     ransom-note glow all key off that same class, so it's fully
+     reversible with no code changes needed.
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="xmas-snowflake" viewBox="0 0 64 64">
+      <g stroke="#cfe9ff" stroke-width="3.5" stroke-linecap="round" fill="none">
+        <line x1="32" y1="6" x2="32" y2="58"/>
+        <line x1="8" y1="19" x2="56" y2="45"/>
+        <line x1="8" y1="45" x2="56" y2="19"/>
+        <line x1="32" y1="16" x2="24" y2="10"/>
+        <line x1="32" y1="16" x2="40" y2="10"/>
+        <line x1="32" y1="48" x2="24" y2="54"/>
+        <line x1="32" y1="48" x2="40" y2="54"/>
+        <line x1="17" y1="24" x2="10" y2="22"/>
+        <line x1="17" y1="24" x2="13" y2="30"/>
+        <line x1="47" y1="40" x2="54" y2="42"/>
+        <line x1="47" y1="40" x2="51" y2="34"/>
+        <line x1="17" y1="40" x2="10" y2="42"/>
+        <line x1="17" y1="40" x2="13" y2="34"/>
+        <line x1="47" y1="24" x2="54" y2="22"/>
+        <line x1="47" y1="24" x2="51" y2="30"/>
+      </g>
+      <circle cx="32" cy="32" r="3" fill="#cfe9ff"/>
+    </symbol>
+    <symbol id="xmas-snowman" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="50" rx="16" ry="13" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="32" cy="31" r="12" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="32" cy="12" r="8" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M24 7 h16 v3 h-16 z M26 3 h12 v5 h-12 z" fill="#1a1a1a"/>
+      <circle cx="28.5" cy="10.5" r="1.4" fill="#1a1a1a"/>
+      <circle cx="35.5" cy="10.5" r="1.4" fill="#1a1a1a"/>
+      <path d="M32 12.5 l5 2 -5 1.5 z" fill="#ff8c00"/>
+      <circle cx="32" cy="27" r="1.4" fill="#1a1a1a"/>
+      <circle cx="32" cy="33" r="1.4" fill="#1a1a1a"/>
+      <circle cx="32" cy="39" r="1.4" fill="#1a1a1a"/>
+      <path d="M20 29 l-9 -5 M44 29 l9 -5" stroke="#7a5230" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 2 q4 -4 6 0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="xmas-gift" viewBox="0 0 64 64">
+      <rect x="10" y="26" width="44" height="30" rx="2" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="10" y="26" width="44" height="9" fill="#8a211f" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="27" y="26" width="10" height="30" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2"/>
+      <rect x="10" y="30" width="44" height="7" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M32 26 C22 10 10 14 18 22 C22 26 28 26 32 26 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.2"/>
+      <path d="M32 26 C42 10 54 14 46 22 C42 26 36 26 32 26 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.2"/>
+      <circle cx="32" cy="25" r="4" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="2"/>
+    </symbol>
+    <symbol id="xmas-tree" viewBox="0 0 64 64">
+      <rect x="27" y="52" width="10" height="8" fill="#7a5230" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M32 6 L46 26 H18 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M32 18 L50 40 H14 Z" fill="#237a3f" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M32 30 L54 54 H10 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M32 2 l2.4 5 -2.4 1.6 -2.4 -1.6 z" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.6"/>
+      <circle cx="26" cy="35" r="2.6" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.3"/>
+      <circle cx="39" cy="30" r="2.6" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.3"/>
+      <circle cx="24" cy="46" r="2.6" fill="#3ddcff" stroke="#1a1a1a" stroke-width="1.3"/>
+      <circle cx="42" cy="47" r="2.6" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="xmas-lights" viewBox="0 0 64 20">
+      <path d="M2 4 Q 10 16 18 4 T 34 4 T 50 4 T 62 4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="2" cy="4" r="3" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="18" cy="4" r="3" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="34" cy="4" r="3" fill="#3ddcff" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="50" cy="4" r="3" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="62" cy="4" r="3" fill="#ff6fa5" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="10" cy="14" r="2.6" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="1.1"/>
+      <circle cx="26" cy="13.5" r="2.6" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.1"/>
+      <circle cx="42" cy="13.5" r="2.6" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.1"/>
+      <circle cx="57" cy="13" r="2.6" fill="#3ddcff" stroke="#1a1a1a" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="xmas-santahat" viewBox="0 0 64 64">
+      <path d="M10 56 C10 30 20 8 40 8 C34 16 46 20 50 32 C54 42 52 50 46 56 Z" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="42" cy="12" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+      <path d="M6 52 Q32 44 50 54 Q50 60 44 60 H12 Q6 60 6 52 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="xmas-mistletoe" viewBox="0 0 64 64">
+      <line x1="32" y1="2" x2="32" y2="16" stroke="#7a5230" stroke-width="3"/>
+      <path d="M32 16 C14 10 6 26 18 34 C26 39 32 32 32 16 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.6"/>
+      <path d="M32 16 C50 10 58 26 46 34 C38 39 32 32 32 16 Z" fill="#2f9651" stroke="#1a1a1a" stroke-width="2.6"/>
+      <circle cx="25" cy="44" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <circle cx="39" cy="44" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <circle cx="32" cy="50" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <path d="M25 2 q7 -6 14 0" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="xmas-stocking" viewBox="0 0 64 64">
+      <path d="M20 4 H40 V32 C40 32 54 34 54 46 C54 56 46 60 36 60 C20 60 12 50 12 38 V4 Z" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="20" y="4" width="20" height="10" rx="2" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M40 46 C46 44 50 48 46 54 C42 58 34 58 32 52 C36 52 40 50 40 46 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+      <circle cx="24" cy="2" r="4" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="xmas-reindeer" viewBox="0 0 64 64">
+      <path d="M14 30 L8 14 L18 20 L22 10 L28 22 Z" fill="none" stroke="#6b4423" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 30 L56 14 L46 20 L42 10 L36 22 Z" fill="none" stroke="#6b4423" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 18 C16 18 14 34 18 44 C21 52 28 56 32 56 C36 56 43 52 46 44 C50 34 48 18 32 18 Z" fill="#a9754f" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="24" cy="36" r="2.4" fill="#1a1a1a"/>
+      <circle cx="40" cy="36" r="2.4" fill="#1a1a1a"/>
+      <circle cx="32" cy="46" r="5.5" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="xmas-doghat" viewBox="0 0 64 64">
+      <path d="M32 20 C48 20 56 34 54 46 C52 58 42 61 32 61 C22 61 12 58 10 46 C8 34 16 20 32 20 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M17 22 C4 20 2 40 12 48 C18 50 22 40 21 30 C20 26 19 23 17 22 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <path d="M47 22 C60 20 62 40 52 48 C46 50 42 40 43 30 C44 26 45 23 47 22 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <path d="M21 44 q11 9 22 0" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="32" cy="50" rx="5" ry="3.6" fill="#1a1a1a"/>
+      <path d="M14 18 C14 4 24 -2 35 5 C30 9 39 11 41 19 C43 27 41 33 34 37 Z" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.3"/>
+      <circle cx="36" cy="6" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M10 16 Q26 8 42 18 Q42 23 36 23 H16 Q10 23 10 16 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.3"/>
+    </symbol>
+  </defs>
 </svg>
 
 <!-- ============================================================
@@ -70,9 +191,12 @@
   </nav>
 
   <nav class="zine-toc zine-toc-2026" aria-label="2026 Trip sections">
-    <p class="toc-label">🏆 2026 TRIP</p>
+    <p class="toc-label">2026 UMERICA TRIP</p>
     <ul>
       <li><button class="toc-btn trip2026-toc-btn" data-target="rankings">RANKINGS</button></li>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="memories">MEMORIES</button></li>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="photo-album">PHOTO ALBUM</button></li>
+      <li><button class="toc-btn trip2026-toc-btn" data-target="shanghai">SHANGHAI PLANNING</button></li>
     </ul>
   </nav>
 </header>
@@ -289,8 +413,7 @@
     <span class="lantern"></span>
   </div>
 
-  <h2 id="betty-history-heading" class="section-title letters">囍 Betty &amp; Carter's Chronicle 囍</h2>
-  <p class="section-kicker">The same true story, retold in red and gold for luck</p>
+  <h2 id="betty-history-heading" class="section-title letters">囍 Betty's B+B History 囍</h2>
 
   <!-- Marquee ticker: auspicious phrases -->
   <div class="ticker ticker-china" aria-hidden="true">
@@ -301,8 +424,8 @@
   </div>
 
   <div class="china-scroll-intro">
-    <p class="china-scroll-label">缘分卷 &middot; The Scroll of Fate</p>
-    <p>Thirteen years, two long silences, and one very stubborn thread of fate. Here is the same true chronicle from "02. B+B History" — retold chapter by chapter, dressed in red and gold for luck.</p>
+    <p class="china-scroll-label">缘分卷 &middot; Betty's Scroll of Fate</p>
+    <p class="china-chapter-label">History of Betty &amp; Carter — Addendum</p>
   </div>
 
   <!-- PLACEHOLDER: replace this div with a real <img> when you have a photo for this spot -->
@@ -316,63 +439,72 @@
     <li class="china-entry">
       <div class="china-year-badge">2013<br><small>🐍 Snake</small></div>
       <div class="china-scroll-card">
-        <p class="china-chapter-label">Chapter One &middot; 相遇 (Xiāngyù — "The Encounter")</p>
-        <h3>First Contact</h3>
-        <p>Betty and Carter crossed paths for the first time on a college Facebook page. He talked her ear off about Japanese psychedelia and sad British bands; she talked circles around everyone with her bold, funny way of putting things. Something sparked fast — but both called it "just friends" and left it there.</p>
+        <h3>Pre-First Contact – Spring 2013</h3>
+        <p>While the first traceable contact was indeed Summer 2013 on Facebook.com, which was fervently beloved by seemingly every early to late millennial, expert historians on the subject of Betty &amp; Carter (namely: Betty &amp; Carter) recall a possibly even earlier encounter during the Quizbowl finals at Canyon Crest Academy sometime in the Spring of 2013, where Carter &amp; Betty’s respective teams played each other in a riveting finale of rapid recall. Betty remembers not contributing much to her team and feeling a degree of imposter syndrome when her coach placed a medal around her neck. Needing distraction, she looked curiously at the opposing team, a seemingly more put together bunch than her rather eclectic team of cardigan-wearing Kanye-chanting fact-knowers. Little did she know, one of these rivals of rote memorization, in less than 6 months’ time, would become someone she would affectionately refer to as a “close friend”, and in 13 years, be someone she would easily want to j chill with forever (despite her extremely convicted and empowering feelings about THE OPPRESSIVE INSTITUTION OF MARRIAGE at the time).</p>
       </div>
     </li>
 
     <li class="china-entry">
-      <div class="china-year-badge">2016<br><small>🐒 Monkey</small></div>
-      <div class="china-envelope-card">
-        <p class="china-envelope-seal">Chapter Two &middot; 红包 (Campus Gossip)</p>
-        <h3>A Kiss, and a Quiet Retreat</h3>
-        <p>A makeout session finally happened. It didn't untangle anything — if anything it tangled things worse — so they shook hands on staying "just friends," again.</p>
+      <div class="china-year-badge">2013<br><small>🐍 Snake</small></div>
+      <div class="china-scroll-card">
+        <h3>First Contact – Summer 2013</h3>
+        <p>While perusing UC Berkeley Class of 2017 Facebook Group in April of 2013, she committed exactly 2 people’s names to memory: Mikaela Rafael, for her exquisite nature pics &amp; hiking ALL of the John Muir trail at the ripe age of 17, and Carter Keeling, for his (what she thought) performative post about Japanese psychedelia and sad British music (the former she knew nothing about and subsequently conducted an educational deep dive on Youtube.com, not that she would give him the satisfaction of knowing this at the time). “It is inconceivable that someone my age can possibly have better musical taste than I!!!”, she thought smugly with a tinge of insecurity.</p>
       </div>
     </li>
 
     <li class="china-entry">
-      <div class="china-year-badge">2018<br><small>🐶 Dog</small></div>
-      <div class="china-plaque-card">
-        <p class="china-plaque-eyebrow">Chapter Three &middot; 匾额 (A Solemn Record)</p>
-        <h3>The Long Goodbye</h3>
-        <p>Distance grew. A strange, half-joking text about vape smoke through the nose turned out to be the last real exchange for seven years. Neither one planned it that way.</p>
+      <div class="china-year-badge">2013<br><small>🐍 Snake</small></div>
+      <div class="china-scroll-card">
+        <h3>“Just Friends” – Fall 2013</h3>
+        <p>Fast forward 4.5 months, her musical arch nemesis ends up cohabiting the same dorm building! Curse thee cosmic gods for what could she have done to have deserved such a thing! Despite her reservations, he quickly broke down her bully exterior with his jolly and sincere pre-Santa but Santa-esque laughter, peculiar observations, and ability to touch/feel/move with the *pulse of the universe* despite the “shit getting real” pressures of college. Soon, they would be blowing bubbles of various circumferences, kicking around a sack of little beads between the classes in which they both took, and unbeknownst to them at the time, coauthoring a lexicon for articulating the vast and often bamboozling world around them that would stick for years to come.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2015<br><small>🐐 Goat</small></div>
+      <div class="china-scroll-card">
+        <h3>Shroomsicles - Spring 2015</h3>
+        <p>Somehow or another, 2C(K)ous became the guru of Carter &amp; Betty’s first-ever psilocybin experience. Betty was excited by the prospect of DRUGS, and also of getting spiritually closer with her pal Cardurrr (even though it was artificially induced). When the day came around, they shared a mystical experience with a deer at Prospect Park, a few sweet moments of silliness that then quickly plunged into DD (Divergent Darknesses). In retrospect, it is clear that although they shared a growing co-authored lexicon, there was still much they needed to address separately before the importance they had on each other truly dawned.</p>
+      </div>
+    </li>
+
+    <li class="china-entry">
+      <div class="china-year-badge">2017<br><small>🐓 Rooster</small></div>
+      <div class="china-scroll-card">
+        <h3>IS SHE IN LOVE OR IS SHE JUST HORNY? - Spring 2017</h3>
+        <p>The poppies have bloomed, spring hath sprung, and countdown to real life begins. That means it’s time to get sentimental! Looking back at the lessons she learnt and the friends she made, a montage played in Betty’s mind in which Carter’s soylent-consuming van-inhabiting face appeared repeatedly. A deep pang grew inside of her, so deep she didn’t even know it was there until her body leaned over in the mini cooper that fated evening in SF in the brief time his ex-and-future lover left the car to conduct a quick errand. “How bold and anti-feminist!” she thought to herself as her heart palpitated a BPM she did not know was possible. When the prospects of sexy time arose, it was quickly shut down. Something didn’t feel right. She barely slept that night on that hard futon, and in the morning, they parted ways as swiftly as the sun arose.</p>
       </div>
     </li>
 
     <li class="china-entry">
       <div class="china-year-badge">2025<br><small>🐍 Snake</small></div>
       <div class="china-scroll-card">
-        <p class="china-chapter-label">Chapter Four &middot; 重逢 (Chóngféng — "Reunion")</p>
-        <h3>Hey, How've You Been?</h3>
-        <p>Seven years on, Betty wished Carter a happy 30th birthday out of nowhere. One call turned into four straight hours on the phone — him sweating in a treehouse hotel room, her thoroughly, gloriously high. Fittingly, it was a Snake year again: the same sign that brought them together once brought them back a second time.</p>
+        <h3>Happy Birthday, Mom! - May 2025</h3>
+        <p>(Not much to add here to your recollection other than Betty was not expecting a 4-hour phone call while super super high on the ganja but despite feeling self-conscious about that, thought, “I feel so at home hearing Carter’s voice”) She would later tell her friends of his “I’m bald!” life update, and whenever Las Vegas came up in conversation, she’d picture her old pal Carter slappin’ da slot machine ya.</p>
       </div>
     </li>
 
     <li class="china-entry">
       <div class="china-year-badge">2026<br><small>🐴 Horse</small></div>
       <div class="china-scroll-card">
-        <p class="china-chapter-label">Chapter Five &middot; 预兆 (Yùzhào — "The Omen")</p>
-        <h3>A Premonition</h3>
-        <p>Another stretch of silence, then another coincidence: Carter spotted, via Instagram, that Betty would be in San Diego the same week he would. He asked to meet up. When she mentioned a Rosalía concert, something in his chest changed keys entirely.</p>
+        <h3>LA PERLA – July 3rd</h3>
+        <p>While formulating plans over the phone for Rosalia, Betty could hardly focus as the montage of bubbles, Spanish thank you’s, extensive email chains, Swami sits, and long drives resurfaced amidst a hurricane of emotions. “It’s probably just El Nino,” she assured herself until he spawned at her driveway flinging the door of the mini cooper open with his usual mannerisms. It was a beautiful sunny day, much like all other days the two hungout in SAN DIGGY, CA. Nothing changed, everything changed. The two reviewed their shared donut experience, discussed Russian anarchist love, and went for a dip in the ocean. It was the first time the two had ever swum in the ocean together, and the water decided to be warmer than any of the past 13 days. That night when Betty finally exited the black hole that is the women’s restroom of Pechanga theater, she saw Carter standing there with his hands in his pocket. “Ah, my old pal.”</p>
       </div>
     </li>
 
     <li class="china-entry">
       <div class="china-year-badge">2026<br><small>🐴 Horse</small></div>
       <div class="china-scroll-card">
-        <p class="china-chapter-label">Chapter Six &middot; 心动 (Xīndòng — "The Heart Moves")</p>
-        <h3>Love Crashes to Earth</h3>
-        <p>They spent the Fourth of July together in San Diego, and eight years of distance evaporated in an afternoon. Beach talk, a Rosalía show, dancing shoulder to shoulder in the crowd — by the next morning, spent with his family, Carter already knew he wanted her in his life for good.</p>
+        <h3>Linger – July 4th, 2026</h3>
+        <p>July 4th quickly went from being a day Betty neglected to becoming her favorite holiday, all because she got to spend the day with the Keeling family (especially the one whose first name is Carter). What is Umerica if not for the extraordinary convergence of these wonderful people? Thank you founding fathers!!! All day, Betty felt the weight of elapsed time and the growing clarity of things that truly mattered to her: friendship, family, music, corn hole, bad movies on projectors, lying on grass next to the person you love in the middle of summer. When it was time to leave, there was minimal eye contact and a clunky verbal exchange that attempted to cover the gravity of the goodbye. With one whole-body comedic wave, the night swallowed her back into what she thought was reality.</p>
       </div>
     </li>
 
     <li class="china-entry">
-      <div class="china-year-badge">2026<br><small>至今 Ongoing</small></div>
+      <div class="china-year-badge">至今<br><small>Present</small></div>
       <div class="china-scroll-card china-scroll-card-final">
-        <p class="china-chapter-label">Final Chapter &middot; 永远 (Yǒngyuǎn — "Forever")</p>
-        <h3>Moving In</h3>
-        <p>The rest is still unfolding, and it still feels unbelievable. Thousands of texts, hundreds of calls, a mountain of photos later — Carter just wants Betty, for as long as she'll have him. I love you so much, Betty.</p>
+        <h3>I want you and nothing else – Present Day</h3>
+        <p>I’m frankly unsure how we went from swapping playlists to saying “you’re the love of my life” to ‘let’s get married” to “I love you” to “we’re dating”. That order or events might be lost on anyone in their right mind, but somehow, it makes perfect sense when it comes to you and me. 13 years have gone by, and it was you I was waiting for all along to fill the spot in my heart only you could fill. When you asked me about spirituality over the phone in July, well I think this is it. End of my spiritual quest, I found it, and it is you.</p>
       </div>
     </li>
 
@@ -1004,6 +1136,29 @@
       <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
       <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
     </ol>
+    <!-- Shortlist: #11-30, compact text-only honorable mentions -->
+    <ol class="rankings-shortlist" start="11">
+      <li>[TBD: #11 food pick]</li>
+      <li>[TBD: #12 food pick]</li>
+      <li>[TBD: #13 food pick]</li>
+      <li>[TBD: #14 food pick]</li>
+      <li>[TBD: #15 food pick]</li>
+      <li>[TBD: #16 food pick]</li>
+      <li>[TBD: #17 food pick]</li>
+      <li>[TBD: #18 food pick]</li>
+      <li>[TBD: #19 food pick]</li>
+      <li>[TBD: #20 food pick]</li>
+      <li>[TBD: #21 food pick]</li>
+      <li>[TBD: #22 food pick]</li>
+      <li>[TBD: #23 food pick]</li>
+      <li>[TBD: #24 food pick]</li>
+      <li>[TBD: #25 food pick]</li>
+      <li>[TBD: #26 food pick]</li>
+      <li>[TBD: #27 food pick]</li>
+      <li>[TBD: #28 food pick]</li>
+      <li>[TBD: #29 food pick]</li>
+      <li>[TBD: #30 food pick]</li>
+    </ol>
     <!-- PLACEHOLDER: swap this div for a real photo of the #1 food pick -->
     <div class="rankings-photo-slot" aria-hidden="true">
       <span class="rankings-photo-slot-icon">📷</span>
@@ -1012,23 +1167,54 @@
   </div>
 
   <div class="rankings-panel" id="rankingsPeoplePanel" hidden>
-    <!-- PLACEHOLDER: send Claude the real People Rankings list to replace these 10 entries -->
-    <ol class="rankings-list">
-      <li class="rankings-item"><span class="rankings-rank">🥇</span><div class="rankings-body"><p class="rankings-name">[TBD: Carter's #1 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">🥈</span><div class="rankings-body"><p class="rankings-name">[TBD: #2 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">🥉</span><div class="rankings-body"><p class="rankings-name">[TBD: #3 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">4</span><div class="rankings-body"><p class="rankings-name">[TBD: #4 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">5</span><div class="rankings-body"><p class="rankings-name">[TBD: #5 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">6</span><div class="rankings-body"><p class="rankings-name">[TBD: #6 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">7</span><div class="rankings-body"><p class="rankings-name">[TBD: #7 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">8</span><div class="rankings-body"><p class="rankings-name">[TBD: #8 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 person pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-    </ol>
-    <!-- PLACEHOLDER: swap this div for a real photo of the #1 person pick -->
+    <div class="tier-list" id="peopleTierList">
+      <div class="tier-row tier-row-s">
+        <div class="tier-badge">S</div>
+        <ul class="tier-members">
+          <li>Aaron</li><li>Aspen</li><li>2CK(ous)</li><li>Faye</li><li>Hama</li><li>Julia</li><li>Carter's Parents</li><li>Betty's dad</li><li>Ariel</li><li>Sage</li><li>Daniel O</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-a">
+        <div class="tier-badge">A</div>
+        <ul class="tier-members">
+          <li>Anna</li><li>Austin</li><li>Ruan Bin</li><li>Claudia</li><li>Susan</li><li>Jon Yu</li><li>Mathilda</li><li>Cyrus</li><li>Zev</li><li>Blake</li><li>Laura</li><li>Grandpa Darryl</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-b">
+        <div class="tier-badge">B</div>
+        <ul class="tier-members">
+          <li>Josh</li><li>400</li><li>Jett</li><li>Dorian</li><li>Uncle Lloyd</li><li>Diana</li><li>Walter</li><li>Mandi</li><li>Doug</li><li>Kun</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-c">
+        <div class="tier-badge">C</div>
+        <ul class="tier-members">
+          <li>Michelle</li><li>Jason</li><li>Matt</li><li>Madeline</li><li>Patrick</li><li>Emma (wine)</li><li>Leo</li><li>Christy</li><li>Ruben</li><li>Old Man Joe</li><li>Noah</li><li>Parker</li><li>Ian</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-d">
+        <div class="tier-badge">D</div>
+        <ul class="tier-members">
+          <li>Kollin</li><li>Ana</li><li>Peter</li><li>Teo</li><li>Cristo</li><li>Jeremy</li><li>Lisa (Joe's wife)</li><li>Rachel</li><li>Star mom</li><li>John</li><li>Leslie</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-evil">
+        <div class="tier-badge">😈 EVIL</div>
+        <ul class="tier-members">
+          <li>Aru</li><li>Tim</li><li>Betty's mom</li><li>Dylan</li><li>Mo</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-f">
+        <div class="tier-badge">F</div>
+        <ul class="tier-members">
+          <li>Constance</li><li>Dorian's they/them gf</li><li>Hama's female friends</li><li>Stephanie</li><li>Laurie (Joe's sister-in-law)</li><li>Conner</li><li>Chris</li>
+        </ul>
+      </div>
+    </div>
+    <!-- PLACEHOLDER: swap this div for a real photo -->
     <div class="rankings-photo-slot" aria-hidden="true">
       <span class="rankings-photo-slot-icon">📷</span>
-      <span class="rankings-photo-slot-label">Add a Photo of #1</span>
+      <span class="rankings-photo-slot-label">Add a Photo of the S-Tier Crew</span>
     </div>
   </div>
 
@@ -1039,6 +1225,317 @@
   <!-- Easter egg: Sound the Fanfare -> confetti burst -->
   <div class="fanfare-wrap">
     <button type="button" class="fanfare-btn" id="fanfareBtn">📯 Sound the Fanfare</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     MEMORIES (2026 Trip section) — side-by-side journal page
+     ============================================================ -->
+<section id="memories" class="page pattern-sunset" aria-labelledby="memories-heading">
+  <h2 id="memories-heading" class="section-title letters">📔 Top Memories from the 2026 Umerica Trip 📔</h2>
+  <p class="section-kicker">Two takes on the same trip, written down before we forget</p>
+
+  <div class="ticker ticker-memory" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">MEMORIES MADE &nbsp;•&nbsp; INSIDE JOKES EARNED &nbsp;•&nbsp; ADVENTURE LOGGED &nbsp;•&nbsp; DO IT AGAIN SOMETIME &nbsp;•&nbsp; KEEP THIS ONE FOREVER &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">MEMORIES MADE &nbsp;•&nbsp; INSIDE JOKES EARNED &nbsp;•&nbsp; ADVENTURE LOGGED &nbsp;•&nbsp; DO IT AGAIN SOMETIME &nbsp;•&nbsp; KEEP THIS ONE FOREVER &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-memory blink" role="status" aria-label="Best trip ever"><span>💕</span><span>BEST TRIP EVER</span></div>
+
+  <div class="memory-columns">
+    <div class="memory-column memory-column-carter">
+      <h3>Carter's</h3>
+      <p class="memory-column-hint">[TBD: send Claude Carter's real list]</p>
+      <ol class="memory-list">
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #1]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #2]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #3]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #4]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #5]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #6]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #7]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #8]</p><p class="memory-desc">[short description goes here]</p></li>
+      </ol>
+      <!-- Shortlist: #9-20, compact text-only extras -->
+      <ol class="memory-shortlist" start="9">
+        <li>[TBD: Memory #9]</li>
+        <li>[TBD: Memory #10]</li>
+        <li>[TBD: Memory #11]</li>
+        <li>[TBD: Memory #12]</li>
+        <li>[TBD: Memory #13]</li>
+        <li>[TBD: Memory #14]</li>
+        <li>[TBD: Memory #15]</li>
+        <li>[TBD: Memory #16]</li>
+        <li>[TBD: Memory #17]</li>
+        <li>[TBD: Memory #18]</li>
+        <li>[TBD: Memory #19]</li>
+        <li>[TBD: Memory #20]</li>
+      </ol>
+      <!-- PLACEHOLDER: swap this div for a real photo -->
+      <div class="memory-photo-slot" aria-hidden="true">
+        <span class="memory-photo-slot-icon">📷</span>
+        <span class="memory-photo-slot-label">Add a Photo</span>
+      </div>
+    </div>
+
+    <div class="memory-column memory-column-betty">
+      <h3>Betty's</h3>
+      <p class="memory-column-hint">[TBD: send Claude Betty's real list]</p>
+      <ol class="memory-list">
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #1]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #2]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #3]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #4]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #5]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #6]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #7]</p><p class="memory-desc">[short description goes here]</p></li>
+        <li class="memory-item"><p class="memory-name">[TBD: Memory #8]</p><p class="memory-desc">[short description goes here]</p></li>
+      </ol>
+      <!-- Shortlist: #9-20, compact text-only extras -->
+      <ol class="memory-shortlist" start="9">
+        <li>[TBD: Memory #9]</li>
+        <li>[TBD: Memory #10]</li>
+        <li>[TBD: Memory #11]</li>
+        <li>[TBD: Memory #12]</li>
+        <li>[TBD: Memory #13]</li>
+        <li>[TBD: Memory #14]</li>
+        <li>[TBD: Memory #15]</li>
+        <li>[TBD: Memory #16]</li>
+        <li>[TBD: Memory #17]</li>
+        <li>[TBD: Memory #18]</li>
+        <li>[TBD: Memory #19]</li>
+        <li>[TBD: Memory #20]</li>
+      </ol>
+      <!-- PLACEHOLDER: swap this div for a real photo -->
+      <div class="memory-photo-slot" aria-hidden="true">
+        <span class="memory-photo-slot-icon">📷</span>
+        <span class="memory-photo-slot-label">Add a Photo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter egg: pick a random memory from either list -->
+  <div class="random-memory-wrap">
+    <button type="button" class="random-memory-btn" id="randomMemoryBtn">🎲 Remember Something Random</button>
+    <p class="random-memory-result" id="randomMemoryResult" hidden></p>
+  </div>
+
+  <!-- Easter egg: click the heart for a little heart-rain -->
+  <button type="button" class="memory-pin-heart" id="memoryPinHeart" aria-label="Click for a heart rain">💗</button>
+</section>
+
+<!-- ============================================================
+     PHOTO ALBUM (2026 Trip section) — scrapbook with folders
+     ============================================================ -->
+<section id="photo-album" class="page pattern-kraft" aria-labelledby="photo-album-heading">
+  <h2 id="photo-album-heading" class="section-title letters">📓 The Scrapbook 📓</h2>
+  <p class="section-kicker">100+ photos from the last six weeks, sorted by week — click a folder to open it</p>
+
+  <div class="ticker ticker-scrapbook" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">DEVELOPING PHOTOS &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">DEVELOPING PHOTOS &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-scrapbook blink" role="status" aria-label="New photos soon"><span>📸</span><span>NEW PHOTOS SOON</span></div>
+
+  <!-- PLACEHOLDER: each folder's photos array in script.js (PHOTO_ALBUM) is
+       currently empty. Send Claude real photos and they'll be copied into
+       images/photo-album/<folder-id>/ and added to that array. -->
+  <div class="photo-folders">
+    <button type="button" class="photo-folder" data-folder="week0" aria-label="Open Day 1: Touchdown folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Day 1:<br>Touchdown</span>
+      <span class="photo-folder-count" data-count-for="week0">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="week1" aria-label="Open Week 1: Vegas & Road Trip folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Week 1:<br>Vegas &amp; Road Trip</span>
+      <span class="photo-folder-count" data-count-for="week1">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="week2" aria-label="Open Week 2: Meet the Homies folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Week 2:<br>Meet the Homies</span>
+      <span class="photo-folder-count" data-count-for="week2">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="week3" aria-label="Open Week 3: Domestic Life folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Week 3:<br>Domestic Life</span>
+      <span class="photo-folder-count" data-count-for="week3">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="thanksgiving" aria-label="Open Thanksgiving: California Tour folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Thanksgiving:<br>California Tour</span>
+      <span class="photo-folder-count" data-count-for="thanksgiving">0 photos</span>
+    </button>
+    <button type="button" class="photo-folder" data-folder="final" aria-label="Open Late Nov to Dec folder">
+      <span class="photo-folder-icon" aria-hidden="true"></span>
+      <span class="photo-folder-label">Late Nov-Dec:<br>Everything Else</span>
+      <span class="photo-folder-count" data-count-for="final">0 photos</span>
+    </button>
+  </div>
+
+  <!-- Folder-open modal: shows a thumbnail grid for the clicked folder -->
+  <div class="photo-modal-backdrop" id="photoModalBackdrop" hidden>
+    <div class="photo-modal">
+      <div class="photo-modal-header">
+        <h3 id="photoModalTitle">Folder</h3>
+        <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close folder">✕</button>
+      </div>
+      <div class="photo-modal-grid" id="photoModalGrid"></div>
+    </div>
+  </div>
+
+  <!-- Single-photo lightbox, opened by clicking a thumbnail -->
+  <div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" hidden>
+    <img class="photo-lightbox-img" id="photoLightboxImg" src="" alt="">
+    <div class="photo-lightbox-controls">
+      <button type="button" class="photo-lightbox-prev" id="photoLightboxPrev" aria-label="Previous photo">‹</button>
+      <span class="photo-lightbox-counter" id="photoLightboxCounter"></span>
+      <button type="button" class="photo-lightbox-next" id="photoLightboxNext" aria-label="Next photo">›</button>
+    </div>
+    <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close photo" style="position:fixed;top:24px;right:24px;">✕</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SHANGHAI PLANNING (2026 Trip section) — Carter's own move checklist
+     ============================================================ -->
+<section id="shanghai" class="page pattern-passport" aria-labelledby="shanghai-heading">
+  <h2 id="shanghai-heading" class="section-title letters">🛂 Planning for Shanghai 🛂</h2>
+  <p class="section-kicker">Carter's own to-do list before the big move — no relation to Betty's visit, no relation to his sanity</p>
+
+  <div class="ticker ticker-passport" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-content">NOW PROCESSING &nbsp;•&nbsp; VISA STATUS: PENDING &nbsp;•&nbsp; DEPARTURE DATE: TBD &nbsp;•&nbsp; DECLARING: NOTHING BUT NERVES &nbsp;•&nbsp; 外国人 MODE: LOADING... &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">NOW PROCESSING &nbsp;•&nbsp; VISA STATUS: PENDING &nbsp;•&nbsp; DEPARTURE DATE: TBD &nbsp;•&nbsp; DECLARING: NOTHING BUT NERVES &nbsp;•&nbsp; 外国人 MODE: LOADING... &nbsp;•&nbsp; </span>
+    </div>
+  </div>
+
+  <div class="blinkie blinkie-passport blink" role="status" aria-label="Now boarding Shanghai"><span>✈️</span><span>NOW BOARDING: SHANGHAI</span></div>
+
+  <div class="shanghai-intro">
+    <div class="shanghai-passport-card">
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">TYPE</span><span class="shanghai-passport-value">ONE-WAY</span></p>
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">DESTINATION</span><span class="shanghai-passport-value">SHANGHAI, CN</span></p>
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">DEPARTS</span><span class="shanghai-passport-value">[TBD: date not yet set]</span></p>
+      <p class="shanghai-passport-row"><span class="shanghai-passport-label">STATUS</span><span class="shanghai-passport-value">PLANNING NOT YET STARTED</span></p>
+    </div>
+    <!-- PLACEHOLDER: swap this div for a real photo -->
+    <div class="shanghai-photo-slot" aria-hidden="true">
+      <span class="shanghai-photo-slot-icon">📷</span>
+      <span class="shanghai-photo-slot-label">Add a Photo</span>
+    </div>
+  </div>
+
+  <!-- PLACEHOLDER: every checklist item below is [TBD] until Carter sends
+       his real Shanghai-move list. Categories/items can be freely renamed,
+       added to, or removed — the JS just reads whatever data-category
+       groups exist here. -->
+  <div class="shanghai-categories" id="shanghaiCategories">
+
+    <div class="shanghai-category" data-category="visa">
+      <div class="shanghai-category-head">
+        <h3>🛂 Visa &amp; Legal</h3>
+        <span class="shanghai-category-progress" data-progress-for="visa">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-visa-1" data-category="visa"> [TBD: Visa task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-2" data-category="visa"> [TBD: Visa task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-3" data-category="visa"> [TBD: Visa task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-4" data-category="visa"> [TBD: Visa task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-visa-5" data-category="visa"> [TBD: Visa task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="housing">
+      <div class="shanghai-category-head">
+        <h3>🏠 Housing &amp; Lease</h3>
+        <span class="shanghai-category-progress" data-progress-for="housing">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-housing-1" data-category="housing"> [TBD: Housing task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-2" data-category="housing"> [TBD: Housing task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-3" data-category="housing"> [TBD: Housing task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-4" data-category="housing"> [TBD: Housing task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-housing-5" data-category="housing"> [TBD: Housing task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="work">
+      <div class="shanghai-category-head">
+        <h3>💼 Work &amp; Logistics</h3>
+        <span class="shanghai-category-progress" data-progress-for="work">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-work-1" data-category="work"> [TBD: Work task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-2" data-category="work"> [TBD: Work task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-3" data-category="work"> [TBD: Work task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-4" data-category="work"> [TBD: Work task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-work-5" data-category="work"> [TBD: Work task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="banking">
+      <div class="shanghai-category-head">
+        <h3>💳 Banking &amp; Money</h3>
+        <span class="shanghai-category-progress" data-progress-for="banking">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-banking-1" data-category="banking"> [TBD: Banking task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-2" data-category="banking"> [TBD: Banking task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-3" data-category="banking"> [TBD: Banking task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-4" data-category="banking"> [TBD: Banking task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-banking-5" data-category="banking"> [TBD: Banking task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="language">
+      <div class="shanghai-category-head">
+        <h3>🗣️ Language &amp; Culture</h3>
+        <span class="shanghai-category-progress" data-progress-for="language">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-language-1" data-category="language"> [TBD: Language task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-2" data-category="language"> [TBD: Language task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-3" data-category="language"> [TBD: Language task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-4" data-category="language"> [TBD: Language task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-language-5" data-category="language"> [TBD: Language task #5]</label></li>
+      </ul>
+    </div>
+
+    <div class="shanghai-category" data-category="shipping">
+      <div class="shanghai-category-head">
+        <h3>📦 Shipping &amp; Packing</h3>
+        <span class="shanghai-category-progress" data-progress-for="shipping">0 / 5</span>
+      </div>
+      <ul class="shanghai-checklist">
+        <li><label><input type="checkbox" data-id="shg-shipping-1" data-category="shipping"> [TBD: Shipping task #1]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-2" data-category="shipping"> [TBD: Shipping task #2]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-3" data-category="shipping"> [TBD: Shipping task #3]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-4" data-category="shipping"> [TBD: Shipping task #4]</label></li>
+        <li><label><input type="checkbox" data-id="shg-shipping-5" data-category="shipping"> [TBD: Shipping task #5]</label></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <p class="shanghai-overall-progress" id="shanghaiOverallProgress" aria-live="polite">0 / 30 done - the move is getting real</p>
+
+  <!-- Easter egg: stamp the passport for a random customs-style remark -->
+  <div class="shanghai-stamp-wrap">
+    <button type="button" class="shanghai-stamp-btn" id="shanghaiStampBtn">🔴 STAMP MY PASSPORT</button>
+    <p class="shanghai-stamp-hint">approved for entry, apparently</p>
+    <p class="shanghai-stamp-result" id="shanghaiStampResult" hidden></p>
+  </div>
+
+  <!-- Easter egg: suitcase randomizer -->
+  <div class="shanghai-suitcase-wrap">
+    <button type="button" class="shanghai-suitcase-btn" id="shanghaiSuitcaseBtn" aria-label="Pack a random item">🧳</button>
+    <p class="shanghai-suitcase-result" id="shanghaiSuitcaseResult" hidden></p>
   </div>
 </section>
 
@@ -1136,6 +1633,12 @@
         <button type="button" data-cursor="sparkle">✨ sparkle</button>
       </div>
       <label class="trail-toggle"><input type="checkbox" id="trailToggle"> sparkle cursor-trail</label>
+    </div>
+
+    <div class="xmas-widget">
+      <p class="xmas-widget-label">🎄 CHRISTMAS MODE</p>
+      <button type="button" id="xmasToggleBtn" class="xmas-toggle-btn">Turn Christmas Mode OFF</button>
+      <p class="xmas-widget-fine">snow, decorations &amp; holiday cursors — fully reversible</p>
     </div>
 
   </div>

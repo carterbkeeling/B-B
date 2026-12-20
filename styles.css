@@ -1,10 +1,15 @@
 /* =====================================================================
    B+B's Umerica Adventure 2026 — styles.css
    Punk zine / cut-and-paste collage aesthetic, no external font/CDN deps.
-   Only system fonts are used so this works fully offline, with ONE
-   deliberate exception: the Betty's B+B History page loads a single
-   Google Font (Ma Shan Zheng) for its calligraphy display type, with a
-   cursive system-font fallback if that request ever fails.
+   Only system fonts are used so this works fully offline, with a few
+   deliberate exceptions: Betty's B+B History (Ma Shan Zheng calligraphy),
+   Rankings (Bebas Neue condensed display), Memories (Caveat handwriting),
+   Photo Album (Permanent Marker sticker/label lettering), Shanghai
+   Planning (Special Elite typewriter), and Christmas Mode (Mountains of
+   Christmas display script + Playfair Display elegant serif, swapped in
+   site-wide via --font-display/--font-hand only while that mode is on)
+   each load one Google Font for their own display type, all with a
+   site-native fallback if the request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -45,6 +50,46 @@
   --award-velvet:   #5a0f1d;
   --award-velvet-dark: #2e0810;
   --award-navy:     #0c0f1f;
+  --tier-s:    #ffcf3f;
+  --tier-a:    #ff8c42;
+  --tier-b:    #ffe066;
+  --tier-c:    #8fd14f;
+  --tier-d:    #4aa3d9;
+  --tier-evil: #3a0a0a;
+  --tier-f:    #9a9a9a;
+
+  /* Memories page only */
+  --font-journal:   "Caveat", var(--font-hand);
+  --memory-carter:  #3ddcff;
+  --memory-betty:   #ff6fa5;
+  --memory-cream:   #fff7ec;
+  --memory-ink:     #3a2a1f;
+
+  /* Photo Album page only */
+  --font-sticker:   "Permanent Marker", var(--font-hand);
+  --kraft:          #b08b5e;
+  --kraft-dark:     #8a6a42;
+  --kraft-darker:   #5f4729;
+  --scrap-cream:    #fff9ef;
+  --scrap-ink:      #3a2a1f;
+
+  /* Shanghai Planning page only */
+  --font-stamp:        "Special Elite", var(--font-zine);
+  --passport-cream:    #ece3cf;
+  --passport-cream-dark: #ddd0ac;
+  --passport-red:      #b8302f;
+  --passport-red-dark: #8a211f;
+  --passport-blue:     #1f4e8a;
+  --passport-blue-dark:#15355c;
+  --passport-ink:      #2a2318;
+
+  /* Christmas Mode (site-wide, toggleable — see "19B. CHRISTMAS MODE") */
+  --xmas-red:        #c0392b;
+  --xmas-red-dark:   #8a211f;
+  --xmas-green:      #1e7a3c;
+  --xmas-green-dark: #145a2a;
+  --xmas-gold:       #ffcf3f;
+  --xmas-snow:       #eaf6ff;
 }
 
 /* ---------------------------------------------------------------------
@@ -1002,6 +1047,7 @@ main{ display: block; }
 /* ---------------------------------------------------------------------
    7. ITINERARY
    --------------------------------------------------------------------- */
+#itinerary{ position: relative; }
 .itinerary-grid{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1054,6 +1100,7 @@ main{ display: block; }
 /* ---------------------------------------------------------------------
    8. HISTORY OF VEGAS
    --------------------------------------------------------------------- */
+#vegas-history{ position: relative; }
 .vegas-history-block{
   margin-bottom: 34px;
   padding-bottom: 34px;
@@ -1163,6 +1210,23 @@ main{ display: block; }
 .rankings-name{ font-family: var(--font-marquee); font-size: 1.3rem; letter-spacing: .02em; color: var(--award-gold); margin: 0 0 2px; }
 .rankings-reason{ font-family: var(--font-body); font-size: .88rem; color: var(--paper-dim); margin: 0; }
 
+.rankings-shortlist{
+  list-style: decimal;
+  max-width: 760px;
+  margin: 18px auto 28px;
+  padding-left: 1.5em;
+  columns: 2;
+  column-gap: 34px;
+  font-family: var(--font-zine);
+  font-size: .76rem;
+  line-height: 1.7;
+  color: var(--award-gold);
+}
+.rankings-shortlist li{ margin-bottom: 2px; break-inside: avoid; }
+@media (max-width: 640px){
+  .rankings-shortlist{ columns: 1; }
+}
+
 .rankings-photo-slot{
   display: flex;
   flex-direction: column;
@@ -1180,6 +1244,82 @@ main{ display: block; }
   text-align: center;
 }
 .rankings-photo-slot-icon{ font-size: 1.8rem; }
+
+.tier-list{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 900px;
+  margin: 28px auto;
+}
+.tier-row{
+  display: flex;
+  align-items: stretch;
+  border: 3px solid var(--award-velvet-dark);
+  box-shadow: 4px 4px 0 var(--award-velvet-dark);
+  background: var(--award-velvet);
+}
+.tier-badge{
+  flex-shrink: 0;
+  width: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-marquee);
+  font-size: 1.7rem;
+  letter-spacing: .03em;
+  color: var(--award-velvet-dark);
+  padding: 10px 6px;
+  border-right: 3px solid var(--award-velvet-dark);
+}
+.tier-row-s .tier-badge{ background: var(--tier-s); }
+.tier-row-a .tier-badge{ background: var(--tier-a); }
+.tier-row-b .tier-badge{ background: var(--tier-b); }
+.tier-row-c .tier-badge{ background: var(--tier-c); color: #1a3a0f; }
+.tier-row-d .tier-badge{ background: var(--tier-d); color: #08202e; }
+.tier-row-f .tier-badge{ background: var(--tier-f); color: #1f1f1f; }
+.tier-row-evil{ border-color: #000; box-shadow: 4px 4px 0 #000; }
+.tier-row-evil .tier-badge{
+  background: var(--tier-evil);
+  color: #ff4d4d;
+  font-size: 1.1rem;
+  border-right: 3px solid #000;
+  text-shadow: 0 0 8px rgba(255,0,0,.6);
+}
+.tier-members{
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  flex: 1;
+}
+.tier-members li{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-zine);
+  font-size: .78rem;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(0,0,0,.25);
+  transition: transform .12s ease;
+  white-space: nowrap;
+}
+.tier-members li:hover{ transform: translateY(-2px) rotate(-1deg); }
+.tier-row-evil .tier-members li{ background: #1a0a0a; color: #ff6b6b; border-color: #ff4d4d; }
+
+@media (max-width: 560px){
+  .tier-row{ flex-direction: column; }
+  .tier-badge{
+    width: auto;
+    border-right: none;
+    border-bottom: 3px solid var(--award-velvet-dark);
+  }
+  .tier-row-evil .tier-badge{ border-bottom: 3px solid #000; }
+}
 
 .fanfare-wrap{ text-align: center; margin: 30px 0; }
 .fanfare-btn{
@@ -1228,6 +1368,489 @@ main{ display: block; }
 }
 
 .blinkie-award{ background: linear-gradient(180deg, var(--award-gold), var(--award-gold-dim)); color: var(--award-velvet-dark); text-shadow: none; margin: 10px auto 30px; }
+
+/* ---------------------------------------------------------------------
+   8C. MEMORIES (side-by-side journal page)
+   --------------------------------------------------------------------- */
+#memories{ position: relative; }
+.pattern-sunset{
+  background-color: #2b1a33;
+  background-image: linear-gradient(180deg, #4a2a52 0%, #8a3b5a 35%, #c9633f 70%, #e8954a 100%);
+  color: var(--memory-ink);
+}
+#memories .section-title{
+  font-family: var(--font-journal);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3rem);
+  background: var(--memory-cream);
+  color: var(--memory-ink);
+  box-shadow: 5px 5px 0 var(--memory-betty);
+}
+#memories .section-kicker{ color: var(--memory-cream); font-family: var(--font-hand); }
+
+.ticker-memory{ background: rgba(58,42,31,.55); border: 2px solid var(--memory-cream); }
+.ticker-memory .ticker-content{ color: var(--memory-cream); font-family: var(--font-journal); font-size: 1rem; letter-spacing: .03em; }
+
+.blinkie-memory{ background: linear-gradient(180deg, var(--memory-betty), #d1437d); margin: 10px auto 30px; }
+
+.memory-columns{
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 30px 0;
+}
+.memory-column{
+  flex: 1 1 320px;
+  max-width: 440px;
+  background: var(--memory-cream);
+  border: var(--border-thick);
+  padding: 20px;
+  box-shadow: 7px 7px 0 rgba(0,0,0,.35);
+}
+.memory-column-carter{ border-top: 10px solid var(--memory-carter); }
+.memory-column-betty{ border-top: 10px solid var(--memory-betty); }
+.memory-column h3{
+  font-family: var(--font-journal);
+  font-size: 2rem;
+  margin: 0 0 4px;
+  text-align: center;
+}
+.memory-column-carter h3{ color: #0f7fa8; }
+.memory-column-betty h3{ color: #c43d75; }
+.memory-column-hint{ text-align: center; font-family: var(--font-zine); font-size: .72rem; color: #8a7a6a; margin: 0 0 16px; }
+
+.memory-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.memory-item{
+  background: #fff;
+  border: 2px solid var(--memory-ink);
+  padding: 10px 14px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.2);
+}
+.memory-column-carter .memory-item{ border-left: 5px solid var(--memory-carter); }
+.memory-column-betty .memory-item{ border-left: 5px solid var(--memory-betty); }
+.memory-name{ font-family: var(--font-journal); font-weight: 700; font-size: 1.2rem; margin: 0 0 2px; color: var(--memory-ink); }
+.memory-desc{ font-family: var(--font-body); font-size: .85rem; margin: 0; color: #5a4a3a; }
+
+.memory-shortlist{
+  list-style: decimal;
+  margin: 14px 0 0;
+  padding-left: 1.4em;
+  font-family: var(--font-zine);
+  font-size: .72rem;
+  line-height: 1.65;
+  color: #6a5a4a;
+}
+.memory-shortlist li{ margin-bottom: 2px; }
+
+.memory-photo-slot{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px auto 0;
+  padding: 20px 14px;
+  border: 3px dashed #8a7a6a;
+  color: #8a7a6a;
+  font-family: var(--font-zine);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.memory-photo-slot-icon{ font-size: 1.6rem; }
+@media (max-width: 760px){
+  .memory-columns{ flex-direction: column; align-items: stretch; }
+  .memory-column{ max-width: none; }
+}
+
+.random-memory-wrap{ text-align: center; margin: 30px 0 10px; }
+.random-memory-btn{
+  font-family: var(--font-journal);
+  font-weight: 700;
+  font-size: 1.3rem;
+  background: var(--memory-cream);
+  color: var(--memory-ink);
+  border: 3px solid var(--memory-ink);
+  padding: 12px 22px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--memory-betty);
+  transition: transform .15s ease;
+}
+.random-memory-btn:hover{ transform: scale(1.04); }
+.random-memory-result{
+  margin: 14px auto 20px;
+  max-width: 460px;
+  background: var(--memory-cream);
+  border: 2px dashed var(--memory-ink);
+  padding: 12px 16px;
+  font-family: var(--font-hand);
+  color: var(--memory-ink);
+}
+
+.memory-pin-heart{
+  display: block;
+  margin: 10px auto 30px;
+  font-size: 2.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.memory-pin-heart:hover{ transform: scale(1.2); }
+
+/* ---------------------------------------------------------------------
+   8D. PHOTO ALBUM (scrapbook with folders + lightbox gallery)
+   --------------------------------------------------------------------- */
+#photo-album{ position: relative; }
+.pattern-kraft{
+  background-color: var(--kraft);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px),
+    radial-gradient(circle at 15% 20%, rgba(0,0,0,.08) 0, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(0,0,0,.08) 0, transparent 45%);
+  color: var(--scrap-ink);
+}
+#photo-album .section-title{
+  font-family: var(--font-sticker);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  background: var(--scrap-cream);
+  color: var(--scrap-ink);
+  box-shadow: 5px 5px 0 var(--kraft-darker);
+}
+#photo-album .section-kicker{ color: var(--scrap-cream); font-family: var(--font-hand); }
+
+.ticker-scrapbook{ background: var(--kraft-darker); border: 2px solid var(--scrap-cream); }
+.ticker-scrapbook .ticker-content{ color: var(--scrap-cream); font-family: var(--font-sticker); font-size: .85rem; letter-spacing: .02em; }
+
+.blinkie-scrapbook{ background: linear-gradient(180deg, var(--kraft), var(--kraft-dark)); margin: 10px auto 30px; }
+
+.photo-folders{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 22px;
+  max-width: 900px;
+  margin: 30px auto;
+}
+.photo-folder{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  transition: transform .15s ease;
+}
+.photo-folder:hover{ transform: translateY(-4px) scale(1.03); }
+.photo-folder-icon{
+  position: relative;
+  width: 110px;
+  height: 82px;
+  background: linear-gradient(160deg, #e3b878, #c99a5c);
+  border: 3px solid var(--scrap-ink);
+  border-radius: 2px 10px 6px 6px;
+  box-shadow: 4px 5px 0 rgba(0,0,0,.3);
+}
+.photo-folder-icon::before{
+  content: "";
+  position: absolute;
+  top: -14px; left: 0;
+  width: 55%;
+  height: 16px;
+  background: inherit;
+  border: 3px solid var(--scrap-ink);
+  border-bottom: none;
+  border-radius: 6px 10px 0 0;
+}
+.photo-folder-label{
+  font-family: var(--font-sticker);
+  font-size: .92rem;
+  text-align: center;
+  color: var(--scrap-cream);
+  text-shadow: 1px 1px 0 rgba(0,0,0,.4);
+  line-height: 1.25;
+}
+.photo-folder-count{
+  font-family: var(--font-zine);
+  font-size: .68rem;
+  color: var(--scrap-cream);
+  opacity: .85;
+}
+
+.photo-modal-backdrop, .photo-lightbox-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20,12,6,.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.photo-modal-backdrop[hidden], .photo-lightbox-backdrop[hidden]{ display: none; }
+.photo-modal{
+  background: var(--scrap-cream);
+  color: var(--scrap-ink);
+  border: var(--border-thick);
+  box-shadow: 8px 8px 0 var(--kraft-darker);
+  width: min(800px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+.photo-modal-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px dashed var(--scrap-ink);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.photo-modal-header h3{ font-family: var(--font-sticker); font-weight: 400; font-size: 1.4rem; margin: 0; }
+.photo-modal-close, .photo-lightbox-close{
+  font-family: var(--font-zine);
+  font-weight: 700;
+  background: var(--scrap-ink);
+  color: var(--scrap-cream);
+  border: none;
+  width: 32px; height: 32px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.photo-modal-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.photo-modal-thumb{
+  background: none;
+  border: 2px solid var(--scrap-ink);
+  padding: 0;
+  cursor: pointer;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.photo-modal-thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-modal-empty{
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 30px 10px;
+  color: #7a6a5a;
+}
+
+.photo-lightbox-backdrop{ flex-direction: column; gap: 14px; }
+.photo-lightbox-img{
+  max-width: min(90vw, 800px);
+  max-height: 72vh;
+  border: 4px solid var(--scrap-cream);
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  object-fit: contain;
+}
+.photo-lightbox-controls{ display: flex; align-items: center; gap: 18px; }
+.photo-lightbox-prev, .photo-lightbox-next{
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  background: var(--scrap-cream);
+  color: var(--scrap-ink);
+  border: none;
+  width: 44px; height: 44px;
+  cursor: pointer;
+}
+.photo-lightbox-counter{ font-family: var(--font-zine); color: var(--scrap-cream); font-size: .8rem; }
+
+/* ---------------------------------------------------------------------
+   8E. SHANGHAI PLANNING (passport/customs checklist page)
+   --------------------------------------------------------------------- */
+#shanghai{ position: relative; }
+.pattern-passport{
+  background-color: var(--passport-cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(42,35,24,.045) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at top 34px left 34px, transparent 0 44px, rgba(184,48,47,.5) 44px 48px, transparent 48px 100%),
+    radial-gradient(circle at bottom 40px right 40px, transparent 0 40px, rgba(31,78,138,.5) 40px 44px, transparent 44px 100%),
+    radial-gradient(circle at top 34px right 70px, transparent 0 22px, rgba(184,48,47,.35) 22px 25px, transparent 25px 100%);
+  color: var(--passport-ink);
+}
+#shanghai .section-title{
+  font-family: var(--font-stamp);
+  font-weight: 400;
+  background: var(--passport-cream-dark);
+  color: var(--passport-red);
+  box-shadow: 5px 5px 0 var(--passport-ink);
+}
+#shanghai .section-kicker{ color: var(--passport-blue-dark); font-family: var(--font-zine); }
+
+.ticker-passport{ background: var(--passport-blue-dark); border: 2px solid var(--passport-cream); }
+.ticker-passport .ticker-content{ color: var(--passport-cream); font-family: var(--font-stamp); font-size: .85rem; letter-spacing: .02em; }
+
+.blinkie-passport{ background: linear-gradient(180deg, var(--passport-red), var(--passport-red-dark)); margin: 10px auto 30px; }
+
+.shanghai-intro{
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin: 28px 0;
+}
+.shanghai-passport-card{
+  flex: 1 1 280px;
+  max-width: 360px;
+  background: var(--passport-cream-dark);
+  border: 3px solid var(--passport-ink);
+  box-shadow: 6px 6px 0 var(--passport-blue);
+  padding: 18px 20px;
+  font-family: var(--font-stamp);
+}
+.shanghai-passport-row{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--passport-ink);
+  font-size: .82rem;
+}
+.shanghai-passport-row:last-child{ border-bottom: none; }
+.shanghai-passport-label{ opacity: .7; letter-spacing: .06em; }
+.shanghai-passport-value{ font-weight: 400; color: var(--passport-red); text-align: right; }
+
+.shanghai-photo-slot{
+  flex: 1 1 200px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 16px;
+  border: 3px dashed var(--passport-blue);
+  color: var(--passport-blue-dark);
+  font-family: var(--font-zine);
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-align: center;
+}
+.shanghai-photo-slot-icon{ font-size: 1.8rem; }
+
+.shanghai-categories{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+.shanghai-category{
+  background: #fff;
+  border: 3px solid var(--passport-ink);
+  box-shadow: 5px 5px 0 var(--passport-cream-dark);
+  padding: 16px 18px;
+}
+.shanghai-category-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--passport-ink);
+  padding-bottom: 8px;
+}
+.shanghai-category-head h3{ margin: 0; font-size: 1.05rem; font-family: var(--font-stamp); font-weight: 400; color: var(--passport-red); }
+.shanghai-category-progress{ font-family: var(--font-zine); font-size: .72rem; color: var(--passport-blue-dark); white-space: nowrap; }
+.shanghai-checklist{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.shanghai-checklist li{ font-size: .86rem; }
+.shanghai-checklist label{ display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.shanghai-checklist input[type="checkbox"]{ width: 17px; height: 17px; accent-color: var(--passport-red); flex-shrink: 0; }
+.shanghai-checklist li:has(input:checked){ text-decoration: line-through; opacity: .55; }
+
+.shanghai-overall-progress{
+  margin: 10px auto 30px;
+  max-width: 420px;
+  text-align: center;
+  font-family: var(--font-stamp);
+  font-size: 1.1rem;
+  background: var(--passport-cream-dark);
+  color: var(--passport-ink);
+  padding: 10px 16px;
+  border: 2px solid var(--passport-ink);
+  transform: rotate(-1deg);
+}
+.shanghai-overall-progress.all-done{
+  background: var(--passport-red);
+  color: var(--passport-cream);
+  animation: pulseHere 1s ease-in-out infinite;
+}
+
+.shanghai-stamp-wrap{ text-align: center; margin: 30px 0; }
+.shanghai-stamp-btn{
+  font-family: var(--font-stamp);
+  font-size: 1.1rem;
+  background: var(--passport-cream-dark);
+  color: var(--passport-red);
+  border: 3px solid var(--passport-red);
+  padding: 12px 22px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--passport-ink);
+  transition: transform .15s ease;
+}
+.shanghai-stamp-btn:hover{ transform: scale(1.04); }
+.shanghai-stamp-btn.stamped{ animation: shanghaiStamp .35s ease; }
+@keyframes shanghaiStamp{
+  0%{ transform: scale(1.5) rotate(-10deg); opacity: .4; }
+  100%{ transform: scale(1) rotate(0); opacity: 1; }
+}
+.shanghai-stamp-hint{ font-family: var(--font-zine); font-size: .72rem; color: var(--passport-blue-dark); opacity: .85; margin: 8px 0 0; }
+.shanghai-stamp-result{
+  margin: 10px auto 0;
+  max-width: 360px;
+  font-family: var(--font-stamp);
+  font-size: .95rem;
+  color: var(--passport-ink);
+}
+
+.shanghai-suitcase-wrap{ text-align: center; margin: 10px 0 30px; }
+.shanghai-suitcase-btn{
+  display: block;
+  margin: 0 auto;
+  font-size: 2.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.shanghai-suitcase-btn:hover{ transform: scale(1.1) rotate(-4deg); }
+.shanghai-suitcase-btn.packed{ animation: shanghaiSuitcaseShake .4s ease; }
+@keyframes shanghaiSuitcaseShake{
+  0%,100%{ transform: rotate(0); }
+  25%{ transform: rotate(-8deg); }
+  75%{ transform: rotate(8deg); }
+}
+.shanghai-suitcase-result{
+  margin: 10px auto 0;
+  max-width: 360px;
+  font-family: var(--font-zine);
+  font-size: .85rem;
+  color: var(--passport-ink);
+}
+
+@media (max-width: 640px){
+  .shanghai-intro{ flex-direction: column; align-items: stretch; }
+  .shanghai-passport-card, .shanghai-photo-slot{ max-width: none; }
+}
 
 /* ---------------------------------------------------------------------
    9. PREP GUIDE
@@ -2357,13 +2980,13 @@ body.page-quake{ animation: page-quake .5s ease-in-out; }
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
-.webring-widget, .hit-counter-widget, .cursor-widget{
+.webring-widget, .hit-counter-widget, .cursor-widget, .xmas-widget{
   background: #221a33;
   border: 2px solid var(--paper-dark);
   padding: 14px;
   font-size: .85rem;
 }
-.webring-title, .hit-counter-label, .cursor-widget-label{
+.webring-title, .hit-counter-label, .cursor-widget-label, .xmas-widget-label{
   font-family: var(--font-hand);
   margin: 0 0 10px;
   font-size: 1rem;
@@ -2413,6 +3036,22 @@ body.page-quake{ animation: page-quake .5s ease-in-out; }
 }
 .cursor-options button:hover, .cursor-options button.active{ background: var(--cyan); }
 .trail-toggle{ display: flex; align-items: center; gap: 6px; font-size: .78rem; cursor: pointer; }
+
+.xmas-toggle-btn{
+  display: block;
+  width: 100%;
+  background: var(--xmas-green);
+  color: #fff;
+  border: 2px solid var(--xmas-green);
+  padding: 8px 10px;
+  font-family: var(--font-zine);
+  font-weight: 700;
+  font-size: .78rem;
+}
+.xmas-toggle-btn:hover{ background: var(--xmas-green-dark); }
+.xmas-toggle-btn.is-off{ background: var(--paper); color: var(--ink); border-color: var(--paper-dark); }
+.xmas-toggle-btn.is-off:hover{ background: var(--xmas-green); color: #fff; }
+.xmas-widget-fine{ margin: 10px 0 0; font-size: .7rem; opacity: .65; text-align: center; }
 
 .guestbook-widget{
   background: #221a33;
@@ -2558,4 +3197,345 @@ body.cursor-sparkle, body.cursor-sparkle *{
     transition-duration: .001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* =====================================================================
+   21. CHRISTMAS MODE (fully reversible — gated entirely by the single
+   "xmas-mode" class on <html>, toggled by the "Christmas Mode" widget
+   in the footer and persisted in localStorage, default ON). Every rule
+   in this section only ever adds to or overrides the normal site look;
+   nothing above this section was changed to make room for it, and
+   deleting this whole block (plus the matching JS block and the icon
+   sprite sheet in index.html) fully reverts the site to its original
+   state.
+   ===================================================================== */
+
+/* --- Per-page scattered decorations (snowflakes, snowmen, etc.) ------
+   No drop-shadow filter here deliberately: at the hundreds-of-icons
+   scale this section goes for, a per-icon filter is the one thing that
+   actually costs real paint time, so these stay flat. */
+.xmas-decor-layer{
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 6;
+}
+html:not(.xmas-mode) .xmas-decor-layer{ display: none !important; }
+.xmas-icon{
+  position: absolute;
+  transform: rotate(var(--xmas-rot, 0deg));
+}
+@media (max-width: 640px){
+  .xmas-icon{ transform: scale(.85) rotate(var(--xmas-rot, 0deg)); }
+}
+
+/* Gentle staggered twinkle (opacity-only -> cheap, GPU-composited, and
+   each instance gets its own --xmas-delay so hundreds of these never
+   pulse in unison, i.e. never reads as a strobe). */
+.xmas-icon.xmas-twinkle{
+  animation: xmasTwinkle 2.2s ease-in-out infinite;
+  animation-delay: var(--xmas-delay, 0s);
+}
+@keyframes xmasTwinkle{
+  0%, 100%{ opacity: 1; }
+  50%{ opacity: .3; }
+}
+
+/* Gifts you can open, a tree you can shake. */
+.xmas-icon-gift, .xmas-icon-tree{ pointer-events: auto; cursor: pointer; }
+.xmas-icon-gift:focus-visible, .xmas-icon-tree:focus-visible{ outline: 2px dashed var(--ink); outline-offset: 2px; }
+.xmas-icon-gift.popped{ animation: xmasGiftPop .5s ease; }
+@keyframes xmasGiftPop{
+  0%{ transform: scale(1) rotate(var(--xmas-rot, 0deg)); }
+  30%{ transform: scale(1.35) rotate(calc(var(--xmas-rot, 0deg) - 8deg)); }
+  60%{ transform: scale(.9) rotate(calc(var(--xmas-rot, 0deg) + 6deg)); }
+  100%{ transform: scale(1) rotate(var(--xmas-rot, 0deg)); }
+}
+.xmas-icon-tree.shaking{ animation: xmasTreeShake .5s ease; }
+@keyframes xmasTreeShake{
+  0%, 100%{ transform: rotate(var(--xmas-rot, 0deg)); }
+  20%{ transform: rotate(calc(var(--xmas-rot, 0deg) - 12deg)); }
+  40%{ transform: rotate(calc(var(--xmas-rot, 0deg) + 10deg)); }
+  60%{ transform: rotate(calc(var(--xmas-rot, 0deg) - 8deg)); }
+  80%{ transform: rotate(calc(var(--xmas-rot, 0deg) + 6deg)); }
+}
+
+.xmas-gift-msg{
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 6px 10px;
+  font-family: var(--font-hand);
+  font-size: .85rem;
+  max-width: 200px;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--hotpink);
+  animation: xmasGiftMsg 1.8s ease forwards;
+}
+@keyframes xmasGiftMsg{
+  0%{ opacity: 0; transform: translate(-50%, -90%) scale(.8); }
+  15%{ opacity: 1; transform: translate(-50%, -112%) scale(1); }
+  80%{ opacity: 1; }
+  100%{ opacity: 0; transform: translate(-50%, -132%) scale(.95); }
+}
+
+.xmas-tree-burst{
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  font-size: 1.2rem;
+  transform: translate(-50%, -50%);
+  animation: xmasTreeBurst .85s ease-out forwards;
+}
+@keyframes xmasTreeBurst{
+  to{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.4); opacity: 0; }
+}
+
+/* --- Wide-viewport margin garland (persistent chrome, every page) ---- */
+.xmas-margin-decor{
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 160px;
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+}
+.xmas-margin-decor .xmas-icon-gift, .xmas-margin-decor .xmas-icon-tree{ pointer-events: auto; }
+.xmas-margin-decor.xmas-margin-left{ left: 0; }
+.xmas-margin-decor.xmas-margin-right{ right: 0; }
+html.xmas-mode .xmas-margin-decor{ display: block; }
+@media (min-width: 1340px){
+  html.xmas-mode .xmas-margin-decor{ display: block; }
+}
+@media (max-width: 1339px){
+  .xmas-margin-decor{ display: none !important; }
+}
+
+/* --- Blinking light strands, top and bottom of every page ------------- */
+.xmas-light-strand{ display: none; }
+html.xmas-mode .xmas-light-strand{
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 6px 4px;
+  background: #0d2015;
+  position: relative;
+  z-index: 5;
+}
+.xmas-bulb{
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 45% 45%;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: xmasBulbTwinkle 1.6s ease-in-out infinite;
+}
+@keyframes xmasBulbTwinkle{
+  0%, 100%{ opacity: 1; filter: brightness(1); }
+  50%{ opacity: .55; filter: brightness(1.5); }
+}
+@media (max-width: 640px){
+  .xmas-bulb{ width: 7px; height: 10px; }
+}
+
+/* --- Christmas Mode toggle widget icon flourish ----------------------- */
+.xmas-widget{ position: relative; }
+
+/* --- Holiday cursors (swap in for heart/star/sparkle while Xmas Mode
+   is on; the original cursor rules earlier in this file are untouched,
+   so turning Xmas Mode off instantly restores them) ------------------- */
+html.xmas-mode body.cursor-heart, html.xmas-mode body.cursor-heart *{
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg stroke='%231a1a1a' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cline x1='14' y1='3' x2='14' y2='25'/%3E%3Cline x1='4' y1='8.5' x2='24' y2='19.5'/%3E%3Cline x1='4' y1='19.5' x2='24' y2='8.5'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='2' fill='%23cfe9ff'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+html.xmas-mode body.cursor-star, html.xmas-mode body.cursor-star *{
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath fill='%23c0392b' stroke='black' stroke-width='1.3' d='M14 24S4 17 4 11c0-3.3 2.4-5.6 5.6-5.6 1.7 0 3 .8 3.4 1.8V5c0-1.1 1-2 2-2h0c1 0 2 .9 2 2v2.2c.4-1 1.7-1.8 3.4-1.8C23.6 5.4 26 7.7 26 11c0 6-10 13-10 13z'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+html.xmas-mode body.cursor-sparkle, html.xmas-mode body.cursor-sparkle *{
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='3' y='7' width='22' height='15' rx='2' fill='%23fff' stroke='black' stroke-width='1.3'/%3E%3Cpath d='M3 10h22M3 19h22M9 7v15M19 7v15' stroke='%23c0392b' stroke-width='2'/%3E%3C/svg%3E") 14 14, auto !important;
+}
+
+/* --- "SHE IS COMING" ransom-note glow: rainbow -> red/white/green ----- */
+html.xmas-mode .zine-strip::before{
+  background: conic-gradient(from 0deg, var(--hotpink), #ffffff, var(--acid), #ffffff, var(--hotpink), var(--acid), #ffffff, var(--hotpink));
+}
+
+/* =====================================================================
+   21B. CHRISTMAS MODE — FULL VISUAL OVERHAUL (palette, fonts, textures).
+   Still entirely gated by "xmas-mode" on <html>, and still purely
+   additive/overriding — nothing above this point was rewritten to make
+   room for it. The site is built almost entirely on the custom
+   properties below (--ink, --paper, --hotpink, --orange, --yellow,
+   --acid, --cyan, --purple, --tape, --font-display, --font-hand), so
+   redefining them here recolors and re-fonts the vast majority of the
+   site's chrome automatically: nav buttons, borders, shadows, tickers,
+   badges, widgets, every heading. The rules below handle the handful of
+   spots that use hardcoded colors instead of these tokens (so they
+   don't recolor on their own), plus a bespoke festive background
+   texture for every page. Turning Christmas Mode off (or deleting this
+   whole section) restores the original punk-zine palette, fonts, and
+   textures exactly.
+   ===================================================================== */
+html.xmas-mode{
+  /* Deep pine green / wine red / antique gold / warm ivory, replacing
+     the neon punk-zine palette. --paper stays a light warm cream (as it
+     already was) so every light-background page keeps its original,
+     perfectly legible dark-ink-on-cream contrast — only the "ink" is
+     now green instead of near-black, and the accent colors are jewel
+     tones instead of neon. */
+  --ink:        #15301f;
+  --paper:      #faf3e0;
+  --paper-dark: #ecdfb6;
+  --hotpink:    #a51c30;
+  --orange:     #c9962b;
+  --yellow:     #e8c34a;
+  --acid:       #3c7a4e;
+  --cyan:       #a9d6e5;
+  --purple:     #5c2a4d;
+  --tape:       rgba(201,162,39,.55);
+  --font-display: "Mountains of Christmas", "Arial Black", "Arial Bold", Impact, "Segoe UI Black", system-ui, sans-serif;
+  --font-hand:    "Playfair Display", "Comic Sans MS", "Marker Felt", "Segoe Print", cursive, sans-serif;
+}
+
+/* --- Dark "velvet box" chrome (was flat dark purple #221a33) ---------- */
+html.xmas-mode .webring-widget,
+html.xmas-mode .hit-counter-widget,
+html.xmas-mode .cursor-widget,
+html.xmas-mode .xmas-widget,
+html.xmas-mode .guestbook-widget,
+html.xmas-mode .jackpot-card,
+html.xmas-mode .ticker-alt2,
+html.xmas-mode .vegas-quiz{
+  background: #0d2015;
+}
+html.xmas-mode .pattern-stars .figure-frame{ background: #2a0f14; }
+
+/* --- Header's subtle diagonal texture: white pinstripe -> gold ------- */
+html.xmas-mode .site-header::before{
+  background-image: repeating-linear-gradient(45deg, rgba(232,195,74,.08) 0 2px, transparent 2px 8px);
+}
+
+/* --- Hero photo color-grade: warm violet-black -> deep forest twilight */
+html.xmas-mode .hero-overlay{
+  background: linear-gradient(180deg, rgba(10,20,14,.35), rgba(8,16,12,.8) 70%);
+}
+
+/* --- Body's base vignette: soft black -> soft gold ------------------- */
+html.xmas-mode body{
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(232,195,74,.08) 0, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(232,195,74,.08) 0, transparent 40%);
+}
+
+/* --- Blinkie secondary gradient stops, recolored to the new palette -- */
+html.xmas-mode .blinkie-1{ background: repeating-linear-gradient(90deg, var(--hotpink) 0 6px, #7a1322 6px 12px); }
+html.xmas-mode .blinkie-2{ background: linear-gradient(180deg, var(--purple), #3a1830); }
+html.xmas-mode .blinkie-3{ background: repeating-linear-gradient(45deg, var(--cyan) 0 6px, #6fa8bb 6px 12px); }
+html.xmas-mode .blinkie-4{ background: linear-gradient(180deg, var(--acid), #244d30); }
+html.xmas-mode .blinkie-5{ background: linear-gradient(180deg, var(--orange), #8a6a1a); }
+html.xmas-mode .blinkie-6{ background: linear-gradient(180deg, var(--yellow), #a8821f); }
+
+/* --- Per-page background textures, redesigned for a fancy Christmas
+   look. Pages that were already light stay light (gold/red/green tints
+   on the same cream base, so nothing's legibility changes); pages that
+   were already dark stay dark (their own dedicated text-color tokens
+   are untouched, so contrast is unaffected — only the texture/gradient
+   recipe itself is replaced). -------------------------------------- */
+
+/* History of Us: plain grid -> fine gold pinstripe ("wrapping paper") */
+html.xmas-mode .pattern-graph{
+  background-image:
+    repeating-linear-gradient(45deg, rgba(232,195,74,.16) 0 2px, transparent 2px 28px),
+    repeating-linear-gradient(-45deg, rgba(232,195,74,.16) 0 2px, transparent 2px 28px);
+}
+
+/* Itinerary: plain gray dots -> alternating green/red ornament dots */
+html.xmas-mode .pattern-dots{
+  background-image:
+    radial-gradient(rgba(60,122,78,.3) 2px, transparent 2px),
+    radial-gradient(rgba(165,28,48,.22) 1.6px, transparent 1.6px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+
+/* Date Ideas: hotpink hearts -> holly leaf + berry dot pairs */
+html.xmas-mode .pattern-hearts{
+  background-image:
+    radial-gradient(rgba(60,122,78,.22) 3px, transparent 3px),
+    radial-gradient(rgba(165,28,48,.28) 1.8px, transparent 1.8px);
+  background-size: 38px 38px, 38px 38px;
+  background-position: 0 0, 15px 20px;
+}
+
+/* Prep Guide: gray diagonal checkerboard -> red/green micro-plaid */
+html.xmas-mode .pattern-check{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(165,28,48,.1) 0 4px, transparent 4px 36px),
+    repeating-linear-gradient(90deg, rgba(60,122,78,.1) 0 4px, transparent 4px 36px);
+  background-size: 36px 36px;
+}
+
+/* Carter's To-Do: plain paper grain -> warm gold corner glow + sparkle */
+html.xmas-mode .pattern-paper{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(21,48,31,.045) 0 1px, transparent 1px 30px),
+    radial-gradient(circle at top 30px left 30px, transparent 0 40px, rgba(232,195,74,.55) 40px 44px, transparent 44px 100%),
+    radial-gradient(circle at bottom 30px right 30px, transparent 0 40px, rgba(165,28,48,.4) 40px 44px, transparent 44px 100%);
+}
+
+/* History of Vegas: navy/white stars -> midnight wine sky, gold stars */
+html.xmas-mode .pattern-stars{
+  background-color: #1f0a12;
+  background-image:
+    radial-gradient(rgba(232,195,74,.75) 1px, transparent 1px),
+    radial-gradient(rgba(232,195,74,.4) 1px, transparent 1px);
+}
+
+/* Betty's History: already red/gold — add extra gold shimmer brocade */
+html.xmas-mode .pattern-cloud{
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(232,195,74,.24) 0 58px, transparent 60px),
+    radial-gradient(circle at 68% 8%,  rgba(232,195,74,.2) 0 46px, transparent 48px),
+    radial-gradient(circle at 38% 48%, rgba(232,195,74,.18) 0 70px, transparent 72px),
+    radial-gradient(circle at 88% 55%, rgba(232,195,74,.2) 0 52px, transparent 54px),
+    radial-gradient(circle at 8% 82%,  rgba(232,195,74,.18) 0 62px, transparent 64px),
+    radial-gradient(circle at 60% 90%, rgba(232,195,74,.16) 0 56px, transparent 58px);
+}
+
+/* Rankings: plain gold spotlight -> candy-cane striped beams */
+html.xmas-mode .pattern-spotlight{
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% -20%,
+      rgba(165,28,48,.16) 0deg 6deg, rgba(250,243,224,.1) 6deg 12deg, transparent 12deg 24deg),
+    radial-gradient(circle at 50% -10%, rgba(232,195,74,.24), transparent 60%);
+}
+
+/* Memories: purple/orange sunset -> green/wine/gold fireside glow */
+html.xmas-mode .pattern-sunset{
+  background-color: #15301f;
+  background-image: linear-gradient(180deg, #15301f 0%, #5c0f1e 45%, #a51c30 75%, #e8c34a 100%);
+}
+
+/* Photo Album: brown kraft paper -> red/green plaid scrapbook paper */
+html.xmas-mode .pattern-kraft{
+  background-color: #6b4423;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(165,28,48,.16) 0 8px, transparent 8px 50px),
+    repeating-linear-gradient(90deg, rgba(60,122,78,.16) 0 8px, transparent 8px 50px),
+    radial-gradient(circle at 15% 20%, rgba(0,0,0,.12) 0, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(0,0,0,.12) 0, transparent 45%);
+}
+
+/* Shanghai Planning: red/blue passport stamps -> red/green (keeps red) */
+html.xmas-mode .pattern-passport{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(21,48,31,.045) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at top 34px left 34px, transparent 0 44px, rgba(165,28,48,.5) 44px 48px, transparent 48px 100%),
+    radial-gradient(circle at bottom 40px right 40px, transparent 0 40px, rgba(60,122,78,.5) 40px 44px, transparent 44px 100%),
+    radial-gradient(circle at top 34px right 70px, transparent 0 22px, rgba(165,28,48,.35) 22px 25px, transparent 25px 100%);
 }

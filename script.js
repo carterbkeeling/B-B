@@ -18,6 +18,98 @@
   }
   window.scrollTo(0, 0);
 
+  // Christmas Mode: apply the saved (or default-on) state as early as
+  // possible so there's no flash of the wrong theme. The rest of the
+  // Christmas Mode logic (toggle wiring, decorations, cursors) lives in
+  // its own clearly-labeled section below, right after the confetti engine.
+  var XMAS_KEY = "bb-umerica-xmas-mode-v1";
+  function getXmasMode() {
+    try {
+      var saved = localStorage.getItem(XMAS_KEY);
+      return saved === null ? true : saved === "1";
+    } catch (e) {
+      return true;
+    }
+  }
+  document.documentElement.classList.toggle("xmas-mode", getXmasMode());
+
+  // Christmas Mode decoration data + builders, declared up here (rather
+  // than down in the "CHRISTMAS MODE" section where the rest of the
+  // toggle/cursor/light-strand logic lives) so showPage() below can call
+  // fillPageDecor() for the very first page shown on load — function
+  // declarations are hoisted, but this plain array needs to already be
+  // assigned by then, which it is since this line runs before showPage()
+  // is ever called.
+  var XMAS_ICON_IDS = [
+    "xmas-snowflake", "xmas-snowman", "xmas-gift", "xmas-tree", "xmas-lights",
+    "xmas-santahat", "xmas-mistletoe", "xmas-stocking", "xmas-reindeer", "xmas-doghat"
+  ];
+
+  function makeIconSvg(iconId, size, rotationDeg) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    var extra = "";
+    if (iconId === "xmas-lights") extra = " xmas-icon-lights";
+    if (iconId === "xmas-gift") extra = " xmas-icon-gift";
+    if (iconId === "xmas-tree") extra = " xmas-icon-tree";
+    svg.setAttribute("class", "xmas-icon" + extra);
+    var isLights = iconId === "xmas-lights";
+    svg.setAttribute("width", isLights ? size * 1.8 : size);
+    svg.setAttribute("height", isLights ? size * 0.56 : size);
+    svg.style.setProperty("--xmas-rot", rotationDeg + "deg");
+    if (iconId === "xmas-gift" || iconId === "xmas-tree") {
+      svg.setAttribute("tabindex", "0");
+      svg.setAttribute("role", "button");
+      svg.setAttribute("aria-label", iconId === "xmas-gift" ? "Open this gift" : "Shake this tree");
+    }
+    var use = document.createElementNS(ns, "use");
+    use.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + iconId);
+    use.setAttribute("href", "#" + iconId);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  // Scatters icons down a page's own left/right gutters, spaced by real
+  // measured height (not guessed slots), so dense coverage scales with
+  // however long that specific page's content turns out to be. Runs once
+  // per page, the first time it's actually shown (showPage() calls this),
+  // since a display:none page measures scrollHeight as 0.
+  function fillPageDecor(page) {
+    if (!page || page.dataset.xmasFilled) return;
+    page.dataset.xmasFilled = "true";
+    var layer = document.createElement("div");
+    layer.className = "xmas-decor-layer";
+    layer.setAttribute("aria-hidden", "true");
+
+    var totalHeight = page.scrollHeight || 1200;
+    var narrow = window.innerWidth < 640;
+    var interval = narrow ? 320 : 70;
+    var topMargin = 70;
+    var bottomMargin = 50;
+    var columns = narrow ? ["left"] : ["left", "right"];
+    var iconIdx = 0;
+
+    columns.forEach(function (side, colIdx) {
+      var offset = colIdx === 1 ? interval / 2 : 0;
+      for (var y = topMargin + offset; y < totalHeight - bottomMargin; y += interval) {
+        var iconId = XMAS_ICON_IDS[iconIdx % XMAS_ICON_IDS.length];
+        var size = narrow ? 16 : 26 + (iconIdx % 4) * 5;
+        var rot = ((iconIdx * 37) % 46) - 23;
+        var icon = makeIconSvg(iconId, size, rot);
+        icon.style.top = y + "px";
+        icon.style[side] = (narrow ? 1 : 2 + (iconIdx % 4) * 5) + "px";
+        if (iconIdx % 5 === 0) {
+          icon.classList.add("xmas-twinkle");
+          icon.style.setProperty("--xmas-delay", (iconIdx % 11) * 0.27 + "s");
+        }
+        layer.appendChild(icon);
+        iconIdx++;
+      }
+    });
+
+    page.insertBefore(layer, page.firstChild);
+  }
+
   /* -------------------------------------------------------------------
      TRIP CONFIG — edit here if the date ever changes
      ------------------------------------------------------------------- */
@@ -119,7 +211,10 @@
       var match = p.id === id;
       if (match) found = true;
       p.classList.toggle("active", match);
-      if (match) p.hidden = false;
+      if (match) {
+        p.hidden = false;
+        fillPageDecor(p);
+      }
     });
     if (!found) return;
     if (jackpotAudio) {
@@ -301,6 +396,26 @@
     };
   }
 
+  // Christmas Mode: snowflakes stand in for confetti wherever launchConfetti()
+  // is called (see "CHRISTMAS MODE" section below) — same engine/canvas/loop,
+  // just a gentler, white, swaying piece instead of a fast colorful rectangle.
+  var snowColors = ["#ffffff", "#eaf6ff", "#dcefff"];
+  function makeSnowPiece() {
+    return {
+      type: "snow",
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.5,
+      r: 2 + Math.random() * 4,
+      color: snowColors[Math.floor(Math.random() * snowColors.length)],
+      rotation: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 2,
+      speedY: 0.6 + Math.random() * 1.6,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.01 + Math.random() * 0.02,
+      swayAmp: 0.4 + Math.random() * 1.1
+    };
+  }
+
   var bananaSources = [
     "images/bananas/banana-1.webp",
     "images/bananas/banana-2.png",
@@ -331,8 +446,9 @@
 
   var confettiTimer = null;
   function launchConfetti(durationMs) {
-    var count = 160;
-    for (var i = 0; i < count; i++) confettiPieces.push(makePiece());
+    var isXmas = document.documentElement.classList.contains("xmas-mode");
+    var count = isXmas ? 110 : 160;
+    for (var i = 0; i < count; i++) confettiPieces.push(isXmas ? makeSnowPiece() : makePiece());
     canvas.style.display = "block";
     if (!confettiRunning) {
       confettiRunning = true;
@@ -366,14 +482,32 @@
       return;
     }
     confettiPieces.forEach(function (p) {
-      p.y += p.speedY;
-      p.x += p.speedX;
-      p.rotation += p.rotSpeed;
+      if (p.type === "snow") {
+        p.y += p.speedY;
+        p.swayPhase += p.swaySpeed;
+        p.x += Math.sin(p.swayPhase) * p.swayAmp;
+        p.rotation += p.rotSpeed;
+      } else {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotSpeed;
+      }
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate((p.rotation * Math.PI) / 180);
       if (p.type === "banana") {
         ctx.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
+      } else if (p.type === "snow") {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.5)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-p.r * 1.8, 0); ctx.lineTo(p.r * 1.8, 0);
+        ctx.moveTo(0, -p.r * 1.8); ctx.lineTo(0, p.r * 1.8);
+        ctx.stroke();
       } else {
         ctx.fillStyle = p.color;
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
@@ -383,6 +517,179 @@
     confettiPieces = confettiPieces.filter(function (p) { return p.y < canvas.height + 30; });
     requestAnimationFrame(confettiLoop);
   }
+
+  /* =====================================================================
+     CHRISTMAS MODE — toggle, per-page decorations, holiday cursor labels.
+     Everything here is purely additive and reversible: it only ever adds
+     a class, injects decorative (pointer-events: none) nodes, or swaps
+     button labels/cursor styles while "xmas-mode" is present on <html>.
+     Turning the "Christmas Mode" footer widget off restores the original
+     site exactly — nothing is deleted or rewritten to make room for it.
+     ===================================================================== */
+  (function initChristmasMode() {
+    var xmasToggleBtn = document.getElementById("xmasToggleBtn");
+    var cursorBtns = document.querySelectorAll("#cursorOptions button");
+    var NORMAL_CURSOR_LABELS = { heart: "💗 heart", star: "⭐ star", sparkle: "✨ sparkle" };
+    var XMAS_CURSOR_LABELS = { heart: "❄️ snowflake", star: "🎅 santa hat", sparkle: "🎀 candy cane" };
+
+    function applyCursorLabels(on) {
+      cursorBtns.forEach(function (btn) {
+        var key = btn.dataset.cursor;
+        var labels = on ? XMAS_CURSOR_LABELS : NORMAL_CURSOR_LABELS;
+        if (labels[key]) btn.textContent = labels[key];
+      });
+    }
+
+    function setXmasMode(on) {
+      document.documentElement.classList.toggle("xmas-mode", on);
+      try { localStorage.setItem(XMAS_KEY, on ? "1" : "0"); } catch (e) { /* ignore */ }
+      if (xmasToggleBtn) {
+        xmasToggleBtn.textContent = on ? "Turn Christmas Mode OFF" : "Turn Christmas Mode ON";
+        xmasToggleBtn.classList.toggle("is-off", !on);
+      }
+      applyCursorLabels(on);
+    }
+
+    // Reflect the already-applied (early, anti-flash-of-wrong-theme) state.
+    setXmasMode(getXmasMode());
+
+    if (xmasToggleBtn) {
+      xmasToggleBtn.addEventListener("click", function () {
+        setXmasMode(!document.documentElement.classList.contains("xmas-mode"));
+      });
+    }
+
+    /* --- Per-page decorative icon scatter --------------------------------
+       The ten reusable SVG icons (defined once in the sprite sheet near
+       the top of index.html) get scattered down every page's own left/
+       right gutters by fillPageDecor() (declared near the top of this
+       file, called from showPage() as each page is first shown — see
+       there for why). This just adds the wide-viewport garland on top,
+       which doesn't depend on any one page's height so it can be built
+       once, right here. Pure decoration — never affects layout height,
+       never numbered by the site's editor tool (same as confetti/
+       doodles). */
+    function buildMarginColumn(side) {
+      var col = document.createElement("div");
+      col.className = "xmas-margin-decor xmas-margin-" + side;
+      col.setAttribute("aria-hidden", "true");
+      var count = 16;
+      for (var i = 0; i < count; i++) {
+        var top = (4 + (i * 92) / count) + "%";
+        var iconId = XMAS_ICON_IDS[(side === "left" ? i * 3 : i * 3 + 1) % XMAS_ICON_IDS.length];
+        var rot = i % 2 === 0 ? -14 : 14;
+        var icon = makeIconSvg(iconId, 34 + (i % 3) * 6, rot);
+        icon.style.top = top;
+        icon.style.left = (50 + (i % 4) * 14) + "px";
+        if (i % 4 === 0) {
+          icon.classList.add("xmas-twinkle");
+          icon.style.setProperty("--xmas-delay", (i % 11) * 0.27 + "s");
+        }
+        col.appendChild(icon);
+      }
+      return col;
+    }
+    if (!document.querySelector(".xmas-margin-decor")) {
+      document.body.appendChild(buildMarginColumn("left"));
+      document.body.appendChild(buildMarginColumn("right"));
+    }
+
+    /* --- Blinking light strands, top and bottom of every page ------------ */
+    function buildLightStrand() {
+      var strand = document.createElement("div");
+      strand.className = "xmas-light-strand";
+      strand.setAttribute("aria-hidden", "true");
+      var colors = ["#a51c30", "#e8c34a", "#3c7a4e", "#a9d6e5", "#c9962b"];
+      for (var i = 0; i < 48; i++) {
+        var bulb = document.createElement("span");
+        bulb.className = "xmas-bulb";
+        bulb.style.background = colors[i % colors.length];
+        bulb.style.animationDelay = (i % 9) * 0.18 + "s";
+        strand.appendChild(bulb);
+      }
+      return strand;
+    }
+    if (!document.querySelector(".xmas-light-strand")) {
+      document.body.insertBefore(buildLightStrand(), document.body.firstChild);
+      document.body.appendChild(buildLightStrand());
+    }
+
+    /* --- Gifts you can open, a tree you can shake -------------------------
+       Event-delegated (one listener covers every gift/tree icon on every
+       page, including ones fillPageDecor() hasn't injected yet at the
+       time this runs), so it scales to however many end up on the page
+       without attaching hundreds of individual listeners. */
+    var GIFT_MESSAGES = [
+      "A pair of socks. Classic.",
+      "Gift card to absolutely nowhere in particular.",
+      "It's a lump of coal... that's actually chocolate.",
+      "One (1) hug, redeemable anytime.",
+      "Batteries not included (nothing in here needs them).",
+      "A fruitcake. Someone, somewhere, loves these.",
+      "Congratulations, you win: more wrapping paper.",
+      "An IOU for a hug from Betty.",
+      "A single sock. Its partner is in another gift.",
+      "You get nothing! Good day sir! (jk, have a candy cane)",
+      "A tiny violin, for the next sad moment.",
+      "The gift of this website existing at all."
+    ];
+
+    function showGiftMessage(x, y, text) {
+      var msg = document.createElement("div");
+      msg.className = "xmas-gift-msg";
+      msg.textContent = text;
+      msg.style.left = x + "px";
+      msg.style.top = y + "px";
+      document.body.appendChild(msg);
+      setTimeout(function () { msg.remove(); }, 1800);
+    }
+
+    function openGift(el) {
+      el.classList.remove("popped");
+      void el.offsetWidth;
+      el.classList.add("popped");
+      var rect = el.getBoundingClientRect();
+      showGiftMessage(rect.left + rect.width / 2, rect.top, GIFT_MESSAGES[Math.floor(Math.random() * GIFT_MESSAGES.length)]);
+    }
+
+    function spawnTreeBurst(x, y) {
+      var chars = ["⭐", "✨", "🔔", "🎀"];
+      for (var i = 0; i < 6; i++) {
+        var s = document.createElement("span");
+        s.className = "xmas-tree-burst";
+        s.textContent = chars[Math.floor(Math.random() * chars.length)];
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        var angle = Math.random() * Math.PI * 2;
+        var dist = 36 + Math.random() * 46;
+        s.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(angle) * dist - 20 + "px");
+        document.body.appendChild(s);
+        (function (el) { setTimeout(function () { el.remove(); }, 900); })(s);
+      }
+    }
+
+    function shakeTree(el) {
+      el.classList.remove("shaking");
+      void el.offsetWidth;
+      el.classList.add("shaking");
+      var rect = el.getBoundingClientRect();
+      spawnTreeBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+
+    function handleXmasIconActivate(target) {
+      var gift = target.closest(".xmas-icon-gift");
+      if (gift) { openGift(gift); return true; }
+      var tree = target.closest(".xmas-icon-tree");
+      if (tree) { shakeTree(tree); return true; }
+      return false;
+    }
+    document.addEventListener("click", function (e) { handleXmasIconActivate(e.target); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (handleXmasIconActivate(e.target)) e.preventDefault();
+    });
+  })();
 
   /* Static banana wallpaper for the Jackpot page, filled once on first unlock. */
   var bananaBlanket = document.getElementById("bananaBlanket");
@@ -923,6 +1230,256 @@
     });
   }
 
+  /* Egg 19: Memories page -> pick a random memory from either column. */
+  var randomMemoryBtn = document.getElementById("randomMemoryBtn");
+  var randomMemoryResult = document.getElementById("randomMemoryResult");
+  if (randomMemoryBtn && randomMemoryResult) {
+    randomMemoryBtn.addEventListener("click", function () {
+      var allNames = Array.prototype.slice.call(document.querySelectorAll("#memories .memory-name"));
+      if (!allNames.length) return;
+      var pick = allNames[Math.floor(Math.random() * allNames.length)];
+      randomMemoryResult.hidden = false;
+      randomMemoryResult.textContent = pick.textContent;
+    });
+  }
+
+  /* Egg 20: click the heart pin on the Memories page -> heart rain. */
+  var memoryPinHeart = document.getElementById("memoryPinHeart");
+  if (memoryPinHeart) {
+    memoryPinHeart.addEventListener("click", function () {
+      rainHearts();
+    });
+  }
+
+  /* -----------------------------------------------------------------
+     Photo Album: 6 folders (by week), each opens a modal thumbnail grid;
+     clicking a thumbnail opens a full-size lightbox with prev/next.
+     PLACEHOLDER: every folder's `photos` array is empty. To add real
+     photos, copy image files into images/photo-album/<folder-id>/ and
+     push { src: "...", alt: "..." } entries into the matching array.
+     ----------------------------------------------------------------- */
+  var PHOTO_ALBUM = {
+    week0: { label: "Day 1: Touchdown", photos: [] },
+    week1: { label: "Week 1: Vegas & Road Trip", photos: [] },
+    week2: { label: "Week 2: Meet the Homies", photos: [] },
+    week3: { label: "Week 3: Domestic Life", photos: [] },
+    thanksgiving: { label: "Thanksgiving: California Tour", photos: [] },
+    final: { label: "Late Nov-Dec: Everything Else", photos: [] }
+  };
+
+  var photoFolderBtns = document.querySelectorAll(".photo-folder");
+  if (photoFolderBtns.length) {
+    Object.keys(PHOTO_ALBUM).forEach(function (id) {
+      var countEl = document.querySelector('[data-count-for="' + id + '"]');
+      if (countEl) {
+        var n = PHOTO_ALBUM[id].photos.length;
+        countEl.textContent = n + (n === 1 ? " photo" : " photos");
+      }
+    });
+
+    var photoModalBackdrop = document.getElementById("photoModalBackdrop");
+    var photoModalTitle = document.getElementById("photoModalTitle");
+    var photoModalGrid = document.getElementById("photoModalGrid");
+    var photoModalClose = document.getElementById("photoModalClose");
+
+    var photoLightboxBackdrop = document.getElementById("photoLightboxBackdrop");
+    var photoLightboxImg = document.getElementById("photoLightboxImg");
+    var photoLightboxCounter = document.getElementById("photoLightboxCounter");
+    var photoLightboxClose = document.getElementById("photoLightboxClose");
+    var photoLightboxPrev = document.getElementById("photoLightboxPrev");
+    var photoLightboxNext = document.getElementById("photoLightboxNext");
+
+    var currentFolderId = null;
+    var currentPhotoIndex = 0;
+
+    function openFolder(id) {
+      currentFolderId = id;
+      var folder = PHOTO_ALBUM[id];
+      photoModalTitle.textContent = folder.label;
+      photoModalGrid.innerHTML = "";
+      if (!folder.photos.length) {
+        var empty = document.createElement("p");
+        empty.className = "photo-modal-empty";
+        empty.textContent = "No photos here yet — ask Carter to add some!";
+        photoModalGrid.appendChild(empty);
+      } else {
+        folder.photos.forEach(function (photo, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "photo-modal-thumb";
+          btn.setAttribute("aria-label", "Open photo " + (i + 1));
+          var img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.alt || "";
+          btn.appendChild(img);
+          btn.addEventListener("click", function () { openLightbox(id, i); });
+          photoModalGrid.appendChild(btn);
+        });
+      }
+      photoModalBackdrop.hidden = false;
+    }
+    function closeFolder() { photoModalBackdrop.hidden = true; }
+
+    function openLightbox(id, index) {
+      currentFolderId = id;
+      currentPhotoIndex = index;
+      renderLightbox();
+      photoLightboxBackdrop.hidden = false;
+    }
+    function renderLightbox() {
+      var photos = PHOTO_ALBUM[currentFolderId].photos;
+      var photo = photos[currentPhotoIndex];
+      photoLightboxImg.src = photo.src;
+      photoLightboxImg.alt = photo.alt || "";
+      photoLightboxCounter.textContent = (currentPhotoIndex + 1) + " / " + photos.length;
+    }
+    function closeLightbox() { photoLightboxBackdrop.hidden = true; }
+    function stepLightbox(delta) {
+      var photos = PHOTO_ALBUM[currentFolderId].photos;
+      currentPhotoIndex = (currentPhotoIndex + delta + photos.length) % photos.length;
+      renderLightbox();
+    }
+
+    photoFolderBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { openFolder(btn.dataset.folder); });
+    });
+    photoModalClose.addEventListener("click", closeFolder);
+    photoModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === photoModalBackdrop) closeFolder();
+    });
+    photoLightboxClose.addEventListener("click", closeLightbox);
+    photoLightboxBackdrop.addEventListener("click", function (e) {
+      if (e.target === photoLightboxBackdrop) closeLightbox();
+    });
+    photoLightboxPrev.addEventListener("click", function () { stepLightbox(-1); });
+    photoLightboxNext.addEventListener("click", function () { stepLightbox(1); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!photoLightboxBackdrop.hidden) closeLightbox();
+        else if (!photoModalBackdrop.hidden) closeFolder();
+      }
+      if (!photoLightboxBackdrop.hidden) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      }
+    });
+  }
+
+  /* -------------------------------------------------------------------
+     Shanghai Planning: a categorized to-do checklist (same localStorage
+     pattern as the Carter's To-Do page, but grouped into sections with
+     their own sub-progress counters). PLACEHOLDER: every item is [TBD]
+     until Carter sends his real Shanghai-move list.
+     ------------------------------------------------------------------- */
+  var SHANGHAI_STORAGE_KEY = "bb-umerica-shanghai-state-v1";
+  var shanghaiInputs = document.querySelectorAll("#shanghaiCategories input[type=checkbox]");
+  var shanghaiOverallProgress = document.getElementById("shanghaiOverallProgress");
+
+  function loadShanghaiState() {
+    try {
+      var raw = localStorage.getItem(SHANGHAI_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveShanghaiState(state) {
+    try {
+      localStorage.setItem(SHANGHAI_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      /* localStorage unavailable (private mode etc.) -- fail silently */
+    }
+  }
+
+  function refreshShanghaiProgress() {
+    if (!shanghaiInputs.length) return;
+    var totalAll = shanghaiInputs.length;
+    var doneAll = 0;
+    var byCategory = {};
+    shanghaiInputs.forEach(function (input) {
+      var cat = input.dataset.category;
+      if (!byCategory[cat]) byCategory[cat] = { done: 0, total: 0 };
+      byCategory[cat].total++;
+      if (input.checked) {
+        byCategory[cat].done++;
+        doneAll++;
+      }
+    });
+    Object.keys(byCategory).forEach(function (cat) {
+      var el = document.querySelector('[data-progress-for="' + cat + '"]');
+      if (el) el.textContent = byCategory[cat].done + " / " + byCategory[cat].total;
+    });
+    shanghaiOverallProgress.textContent = doneAll + " / " + totalAll + " done - " +
+      (doneAll === totalAll ? "READY TO BOARD. probably. maybe pack first." : "the move is getting real");
+    shanghaiOverallProgress.classList.toggle("all-done", doneAll === totalAll && totalAll > 0);
+    if (doneAll === totalAll && totalAll > 0) {
+      launchConfetti(2500);
+    }
+  }
+
+  (function initShanghaiChecklist() {
+    if (!shanghaiInputs.length) return;
+    var state = loadShanghaiState();
+    shanghaiInputs.forEach(function (input) {
+      var id = input.dataset.id;
+      if (state[id]) input.checked = true;
+      input.addEventListener("change", function () {
+        var s = loadShanghaiState();
+        s[id] = input.checked;
+        saveShanghaiState(s);
+        refreshShanghaiProgress();
+      });
+    });
+    refreshShanghaiProgress();
+  })();
+
+  /* Egg 21: stamp the passport for a random customs-style remark. */
+  var shanghaiStampBtn = document.getElementById("shanghaiStampBtn");
+  var shanghaiStampResult = document.getElementById("shanghaiStampResult");
+  var shanghaiStamps = [
+    "APPROVED FOR ADVENTURE. Welcome aboard.",
+    "ENTRY GRANTED. Declared: zero chill, maximum excitement.",
+    "VISA STATUS: VIBES ARE IMMACULATE.",
+    "STAMPED. No turning back now.",
+    "CUSTOMS NOTE: bringing one (1) black cat's worth of anxiety.",
+    "WELCOME TO SHANGHAI. Please remain seated until the panic has come to a complete stop.",
+    "OFFICIALLY A FOREIGNER NOW. Act accordingly.",
+    "APPROVED. Noodles await on the other side."
+  ];
+  if (shanghaiStampBtn) {
+    shanghaiStampBtn.addEventListener("click", function () {
+      shanghaiStampBtn.classList.remove("stamped");
+      void shanghaiStampBtn.offsetWidth;
+      shanghaiStampBtn.classList.add("stamped");
+      shanghaiStampResult.textContent = shanghaiStamps[Math.floor(Math.random() * shanghaiStamps.length)];
+      shanghaiStampResult.hidden = false;
+    });
+  }
+
+  /* Egg 22: suitcase button packs a random (silly) item. */
+  var shanghaiSuitcaseBtn = document.getElementById("shanghaiSuitcaseBtn");
+  var shanghaiSuitcaseResult = document.getElementById("shanghaiSuitcaseResult");
+  var shanghaiSuitcaseItems = [
+    "A phrasebook you will absolutely never open.",
+    "One (1) jar of peanut butter, because apparently that's a whole thing.",
+    "A photo of the cat, for emotional support.",
+    "Way too many power adapters.",
+    "A single hoodie that will not be warm enough.",
+    "Every USB cable you own, none of which you'll need.",
+    "An empty suitcase pocket specifically reserved for regret.",
+    "Snacks that will not survive the flight."
+  ];
+  if (shanghaiSuitcaseBtn) {
+    shanghaiSuitcaseBtn.addEventListener("click", function () {
+      shanghaiSuitcaseBtn.classList.remove("packed");
+      void shanghaiSuitcaseBtn.offsetWidth;
+      shanghaiSuitcaseBtn.classList.add("packed");
+      shanghaiSuitcaseResult.textContent = "📦 " + shanghaiSuitcaseItems[Math.floor(Math.random() * shanghaiSuitcaseItems.length)];
+      shanghaiSuitcaseResult.hidden = false;
+    });
+  }
+
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
   var dateIdeasCluePopup = document.getElementById("dateIdeasCluePopup");
@@ -1456,15 +2013,16 @@
     var bubble = document.getElementById("mascotBubble");
     if (!mascot || !bubble) return;
     var lines = [
-      "Whoa mama",
-      "is it November yet",
-      "Where are you",
-      "Are u also freaking out"
+      "Is it February yet",
+      "MY SPOUSE",
+      "KSM misses you"
     ];
+    var lineIndex = 0;
     var reactTimer = null;
     mascot.addEventListener("click", function () {
       mascot.classList.add("reacting");
-      bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
+      bubble.textContent = lines[lineIndex];
+      lineIndex = (lineIndex + 1) % lines.length;
       bubble.hidden = false;
       clearTimeout(reactTimer);
       reactTimer = setTimeout(function () {
