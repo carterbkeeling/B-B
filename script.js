@@ -1706,15 +1706,16 @@
     var bubble = document.getElementById("mascotBubble");
     if (!mascot || !bubble) return;
     var lines = [
-      "Whoa mama",
-      "is it November yet",
-      "Where are you",
-      "Are u also freaking out"
+      "Is it February yet",
+      "MY SPOUSE",
+      "KSM misses you"
     ];
+    var lineIndex = 0;
     var reactTimer = null;
     mascot.addEventListener("click", function () {
       mascot.classList.add("reacting");
-      bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
+      bubble.textContent = lines[lineIndex];
+      lineIndex = (lineIndex + 1) % lines.length;
       bubble.hidden = false;
       clearTimeout(reactTimer);
       reactTimer = setTimeout(function () {
