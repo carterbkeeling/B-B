@@ -4,10 +4,12 @@
    Only system fonts are used so this works fully offline, with a few
    deliberate exceptions: Betty's B+B History (Ma Shan Zheng calligraphy),
    Rankings (Bebas Neue condensed display), Memories (Caveat handwriting),
-   Photo Album (Permanent Marker sticker/label lettering), and Shanghai
-   Planning (Special Elite typewriter) each load one Google Font for
-   their own display type, all with a site-native fallback if the
-   request ever fails.
+   Photo Album (Permanent Marker sticker/label lettering), Shanghai
+   Planning (Special Elite typewriter), and Christmas Mode (Mountains of
+   Christmas display script + Playfair Display elegant serif, swapped in
+   site-wide via --font-display/--font-hand only while that mode is on)
+   each load one Google Font for their own display type, all with a
+   site-native fallback if the request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -3269,5 +3271,180 @@ html.xmas-mode body.cursor-sparkle, html.xmas-mode body.cursor-sparkle *{
 
 /* --- "SHE IS COMING" ransom-note glow: rainbow -> red/white/green ----- */
 html.xmas-mode .zine-strip::before{
-  background: conic-gradient(from 0deg, #c0392b, #ffffff, #1e7a3c, #ffffff, #c0392b, #1e7a3c, #ffffff, #c0392b);
+  background: conic-gradient(from 0deg, var(--hotpink), #ffffff, var(--acid), #ffffff, var(--hotpink), var(--acid), #ffffff, var(--hotpink));
+}
+
+/* =====================================================================
+   21B. CHRISTMAS MODE — FULL VISUAL OVERHAUL (palette, fonts, textures).
+   Still entirely gated by "xmas-mode" on <html>, and still purely
+   additive/overriding — nothing above this point was rewritten to make
+   room for it. The site is built almost entirely on the custom
+   properties below (--ink, --paper, --hotpink, --orange, --yellow,
+   --acid, --cyan, --purple, --tape, --font-display, --font-hand), so
+   redefining them here recolors and re-fonts the vast majority of the
+   site's chrome automatically: nav buttons, borders, shadows, tickers,
+   badges, widgets, every heading. The rules below handle the handful of
+   spots that use hardcoded colors instead of these tokens (so they
+   don't recolor on their own), plus a bespoke festive background
+   texture for every page. Turning Christmas Mode off (or deleting this
+   whole section) restores the original punk-zine palette, fonts, and
+   textures exactly.
+   ===================================================================== */
+html.xmas-mode{
+  /* Deep pine green / wine red / antique gold / warm ivory, replacing
+     the neon punk-zine palette. --paper stays a light warm cream (as it
+     already was) so every light-background page keeps its original,
+     perfectly legible dark-ink-on-cream contrast — only the "ink" is
+     now green instead of near-black, and the accent colors are jewel
+     tones instead of neon. */
+  --ink:        #15301f;
+  --paper:      #faf3e0;
+  --paper-dark: #ecdfb6;
+  --hotpink:    #a51c30;
+  --orange:     #c9962b;
+  --yellow:     #e8c34a;
+  --acid:       #3c7a4e;
+  --cyan:       #a9d6e5;
+  --purple:     #5c2a4d;
+  --tape:       rgba(201,162,39,.55);
+  --font-display: "Mountains of Christmas", "Arial Black", "Arial Bold", Impact, "Segoe UI Black", system-ui, sans-serif;
+  --font-hand:    "Playfair Display", "Comic Sans MS", "Marker Felt", "Segoe Print", cursive, sans-serif;
+}
+
+/* --- Dark "velvet box" chrome (was flat dark purple #221a33) ---------- */
+html.xmas-mode .webring-widget,
+html.xmas-mode .hit-counter-widget,
+html.xmas-mode .cursor-widget,
+html.xmas-mode .xmas-widget,
+html.xmas-mode .guestbook-widget,
+html.xmas-mode .jackpot-card,
+html.xmas-mode .ticker-alt2,
+html.xmas-mode .vegas-quiz{
+  background: #0d2015;
+}
+html.xmas-mode .pattern-stars .figure-frame{ background: #2a0f14; }
+
+/* --- Header's subtle diagonal texture: white pinstripe -> gold ------- */
+html.xmas-mode .site-header::before{
+  background-image: repeating-linear-gradient(45deg, rgba(232,195,74,.08) 0 2px, transparent 2px 8px);
+}
+
+/* --- Hero photo color-grade: warm violet-black -> deep forest twilight */
+html.xmas-mode .hero-overlay{
+  background: linear-gradient(180deg, rgba(10,20,14,.35), rgba(8,16,12,.8) 70%);
+}
+
+/* --- Body's base vignette: soft black -> soft gold ------------------- */
+html.xmas-mode body{
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(232,195,74,.08) 0, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(232,195,74,.08) 0, transparent 40%);
+}
+
+/* --- Blinkie secondary gradient stops, recolored to the new palette -- */
+html.xmas-mode .blinkie-1{ background: repeating-linear-gradient(90deg, var(--hotpink) 0 6px, #7a1322 6px 12px); }
+html.xmas-mode .blinkie-2{ background: linear-gradient(180deg, var(--purple), #3a1830); }
+html.xmas-mode .blinkie-3{ background: repeating-linear-gradient(45deg, var(--cyan) 0 6px, #6fa8bb 6px 12px); }
+html.xmas-mode .blinkie-4{ background: linear-gradient(180deg, var(--acid), #244d30); }
+html.xmas-mode .blinkie-5{ background: linear-gradient(180deg, var(--orange), #8a6a1a); }
+html.xmas-mode .blinkie-6{ background: linear-gradient(180deg, var(--yellow), #a8821f); }
+
+/* --- Per-page background textures, redesigned for a fancy Christmas
+   look. Pages that were already light stay light (gold/red/green tints
+   on the same cream base, so nothing's legibility changes); pages that
+   were already dark stay dark (their own dedicated text-color tokens
+   are untouched, so contrast is unaffected — only the texture/gradient
+   recipe itself is replaced). -------------------------------------- */
+
+/* History of Us: plain grid -> fine gold pinstripe ("wrapping paper") */
+html.xmas-mode .pattern-graph{
+  background-image:
+    repeating-linear-gradient(45deg, rgba(232,195,74,.16) 0 2px, transparent 2px 28px),
+    repeating-linear-gradient(-45deg, rgba(232,195,74,.16) 0 2px, transparent 2px 28px);
+}
+
+/* Itinerary: plain gray dots -> alternating green/red ornament dots */
+html.xmas-mode .pattern-dots{
+  background-image:
+    radial-gradient(rgba(60,122,78,.3) 2px, transparent 2px),
+    radial-gradient(rgba(165,28,48,.22) 1.6px, transparent 1.6px);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 17px 17px;
+}
+
+/* Date Ideas: hotpink hearts -> holly leaf + berry dot pairs */
+html.xmas-mode .pattern-hearts{
+  background-image:
+    radial-gradient(rgba(60,122,78,.22) 3px, transparent 3px),
+    radial-gradient(rgba(165,28,48,.28) 1.8px, transparent 1.8px);
+  background-size: 38px 38px, 38px 38px;
+  background-position: 0 0, 15px 20px;
+}
+
+/* Prep Guide: gray diagonal checkerboard -> red/green micro-plaid */
+html.xmas-mode .pattern-check{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(165,28,48,.1) 0 4px, transparent 4px 36px),
+    repeating-linear-gradient(90deg, rgba(60,122,78,.1) 0 4px, transparent 4px 36px);
+  background-size: 36px 36px;
+}
+
+/* Carter's To-Do: plain paper grain -> warm gold corner glow + sparkle */
+html.xmas-mode .pattern-paper{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(21,48,31,.045) 0 1px, transparent 1px 30px),
+    radial-gradient(circle at top 30px left 30px, transparent 0 40px, rgba(232,195,74,.55) 40px 44px, transparent 44px 100%),
+    radial-gradient(circle at bottom 30px right 30px, transparent 0 40px, rgba(165,28,48,.4) 40px 44px, transparent 44px 100%);
+}
+
+/* History of Vegas: navy/white stars -> midnight wine sky, gold stars */
+html.xmas-mode .pattern-stars{
+  background-color: #1f0a12;
+  background-image:
+    radial-gradient(rgba(232,195,74,.75) 1px, transparent 1px),
+    radial-gradient(rgba(232,195,74,.4) 1px, transparent 1px);
+}
+
+/* Betty's History: already red/gold — add extra gold shimmer brocade */
+html.xmas-mode .pattern-cloud{
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(232,195,74,.24) 0 58px, transparent 60px),
+    radial-gradient(circle at 68% 8%,  rgba(232,195,74,.2) 0 46px, transparent 48px),
+    radial-gradient(circle at 38% 48%, rgba(232,195,74,.18) 0 70px, transparent 72px),
+    radial-gradient(circle at 88% 55%, rgba(232,195,74,.2) 0 52px, transparent 54px),
+    radial-gradient(circle at 8% 82%,  rgba(232,195,74,.18) 0 62px, transparent 64px),
+    radial-gradient(circle at 60% 90%, rgba(232,195,74,.16) 0 56px, transparent 58px);
+}
+
+/* Rankings: plain gold spotlight -> candy-cane striped beams */
+html.xmas-mode .pattern-spotlight{
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% -20%,
+      rgba(165,28,48,.16) 0deg 6deg, rgba(250,243,224,.1) 6deg 12deg, transparent 12deg 24deg),
+    radial-gradient(circle at 50% -10%, rgba(232,195,74,.24), transparent 60%);
+}
+
+/* Memories: purple/orange sunset -> green/wine/gold fireside glow */
+html.xmas-mode .pattern-sunset{
+  background-color: #15301f;
+  background-image: linear-gradient(180deg, #15301f 0%, #5c0f1e 45%, #a51c30 75%, #e8c34a 100%);
+}
+
+/* Photo Album: brown kraft paper -> red/green plaid scrapbook paper */
+html.xmas-mode .pattern-kraft{
+  background-color: #6b4423;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(165,28,48,.16) 0 8px, transparent 8px 50px),
+    repeating-linear-gradient(90deg, rgba(60,122,78,.16) 0 8px, transparent 8px 50px),
+    radial-gradient(circle at 15% 20%, rgba(0,0,0,.12) 0, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(0,0,0,.12) 0, transparent 45%);
+}
+
+/* Shanghai Planning: red/blue passport stamps -> red/green (keeps red) */
+html.xmas-mode .pattern-passport{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(21,48,31,.045) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at top 34px left 34px, transparent 0 44px, rgba(165,28,48,.5) 44px 48px, transparent 48px 100%),
+    radial-gradient(circle at bottom 40px right 40px, transparent 0 40px, rgba(60,122,78,.5) 40px 44px, transparent 44px 100%),
+    radial-gradient(circle at top 34px right 70px, transparent 0 22px, rgba(165,28,48,.35) 22px 25px, transparent 25px 100%);
 }
