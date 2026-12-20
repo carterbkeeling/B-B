@@ -3210,26 +3210,90 @@ body.cursor-sparkle, body.cursor-sparkle *{
    state.
    ===================================================================== */
 
-/* --- Per-page scattered decorations (snowflakes, snowmen, etc.) ------ */
+/* --- Per-page scattered decorations (snowflakes, snowmen, etc.) ------
+   No drop-shadow filter here deliberately: at the hundreds-of-icons
+   scale this section goes for, a per-icon filter is the one thing that
+   actually costs real paint time, so these stay flat. */
 .xmas-decor-layer{
   position: absolute;
   inset: 0;
   overflow: visible;
   pointer-events: none;
-  z-index: 0;
+  z-index: 6;
 }
 html:not(.xmas-mode) .xmas-decor-layer{ display: none !important; }
 .xmas-icon{
   position: absolute;
   transform: rotate(var(--xmas-rot, 0deg));
-  filter: drop-shadow(2px 3px 0 rgba(0,0,0,.25));
 }
-.xmas-icon.xmas-icon-lights{ filter: drop-shadow(1px 2px 0 rgba(0,0,0,.3)); }
 @media (max-width: 640px){
-  /* Fewer, smaller icons on narrow screens so nothing crowds the content */
-  .xmas-icon.xmas-slot-4, .xmas-icon.xmas-slot-5,
-  .xmas-icon.xmas-slot-6, .xmas-icon.xmas-slot-7{ display: none; }
-  .xmas-icon{ transform: scale(.78) rotate(var(--xmas-rot, 0deg)); }
+  .xmas-icon{ transform: scale(.85) rotate(var(--xmas-rot, 0deg)); }
+}
+
+/* Gentle staggered twinkle (opacity-only -> cheap, GPU-composited, and
+   each instance gets its own --xmas-delay so hundreds of these never
+   pulse in unison, i.e. never reads as a strobe). */
+.xmas-icon.xmas-twinkle{
+  animation: xmasTwinkle 2.2s ease-in-out infinite;
+  animation-delay: var(--xmas-delay, 0s);
+}
+@keyframes xmasTwinkle{
+  0%, 100%{ opacity: 1; }
+  50%{ opacity: .3; }
+}
+
+/* Gifts you can open, a tree you can shake. */
+.xmas-icon-gift, .xmas-icon-tree{ pointer-events: auto; cursor: pointer; }
+.xmas-icon-gift:focus-visible, .xmas-icon-tree:focus-visible{ outline: 2px dashed var(--ink); outline-offset: 2px; }
+.xmas-icon-gift.popped{ animation: xmasGiftPop .5s ease; }
+@keyframes xmasGiftPop{
+  0%{ transform: scale(1) rotate(var(--xmas-rot, 0deg)); }
+  30%{ transform: scale(1.35) rotate(calc(var(--xmas-rot, 0deg) - 8deg)); }
+  60%{ transform: scale(.9) rotate(calc(var(--xmas-rot, 0deg) + 6deg)); }
+  100%{ transform: scale(1) rotate(var(--xmas-rot, 0deg)); }
+}
+.xmas-icon-tree.shaking{ animation: xmasTreeShake .5s ease; }
+@keyframes xmasTreeShake{
+  0%, 100%{ transform: rotate(var(--xmas-rot, 0deg)); }
+  20%{ transform: rotate(calc(var(--xmas-rot, 0deg) - 12deg)); }
+  40%{ transform: rotate(calc(var(--xmas-rot, 0deg) + 10deg)); }
+  60%{ transform: rotate(calc(var(--xmas-rot, 0deg) - 8deg)); }
+  80%{ transform: rotate(calc(var(--xmas-rot, 0deg) + 6deg)); }
+}
+
+.xmas-gift-msg{
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 6px 10px;
+  font-family: var(--font-hand);
+  font-size: .85rem;
+  max-width: 200px;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--hotpink);
+  animation: xmasGiftMsg 1.8s ease forwards;
+}
+@keyframes xmasGiftMsg{
+  0%{ opacity: 0; transform: translate(-50%, -90%) scale(.8); }
+  15%{ opacity: 1; transform: translate(-50%, -112%) scale(1); }
+  80%{ opacity: 1; }
+  100%{ opacity: 0; transform: translate(-50%, -132%) scale(.95); }
+}
+
+.xmas-tree-burst{
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  font-size: 1.2rem;
+  transform: translate(-50%, -50%);
+  animation: xmasTreeBurst .85s ease-out forwards;
+}
+@keyframes xmasTreeBurst{
+  to{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.4); opacity: 0; }
 }
 
 /* --- Wide-viewport margin garland (persistent chrome, every page) ---- */
@@ -3242,6 +3306,7 @@ html:not(.xmas-mode) .xmas-decor-layer{ display: none !important; }
   z-index: 1;
   display: none;
 }
+.xmas-margin-decor .xmas-icon-gift, .xmas-margin-decor .xmas-icon-tree{ pointer-events: auto; }
 .xmas-margin-decor.xmas-margin-left{ left: 0; }
 .xmas-margin-decor.xmas-margin-right{ right: 0; }
 html.xmas-mode .xmas-margin-decor{ display: block; }
@@ -3251,7 +3316,33 @@ html.xmas-mode .xmas-margin-decor{ display: block; }
 @media (max-width: 1339px){
   .xmas-margin-decor{ display: none !important; }
 }
-.xmas-margin-decor .xmas-icon{ filter: drop-shadow(2px 3px 0 rgba(0,0,0,.2)); opacity: .9; }
+
+/* --- Blinking light strands, top and bottom of every page ------------- */
+.xmas-light-strand{ display: none; }
+html.xmas-mode .xmas-light-strand{
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 6px 4px;
+  background: #0d2015;
+  position: relative;
+  z-index: 5;
+}
+.xmas-bulb{
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 45% 45%;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: xmasBulbTwinkle 1.6s ease-in-out infinite;
+}
+@keyframes xmasBulbTwinkle{
+  0%, 100%{ opacity: 1; filter: brightness(1); }
+  50%{ opacity: .55; filter: brightness(1.5); }
+}
+@media (max-width: 640px){
+  .xmas-bulb{ width: 7px; height: 10px; }
+}
 
 /* --- Christmas Mode toggle widget icon flourish ----------------------- */
 .xmas-widget{ position: relative; }

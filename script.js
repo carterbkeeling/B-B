@@ -33,6 +33,83 @@
   }
   document.documentElement.classList.toggle("xmas-mode", getXmasMode());
 
+  // Christmas Mode decoration data + builders, declared up here (rather
+  // than down in the "CHRISTMAS MODE" section where the rest of the
+  // toggle/cursor/light-strand logic lives) so showPage() below can call
+  // fillPageDecor() for the very first page shown on load — function
+  // declarations are hoisted, but this plain array needs to already be
+  // assigned by then, which it is since this line runs before showPage()
+  // is ever called.
+  var XMAS_ICON_IDS = [
+    "xmas-snowflake", "xmas-snowman", "xmas-gift", "xmas-tree", "xmas-lights",
+    "xmas-santahat", "xmas-mistletoe", "xmas-stocking", "xmas-reindeer", "xmas-doghat"
+  ];
+
+  function makeIconSvg(iconId, size, rotationDeg) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    var extra = "";
+    if (iconId === "xmas-lights") extra = " xmas-icon-lights";
+    if (iconId === "xmas-gift") extra = " xmas-icon-gift";
+    if (iconId === "xmas-tree") extra = " xmas-icon-tree";
+    svg.setAttribute("class", "xmas-icon" + extra);
+    var isLights = iconId === "xmas-lights";
+    svg.setAttribute("width", isLights ? size * 1.8 : size);
+    svg.setAttribute("height", isLights ? size * 0.56 : size);
+    svg.style.setProperty("--xmas-rot", rotationDeg + "deg");
+    if (iconId === "xmas-gift" || iconId === "xmas-tree") {
+      svg.setAttribute("tabindex", "0");
+      svg.setAttribute("role", "button");
+      svg.setAttribute("aria-label", iconId === "xmas-gift" ? "Open this gift" : "Shake this tree");
+    }
+    var use = document.createElementNS(ns, "use");
+    use.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + iconId);
+    use.setAttribute("href", "#" + iconId);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  // Scatters icons down a page's own left/right gutters, spaced by real
+  // measured height (not guessed slots), so dense coverage scales with
+  // however long that specific page's content turns out to be. Runs once
+  // per page, the first time it's actually shown (showPage() calls this),
+  // since a display:none page measures scrollHeight as 0.
+  function fillPageDecor(page) {
+    if (!page || page.dataset.xmasFilled) return;
+    page.dataset.xmasFilled = "true";
+    var layer = document.createElement("div");
+    layer.className = "xmas-decor-layer";
+    layer.setAttribute("aria-hidden", "true");
+
+    var totalHeight = page.scrollHeight || 1200;
+    var narrow = window.innerWidth < 640;
+    var interval = narrow ? 320 : 70;
+    var topMargin = 70;
+    var bottomMargin = 50;
+    var columns = narrow ? ["left"] : ["left", "right"];
+    var iconIdx = 0;
+
+    columns.forEach(function (side, colIdx) {
+      var offset = colIdx === 1 ? interval / 2 : 0;
+      for (var y = topMargin + offset; y < totalHeight - bottomMargin; y += interval) {
+        var iconId = XMAS_ICON_IDS[iconIdx % XMAS_ICON_IDS.length];
+        var size = narrow ? 16 : 26 + (iconIdx % 4) * 5;
+        var rot = ((iconIdx * 37) % 46) - 23;
+        var icon = makeIconSvg(iconId, size, rot);
+        icon.style.top = y + "px";
+        icon.style[side] = (narrow ? 1 : 2 + (iconIdx % 4) * 5) + "px";
+        if (iconIdx % 5 === 0) {
+          icon.classList.add("xmas-twinkle");
+          icon.style.setProperty("--xmas-delay", (iconIdx % 11) * 0.27 + "s");
+        }
+        layer.appendChild(icon);
+        iconIdx++;
+      }
+    });
+
+    page.insertBefore(layer, page.firstChild);
+  }
+
   /* -------------------------------------------------------------------
      TRIP CONFIG — edit here if the date ever changes
      ------------------------------------------------------------------- */
@@ -134,7 +211,10 @@
       var match = p.id === id;
       if (match) found = true;
       p.classList.toggle("active", match);
-      if (match) p.hidden = false;
+      if (match) {
+        p.hidden = false;
+        fillPageDecor(p);
+      }
     });
     if (!found) return;
     if (jackpotAudio) {
@@ -480,89 +560,135 @@
     }
 
     /* --- Per-page decorative icon scatter --------------------------------
-       Ten reusable SVG icons (defined once in the sprite sheet near the
-       top of index.html) get scattered into every .page section's
-       corners/gutters, plus a wide-viewport garland down the left/right
-       margins. Pure decoration — never affects layout height, never
-       numbered by the site's editor tool (same as confetti/doodles). */
-    var XMAS_ICON_IDS = [
-      "xmas-snowflake", "xmas-snowman", "xmas-gift", "xmas-tree", "xmas-lights",
-      "xmas-santahat", "xmas-mistletoe", "xmas-stocking", "xmas-reindeer", "xmas-doghat"
-    ];
-
-    function makeIconSvg(iconId, size, rotationDeg) {
-      var ns = "http://www.w3.org/2000/svg";
-      var svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("class", "xmas-icon" + (iconId === "xmas-lights" ? " xmas-icon-lights" : ""));
-      var isLights = iconId === "xmas-lights";
-      svg.setAttribute("width", isLights ? size * 1.8 : size);
-      svg.setAttribute("height", isLights ? size * 0.56 : size);
-      svg.style.setProperty("--xmas-rot", rotationDeg + "deg");
-      var use = document.createElementNS(ns, "use");
-      use.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + iconId);
-      use.setAttribute("href", "#" + iconId);
-      svg.appendChild(use);
-      return svg;
-    }
-
-    // Corner/gutter slots, anchored with fixed px offsets from each page's
-    // own edges (not percentages) so placement stays correct no matter how
-    // tall that particular page's content is.
-    var PAGE_SLOTS = [
-      { top: "14px", left: "10px" },
-      { top: "14px", right: "10px" },
-      { top: "150px", left: "4px" },
-      { top: "150px", right: "4px" },
-      { bottom: "170px", left: "6px" },
-      { bottom: "170px", right: "6px" },
-      { bottom: "16px", left: "10px" },
-      { bottom: "16px", right: "10px" }
-    ];
-
-    function injectPageDecor() {
-      var pages = document.querySelectorAll(".page");
-      pages.forEach(function (page, pageIdx) {
-        if (page.querySelector(".xmas-decor-layer")) return;
-        var layer = document.createElement("div");
-        layer.className = "xmas-decor-layer";
-        layer.setAttribute("aria-hidden", "true");
-        PAGE_SLOTS.forEach(function (slot, slotIdx) {
-          var iconId = XMAS_ICON_IDS[(pageIdx * 3 + slotIdx * 2) % XMAS_ICON_IDS.length];
-          var size = 30 + ((pageIdx + slotIdx) % 4) * 5;
-          var rot = ((pageIdx * 37 + slotIdx * 23) % 40) - 20;
-          var icon = makeIconSvg(iconId, size, rot);
-          icon.classList.add("xmas-slot-" + slotIdx);
-          Object.keys(slot).forEach(function (k) { icon.style[k] = slot[k]; });
-          layer.appendChild(icon);
-        });
-        page.insertBefore(layer, page.firstChild);
-      });
-    }
-    injectPageDecor();
-
-    // Wide-viewport margin garland: a handful of icons down the left/right
-    // gutters, outside the 1100px content column. Lives in the persistent
-    // chrome (outside the tab-switched pages), so it's built once and
-    // applies to every page automatically via fixed positioning.
+       The ten reusable SVG icons (defined once in the sprite sheet near
+       the top of index.html) get scattered down every page's own left/
+       right gutters by fillPageDecor() (declared near the top of this
+       file, called from showPage() as each page is first shown — see
+       there for why). This just adds the wide-viewport garland on top,
+       which doesn't depend on any one page's height so it can be built
+       once, right here. Pure decoration — never affects layout height,
+       never numbered by the site's editor tool (same as confetti/
+       doodles). */
     function buildMarginColumn(side) {
       var col = document.createElement("div");
       col.className = "xmas-margin-decor xmas-margin-" + side;
       col.setAttribute("aria-hidden", "true");
-      var positions = ["8%", "28%", "48%", "68%", "88%"];
-      positions.forEach(function (top, i) {
-        var iconId = XMAS_ICON_IDS[(side === "left" ? i * 2 : i * 2 + 1) % XMAS_ICON_IDS.length];
+      var count = 16;
+      for (var i = 0; i < count; i++) {
+        var top = (4 + (i * 92) / count) + "%";
+        var iconId = XMAS_ICON_IDS[(side === "left" ? i * 3 : i * 3 + 1) % XMAS_ICON_IDS.length];
         var rot = i % 2 === 0 ? -14 : 14;
-        var icon = makeIconSvg(iconId, 40, rot);
+        var icon = makeIconSvg(iconId, 34 + (i % 3) * 6, rot);
         icon.style.top = top;
-        icon.style.left = "60px";
+        icon.style.left = (50 + (i % 4) * 14) + "px";
+        if (i % 4 === 0) {
+          icon.classList.add("xmas-twinkle");
+          icon.style.setProperty("--xmas-delay", (i % 11) * 0.27 + "s");
+        }
         col.appendChild(icon);
-      });
+      }
       return col;
     }
     if (!document.querySelector(".xmas-margin-decor")) {
       document.body.appendChild(buildMarginColumn("left"));
       document.body.appendChild(buildMarginColumn("right"));
     }
+
+    /* --- Blinking light strands, top and bottom of every page ------------ */
+    function buildLightStrand() {
+      var strand = document.createElement("div");
+      strand.className = "xmas-light-strand";
+      strand.setAttribute("aria-hidden", "true");
+      var colors = ["#a51c30", "#e8c34a", "#3c7a4e", "#a9d6e5", "#c9962b"];
+      for (var i = 0; i < 48; i++) {
+        var bulb = document.createElement("span");
+        bulb.className = "xmas-bulb";
+        bulb.style.background = colors[i % colors.length];
+        bulb.style.animationDelay = (i % 9) * 0.18 + "s";
+        strand.appendChild(bulb);
+      }
+      return strand;
+    }
+    if (!document.querySelector(".xmas-light-strand")) {
+      document.body.insertBefore(buildLightStrand(), document.body.firstChild);
+      document.body.appendChild(buildLightStrand());
+    }
+
+    /* --- Gifts you can open, a tree you can shake -------------------------
+       Event-delegated (one listener covers every gift/tree icon on every
+       page, including ones fillPageDecor() hasn't injected yet at the
+       time this runs), so it scales to however many end up on the page
+       without attaching hundreds of individual listeners. */
+    var GIFT_MESSAGES = [
+      "A pair of socks. Classic.",
+      "Gift card to absolutely nowhere in particular.",
+      "It's a lump of coal... that's actually chocolate.",
+      "One (1) hug, redeemable anytime.",
+      "Batteries not included (nothing in here needs them).",
+      "A fruitcake. Someone, somewhere, loves these.",
+      "Congratulations, you win: more wrapping paper.",
+      "An IOU for a hug from Betty.",
+      "A single sock. Its partner is in another gift.",
+      "You get nothing! Good day sir! (jk, have a candy cane)",
+      "A tiny violin, for the next sad moment.",
+      "The gift of this website existing at all."
+    ];
+
+    function showGiftMessage(x, y, text) {
+      var msg = document.createElement("div");
+      msg.className = "xmas-gift-msg";
+      msg.textContent = text;
+      msg.style.left = x + "px";
+      msg.style.top = y + "px";
+      document.body.appendChild(msg);
+      setTimeout(function () { msg.remove(); }, 1800);
+    }
+
+    function openGift(el) {
+      el.classList.remove("popped");
+      void el.offsetWidth;
+      el.classList.add("popped");
+      var rect = el.getBoundingClientRect();
+      showGiftMessage(rect.left + rect.width / 2, rect.top, GIFT_MESSAGES[Math.floor(Math.random() * GIFT_MESSAGES.length)]);
+    }
+
+    function spawnTreeBurst(x, y) {
+      var chars = ["⭐", "✨", "🔔", "🎀"];
+      for (var i = 0; i < 6; i++) {
+        var s = document.createElement("span");
+        s.className = "xmas-tree-burst";
+        s.textContent = chars[Math.floor(Math.random() * chars.length)];
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        var angle = Math.random() * Math.PI * 2;
+        var dist = 36 + Math.random() * 46;
+        s.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        s.style.setProperty("--dy", Math.sin(angle) * dist - 20 + "px");
+        document.body.appendChild(s);
+        (function (el) { setTimeout(function () { el.remove(); }, 900); })(s);
+      }
+    }
+
+    function shakeTree(el) {
+      el.classList.remove("shaking");
+      void el.offsetWidth;
+      el.classList.add("shaking");
+      var rect = el.getBoundingClientRect();
+      spawnTreeBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+
+    function handleXmasIconActivate(target) {
+      var gift = target.closest(".xmas-icon-gift");
+      if (gift) { openGift(gift); return true; }
+      var tree = target.closest(".xmas-icon-tree");
+      if (tree) { shakeTree(tree); return true; }
+      return false;
+    }
+    document.addEventListener("click", function (e) { handleXmasIconActivate(e.target); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (handleXmasIconActivate(e.target)) e.preventDefault();
+    });
   })();
 
   /* Static banana wallpaper for the Jackpot page, filled once on first unlock. */
