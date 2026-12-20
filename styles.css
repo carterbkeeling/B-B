@@ -48,6 +48,13 @@
   --award-velvet:   #5a0f1d;
   --award-velvet-dark: #2e0810;
   --award-navy:     #0c0f1f;
+  --tier-s:    #ffcf3f;
+  --tier-a:    #ff8c42;
+  --tier-b:    #ffe066;
+  --tier-c:    #8fd14f;
+  --tier-d:    #4aa3d9;
+  --tier-evil: #3a0a0a;
+  --tier-f:    #9a9a9a;
 
   /* Memories page only */
   --font-journal:   "Caveat", var(--font-hand);
@@ -1225,6 +1232,82 @@ main{ display: block; }
   text-align: center;
 }
 .rankings-photo-slot-icon{ font-size: 1.8rem; }
+
+.tier-list{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 900px;
+  margin: 28px auto;
+}
+.tier-row{
+  display: flex;
+  align-items: stretch;
+  border: 3px solid var(--award-velvet-dark);
+  box-shadow: 4px 4px 0 var(--award-velvet-dark);
+  background: var(--award-velvet);
+}
+.tier-badge{
+  flex-shrink: 0;
+  width: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-marquee);
+  font-size: 1.7rem;
+  letter-spacing: .03em;
+  color: var(--award-velvet-dark);
+  padding: 10px 6px;
+  border-right: 3px solid var(--award-velvet-dark);
+}
+.tier-row-s .tier-badge{ background: var(--tier-s); }
+.tier-row-a .tier-badge{ background: var(--tier-a); }
+.tier-row-b .tier-badge{ background: var(--tier-b); }
+.tier-row-c .tier-badge{ background: var(--tier-c); color: #1a3a0f; }
+.tier-row-d .tier-badge{ background: var(--tier-d); color: #08202e; }
+.tier-row-f .tier-badge{ background: var(--tier-f); color: #1f1f1f; }
+.tier-row-evil{ border-color: #000; box-shadow: 4px 4px 0 #000; }
+.tier-row-evil .tier-badge{
+  background: var(--tier-evil);
+  color: #ff4d4d;
+  font-size: 1.1rem;
+  border-right: 3px solid #000;
+  text-shadow: 0 0 8px rgba(255,0,0,.6);
+}
+.tier-members{
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  flex: 1;
+}
+.tier-members li{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-zine);
+  font-size: .78rem;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(0,0,0,.25);
+  transition: transform .12s ease;
+  white-space: nowrap;
+}
+.tier-members li:hover{ transform: translateY(-2px) rotate(-1deg); }
+.tier-row-evil .tier-members li{ background: #1a0a0a; color: #ff6b6b; border-color: #ff4d4d; }
+
+@media (max-width: 560px){
+  .tier-row{ flex-direction: column; }
+  .tier-badge{
+    width: auto;
+    border-right: none;
+    border-bottom: 3px solid var(--award-velvet-dark);
+  }
+  .tier-row-evil .tier-badge{ border-bottom: 3px solid #000; }
+}
 
 .fanfare-wrap{ text-align: center; margin: 30px 0; }
 .fanfare-btn{
