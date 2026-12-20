@@ -18,6 +18,21 @@
   }
   window.scrollTo(0, 0);
 
+  // Christmas Mode: apply the saved (or default-on) state as early as
+  // possible so there's no flash of the wrong theme. The rest of the
+  // Christmas Mode logic (toggle wiring, decorations, cursors) lives in
+  // its own clearly-labeled section below, right after the confetti engine.
+  var XMAS_KEY = "bb-umerica-xmas-mode-v1";
+  function getXmasMode() {
+    try {
+      var saved = localStorage.getItem(XMAS_KEY);
+      return saved === null ? true : saved === "1";
+    } catch (e) {
+      return true;
+    }
+  }
+  document.documentElement.classList.toggle("xmas-mode", getXmasMode());
+
   /* -------------------------------------------------------------------
      TRIP CONFIG — edit here if the date ever changes
      ------------------------------------------------------------------- */
@@ -301,6 +316,26 @@
     };
   }
 
+  // Christmas Mode: snowflakes stand in for confetti wherever launchConfetti()
+  // is called (see "CHRISTMAS MODE" section below) — same engine/canvas/loop,
+  // just a gentler, white, swaying piece instead of a fast colorful rectangle.
+  var snowColors = ["#ffffff", "#eaf6ff", "#dcefff"];
+  function makeSnowPiece() {
+    return {
+      type: "snow",
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.5,
+      r: 2 + Math.random() * 4,
+      color: snowColors[Math.floor(Math.random() * snowColors.length)],
+      rotation: Math.random() * 360,
+      rotSpeed: (Math.random() - 0.5) * 2,
+      speedY: 0.6 + Math.random() * 1.6,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.01 + Math.random() * 0.02,
+      swayAmp: 0.4 + Math.random() * 1.1
+    };
+  }
+
   var bananaSources = [
     "images/bananas/banana-1.webp",
     "images/bananas/banana-2.png",
@@ -331,8 +366,9 @@
 
   var confettiTimer = null;
   function launchConfetti(durationMs) {
-    var count = 160;
-    for (var i = 0; i < count; i++) confettiPieces.push(makePiece());
+    var isXmas = document.documentElement.classList.contains("xmas-mode");
+    var count = isXmas ? 110 : 160;
+    for (var i = 0; i < count; i++) confettiPieces.push(isXmas ? makeSnowPiece() : makePiece());
     canvas.style.display = "block";
     if (!confettiRunning) {
       confettiRunning = true;
@@ -366,14 +402,32 @@
       return;
     }
     confettiPieces.forEach(function (p) {
-      p.y += p.speedY;
-      p.x += p.speedX;
-      p.rotation += p.rotSpeed;
+      if (p.type === "snow") {
+        p.y += p.speedY;
+        p.swayPhase += p.swaySpeed;
+        p.x += Math.sin(p.swayPhase) * p.swayAmp;
+        p.rotation += p.rotSpeed;
+      } else {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotSpeed;
+      }
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate((p.rotation * Math.PI) / 180);
       if (p.type === "banana") {
         ctx.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
+      } else if (p.type === "snow") {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.5)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-p.r * 1.8, 0); ctx.lineTo(p.r * 1.8, 0);
+        ctx.moveTo(0, -p.r * 1.8); ctx.lineTo(0, p.r * 1.8);
+        ctx.stroke();
       } else {
         ctx.fillStyle = p.color;
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
@@ -383,6 +437,133 @@
     confettiPieces = confettiPieces.filter(function (p) { return p.y < canvas.height + 30; });
     requestAnimationFrame(confettiLoop);
   }
+
+  /* =====================================================================
+     CHRISTMAS MODE — toggle, per-page decorations, holiday cursor labels.
+     Everything here is purely additive and reversible: it only ever adds
+     a class, injects decorative (pointer-events: none) nodes, or swaps
+     button labels/cursor styles while "xmas-mode" is present on <html>.
+     Turning the "Christmas Mode" footer widget off restores the original
+     site exactly — nothing is deleted or rewritten to make room for it.
+     ===================================================================== */
+  (function initChristmasMode() {
+    var xmasToggleBtn = document.getElementById("xmasToggleBtn");
+    var cursorBtns = document.querySelectorAll("#cursorOptions button");
+    var NORMAL_CURSOR_LABELS = { heart: "💗 heart", star: "⭐ star", sparkle: "✨ sparkle" };
+    var XMAS_CURSOR_LABELS = { heart: "❄️ snowflake", star: "🎅 santa hat", sparkle: "🎀 candy cane" };
+
+    function applyCursorLabels(on) {
+      cursorBtns.forEach(function (btn) {
+        var key = btn.dataset.cursor;
+        var labels = on ? XMAS_CURSOR_LABELS : NORMAL_CURSOR_LABELS;
+        if (labels[key]) btn.textContent = labels[key];
+      });
+    }
+
+    function setXmasMode(on) {
+      document.documentElement.classList.toggle("xmas-mode", on);
+      try { localStorage.setItem(XMAS_KEY, on ? "1" : "0"); } catch (e) { /* ignore */ }
+      if (xmasToggleBtn) {
+        xmasToggleBtn.textContent = on ? "Turn Christmas Mode OFF" : "Turn Christmas Mode ON";
+        xmasToggleBtn.classList.toggle("is-off", !on);
+      }
+      applyCursorLabels(on);
+    }
+
+    // Reflect the already-applied (early, anti-flash-of-wrong-theme) state.
+    setXmasMode(getXmasMode());
+
+    if (xmasToggleBtn) {
+      xmasToggleBtn.addEventListener("click", function () {
+        setXmasMode(!document.documentElement.classList.contains("xmas-mode"));
+      });
+    }
+
+    /* --- Per-page decorative icon scatter --------------------------------
+       Ten reusable SVG icons (defined once in the sprite sheet near the
+       top of index.html) get scattered into every .page section's
+       corners/gutters, plus a wide-viewport garland down the left/right
+       margins. Pure decoration — never affects layout height, never
+       numbered by the site's editor tool (same as confetti/doodles). */
+    var XMAS_ICON_IDS = [
+      "xmas-snowflake", "xmas-snowman", "xmas-gift", "xmas-tree", "xmas-lights",
+      "xmas-santahat", "xmas-mistletoe", "xmas-stocking", "xmas-reindeer", "xmas-doghat"
+    ];
+
+    function makeIconSvg(iconId, size, rotationDeg) {
+      var ns = "http://www.w3.org/2000/svg";
+      var svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "xmas-icon" + (iconId === "xmas-lights" ? " xmas-icon-lights" : ""));
+      var isLights = iconId === "xmas-lights";
+      svg.setAttribute("width", isLights ? size * 1.8 : size);
+      svg.setAttribute("height", isLights ? size * 0.56 : size);
+      svg.style.setProperty("--xmas-rot", rotationDeg + "deg");
+      var use = document.createElementNS(ns, "use");
+      use.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + iconId);
+      use.setAttribute("href", "#" + iconId);
+      svg.appendChild(use);
+      return svg;
+    }
+
+    // Corner/gutter slots, anchored with fixed px offsets from each page's
+    // own edges (not percentages) so placement stays correct no matter how
+    // tall that particular page's content is.
+    var PAGE_SLOTS = [
+      { top: "14px", left: "10px" },
+      { top: "14px", right: "10px" },
+      { top: "150px", left: "4px" },
+      { top: "150px", right: "4px" },
+      { bottom: "170px", left: "6px" },
+      { bottom: "170px", right: "6px" },
+      { bottom: "16px", left: "10px" },
+      { bottom: "16px", right: "10px" }
+    ];
+
+    function injectPageDecor() {
+      var pages = document.querySelectorAll(".page");
+      pages.forEach(function (page, pageIdx) {
+        if (page.querySelector(".xmas-decor-layer")) return;
+        var layer = document.createElement("div");
+        layer.className = "xmas-decor-layer";
+        layer.setAttribute("aria-hidden", "true");
+        PAGE_SLOTS.forEach(function (slot, slotIdx) {
+          var iconId = XMAS_ICON_IDS[(pageIdx * 3 + slotIdx * 2) % XMAS_ICON_IDS.length];
+          var size = 30 + ((pageIdx + slotIdx) % 4) * 5;
+          var rot = ((pageIdx * 37 + slotIdx * 23) % 40) - 20;
+          var icon = makeIconSvg(iconId, size, rot);
+          icon.classList.add("xmas-slot-" + slotIdx);
+          Object.keys(slot).forEach(function (k) { icon.style[k] = slot[k]; });
+          layer.appendChild(icon);
+        });
+        page.insertBefore(layer, page.firstChild);
+      });
+    }
+    injectPageDecor();
+
+    // Wide-viewport margin garland: a handful of icons down the left/right
+    // gutters, outside the 1100px content column. Lives in the persistent
+    // chrome (outside the tab-switched pages), so it's built once and
+    // applies to every page automatically via fixed positioning.
+    function buildMarginColumn(side) {
+      var col = document.createElement("div");
+      col.className = "xmas-margin-decor xmas-margin-" + side;
+      col.setAttribute("aria-hidden", "true");
+      var positions = ["8%", "28%", "48%", "68%", "88%"];
+      positions.forEach(function (top, i) {
+        var iconId = XMAS_ICON_IDS[(side === "left" ? i * 2 : i * 2 + 1) % XMAS_ICON_IDS.length];
+        var rot = i % 2 === 0 ? -14 : 14;
+        var icon = makeIconSvg(iconId, 40, rot);
+        icon.style.top = top;
+        icon.style.left = "60px";
+        col.appendChild(icon);
+      });
+      return col;
+    }
+    if (!document.querySelector(".xmas-margin-decor")) {
+      document.body.appendChild(buildMarginColumn("left"));
+      document.body.appendChild(buildMarginColumn("right"));
+    }
+  })();
 
   /* Static banana wallpaper for the Jackpot page, filled once on first unlock. */
   var bananaBlanket = document.getElementById("bananaBlanket");

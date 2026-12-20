@@ -28,6 +28,125 @@
 </svg>
 
 <!-- ============================================================
+     CHRISTMAS MODE — reusable icon sprite sheet (never rendered
+     directly; each icon below is instanced via <use href="#xmas-*">
+     in the decor layers script.js injects into every page). Toggle
+     the whole theme with the "Christmas Mode" widget in the footer —
+     it flips one "xmas-mode" class on <html> and everything here,
+     the snow confetti, the holiday cursors, and the red/white/green
+     ransom-note glow all key off that same class, so it's fully
+     reversible with no code changes needed.
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="xmas-snowflake" viewBox="0 0 64 64">
+      <g stroke="#cfe9ff" stroke-width="3.5" stroke-linecap="round" fill="none">
+        <line x1="32" y1="6" x2="32" y2="58"/>
+        <line x1="8" y1="19" x2="56" y2="45"/>
+        <line x1="8" y1="45" x2="56" y2="19"/>
+        <line x1="32" y1="16" x2="24" y2="10"/>
+        <line x1="32" y1="16" x2="40" y2="10"/>
+        <line x1="32" y1="48" x2="24" y2="54"/>
+        <line x1="32" y1="48" x2="40" y2="54"/>
+        <line x1="17" y1="24" x2="10" y2="22"/>
+        <line x1="17" y1="24" x2="13" y2="30"/>
+        <line x1="47" y1="40" x2="54" y2="42"/>
+        <line x1="47" y1="40" x2="51" y2="34"/>
+        <line x1="17" y1="40" x2="10" y2="42"/>
+        <line x1="17" y1="40" x2="13" y2="34"/>
+        <line x1="47" y1="24" x2="54" y2="22"/>
+        <line x1="47" y1="24" x2="51" y2="30"/>
+      </g>
+      <circle cx="32" cy="32" r="3" fill="#cfe9ff"/>
+    </symbol>
+    <symbol id="xmas-snowman" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="50" rx="16" ry="13" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="32" cy="31" r="12" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="32" cy="12" r="8" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M24 7 h16 v3 h-16 z M26 3 h12 v5 h-12 z" fill="#1a1a1a"/>
+      <circle cx="28.5" cy="10.5" r="1.4" fill="#1a1a1a"/>
+      <circle cx="35.5" cy="10.5" r="1.4" fill="#1a1a1a"/>
+      <path d="M32 12.5 l5 2 -5 1.5 z" fill="#ff8c00"/>
+      <circle cx="32" cy="27" r="1.4" fill="#1a1a1a"/>
+      <circle cx="32" cy="33" r="1.4" fill="#1a1a1a"/>
+      <circle cx="32" cy="39" r="1.4" fill="#1a1a1a"/>
+      <path d="M20 29 l-9 -5 M44 29 l9 -5" stroke="#7a5230" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 2 q4 -4 6 0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="xmas-gift" viewBox="0 0 64 64">
+      <rect x="10" y="26" width="44" height="30" rx="2" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="10" y="26" width="44" height="9" fill="#8a211f" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="27" y="26" width="10" height="30" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2"/>
+      <rect x="10" y="30" width="44" height="7" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M32 26 C22 10 10 14 18 22 C22 26 28 26 32 26 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.2"/>
+      <path d="M32 26 C42 10 54 14 46 22 C42 26 36 26 32 26 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.2"/>
+      <circle cx="32" cy="25" r="4" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="2"/>
+    </symbol>
+    <symbol id="xmas-tree" viewBox="0 0 64 64">
+      <rect x="27" y="52" width="10" height="8" fill="#7a5230" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M32 6 L46 26 H18 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M32 18 L50 40 H14 Z" fill="#237a3f" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M32 30 L54 54 H10 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M32 2 l2.4 5 -2.4 1.6 -2.4 -1.6 z" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.6"/>
+      <circle cx="26" cy="35" r="2.6" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.3"/>
+      <circle cx="39" cy="30" r="2.6" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.3"/>
+      <circle cx="24" cy="46" r="2.6" fill="#3ddcff" stroke="#1a1a1a" stroke-width="1.3"/>
+      <circle cx="42" cy="47" r="2.6" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="xmas-lights" viewBox="0 0 64 20">
+      <path d="M2 4 Q 10 16 18 4 T 34 4 T 50 4 T 62 4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <circle cx="2" cy="4" r="3" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="18" cy="4" r="3" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="34" cy="4" r="3" fill="#3ddcff" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="50" cy="4" r="3" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="62" cy="4" r="3" fill="#ff6fa5" stroke="#1a1a1a" stroke-width="1.2"/>
+      <circle cx="10" cy="14" r="2.6" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="1.1"/>
+      <circle cx="26" cy="13.5" r="2.6" fill="#c0392b" stroke="#1a1a1a" stroke-width="1.1"/>
+      <circle cx="42" cy="13.5" r="2.6" fill="#ffcf3f" stroke="#1a1a1a" stroke-width="1.1"/>
+      <circle cx="57" cy="13" r="2.6" fill="#3ddcff" stroke="#1a1a1a" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="xmas-santahat" viewBox="0 0 64 64">
+      <path d="M10 56 C10 30 20 8 40 8 C34 16 46 20 50 32 C54 42 52 50 46 56 Z" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="42" cy="12" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+      <path d="M6 52 Q32 44 50 54 Q50 60 44 60 H12 Q6 60 6 52 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="xmas-mistletoe" viewBox="0 0 64 64">
+      <line x1="32" y1="2" x2="32" y2="16" stroke="#7a5230" stroke-width="3"/>
+      <path d="M32 16 C14 10 6 26 18 34 C26 39 32 32 32 16 Z" fill="#1e7a3c" stroke="#1a1a1a" stroke-width="2.6"/>
+      <path d="M32 16 C50 10 58 26 46 34 C38 39 32 32 32 16 Z" fill="#2f9651" stroke="#1a1a1a" stroke-width="2.6"/>
+      <circle cx="25" cy="44" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <circle cx="39" cy="44" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <circle cx="32" cy="50" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <path d="M25 2 q7 -6 14 0" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="xmas-stocking" viewBox="0 0 64 64">
+      <path d="M20 4 H40 V32 C40 32 54 34 54 46 C54 56 46 60 36 60 C20 60 12 50 12 38 V4 Z" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.5"/>
+      <rect x="20" y="4" width="20" height="10" rx="2" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M40 46 C46 44 50 48 46 54 C42 58 34 58 32 52 C36 52 40 50 40 46 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+      <circle cx="24" cy="2" r="4" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="xmas-reindeer" viewBox="0 0 64 64">
+      <path d="M14 30 L8 14 L18 20 L22 10 L28 22 Z" fill="none" stroke="#6b4423" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 30 L56 14 L46 20 L42 10 L36 22 Z" fill="none" stroke="#6b4423" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 18 C16 18 14 34 18 44 C21 52 28 56 32 56 C36 56 43 52 46 44 C50 34 48 18 32 18 Z" fill="#a9754f" stroke="#1a1a1a" stroke-width="2.5"/>
+      <circle cx="24" cy="36" r="2.4" fill="#1a1a1a"/>
+      <circle cx="40" cy="36" r="2.4" fill="#1a1a1a"/>
+      <circle cx="32" cy="46" r="5.5" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="xmas-doghat" viewBox="0 0 64 64">
+      <path d="M32 20 C48 20 56 34 54 46 C52 58 42 61 32 61 C22 61 12 58 10 46 C8 34 16 20 32 20 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+      <path d="M17 22 C4 20 2 40 12 48 C18 50 22 40 21 30 C20 26 19 23 17 22 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <path d="M47 22 C60 20 62 40 52 48 C46 50 42 40 43 30 C44 26 45 23 47 22 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+      <path d="M21 44 q11 9 22 0" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="32" cy="50" rx="5" ry="3.6" fill="#1a1a1a"/>
+      <path d="M14 18 C14 4 24 -2 35 5 C30 9 39 11 41 19 C43 27 41 33 34 37 Z" fill="#c0392b" stroke="#1a1a1a" stroke-width="2.3"/>
+      <circle cx="36" cy="6" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M10 16 Q26 8 42 18 Q42 23 36 23 H16 Q10 23 10 16 Z" fill="#fff" stroke="#1a1a1a" stroke-width="2.3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================
      SKIP LINK + KONAMI HINT (screen reader / keyboard friendly)
      ============================================================ -->
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1513,6 +1632,12 @@
         <button type="button" data-cursor="sparkle">✨ sparkle</button>
       </div>
       <label class="trail-toggle"><input type="checkbox" id="trailToggle"> sparkle cursor-trail</label>
+    </div>
+
+    <div class="xmas-widget">
+      <p class="xmas-widget-label">🎄 CHRISTMAS MODE</p>
+      <button type="button" id="xmasToggleBtn" class="xmas-toggle-btn">Turn Christmas Mode OFF</button>
+      <p class="xmas-widget-fine">snow, decorations &amp; holiday cursors — fully reversible</p>
     </div>
 
   </div>
