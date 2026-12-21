@@ -1252,35 +1252,138 @@
   }
 
   /* -----------------------------------------------------------------
-     Photo Album: 6 folders (by week), each opens a modal thumbnail grid;
-     clicking a thumbnail opens a full-size lightbox with prev/next.
-     PLACEHOLDER: every folder's `photos` array is empty. To add real
-     photos, copy image files into images/photo-album/<folder-id>/ and
-     push { src: "...", alt: "..." } entries into the matching array.
+     Photo Album: one continuous "scrapbook wall" of every photo/video
+     from the trip so far, scattered at varied sizes with a slight tilt
+     (like a real pasted-together scrapbook page). Click any photo to
+     enlarge it in the lightbox (prev/next cycles through photos only);
+     videos are embedded right on the wall with native controls, since
+     they just need to be watchable in place, not enlarged.
      ----------------------------------------------------------------- */
-  var PHOTO_ALBUM = {
-    week0: { label: "Day 1: Touchdown", photos: [] },
-    week1: { label: "Week 1: Vegas & Road Trip", photos: [] },
-    week2: { label: "Week 2: Meet the Homies", photos: [] },
-    week3: { label: "Week 3: Domestic Life", photos: [] },
-    thanksgiving: { label: "Thanksgiving: California Tour", photos: [] },
-    final: { label: "Late Nov-Dec: Everything Else", photos: [] }
-  };
+  var SCRAPBOOK = [
+    { type: "photo", src: "images/scrapbook/photo-001.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-002.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-003.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-004.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-005.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-006.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-007.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-008.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-009.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-010.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-011.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-012.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-013.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-014.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-015.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-016.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-017.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-018.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-019.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-020.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-021.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-022.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-023.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-024.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-025.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-026.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-027.jpg" },
+    { type: "video", src: "images/scrapbook/video-01.mp4" },
+    { type: "photo", src: "images/scrapbook/photo-028.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-029.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-030.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-031.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-032.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-033.jpg" },
+    { type: "video", src: "images/scrapbook/video-02.mp4" },
+    { type: "photo", src: "images/scrapbook/photo-034.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-035.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-036.jpg" },
+    { type: "video", src: "images/scrapbook/video-03.mp4" },
+    { type: "photo", src: "images/scrapbook/photo-037.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-038.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-039.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-040.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-041.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-042.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-043.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-044.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-045.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-046.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-047.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-048.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-049.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-050.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-051.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-052.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-053.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-054.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-055.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-056.jpg" },
+    { type: "video", src: "images/scrapbook/video-04.mp4" },
+    { type: "photo", src: "images/scrapbook/photo-057.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-058.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-059.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-060.jpg" },
+    { type: "video", src: "images/scrapbook/video-05.mp4" },
+    { type: "photo", src: "images/scrapbook/photo-061.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-062.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-063.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-064.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-065.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-066.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-067.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-068.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-069.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-070.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-071.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-072.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-073.jpg" },
+    { type: "photo", src: "images/scrapbook/photo-074.jpg" }
+  ];
 
-  var photoFolderBtns = document.querySelectorAll(".photo-folder");
-  if (photoFolderBtns.length) {
-    Object.keys(PHOTO_ALBUM).forEach(function (id) {
-      var countEl = document.querySelector('[data-count-for="' + id + '"]');
-      if (countEl) {
-        var n = PHOTO_ALBUM[id].photos.length;
-        countEl.textContent = n + (n === 1 ? " photo" : " photos");
-      }
-    });
+  var scrapbookWall = document.getElementById("scrapbookWall");
+  if (scrapbookWall) {
+    var SCRAPBOOK_ROTATIONS = [-6, -3, -1, 2, 4, 6, -4, 3, -2, 5];
+    var SCRAPBOOK_SIZES = ["scrapbook-size-s", "scrapbook-size-m", "scrapbook-size-l", "scrapbook-size-m", "scrapbook-size-s"];
+    var photoEntries = SCRAPBOOK.filter(function (e) { return e.type === "photo"; });
 
-    var photoModalBackdrop = document.getElementById("photoModalBackdrop");
-    var photoModalTitle = document.getElementById("photoModalTitle");
-    var photoModalGrid = document.getElementById("photoModalGrid");
-    var photoModalClose = document.getElementById("photoModalClose");
+    function renderScrapbookWall() {
+      SCRAPBOOK.forEach(function (entry, i) {
+        var rot = SCRAPBOOK_ROTATIONS[i % SCRAPBOOK_ROTATIONS.length];
+        var sizeClass = SCRAPBOOK_SIZES[i % SCRAPBOOK_SIZES.length];
+        if (entry.type === "video") {
+          var wrap = document.createElement("div");
+          wrap.className = "scrapbook-tile scrapbook-video " + sizeClass;
+          wrap.style.setProperty("--scrap-rot", rot + "deg");
+          var video = document.createElement("video");
+          video.src = entry.src;
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          wrap.appendChild(video);
+          var tag = document.createElement("span");
+          tag.className = "scrapbook-video-tag";
+          tag.textContent = "▶ video";
+          wrap.appendChild(tag);
+          scrapbookWall.appendChild(wrap);
+        } else {
+          var photoIndex = photoEntries.indexOf(entry);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scrapbook-tile scrapbook-photo " + sizeClass;
+          btn.style.setProperty("--scrap-rot", rot + "deg");
+          btn.setAttribute("aria-label", "Open photo " + (photoIndex + 1) + " of " + photoEntries.length);
+          var img = document.createElement("img");
+          img.src = entry.src;
+          img.alt = "";
+          img.loading = "lazy";
+          btn.appendChild(img);
+          btn.addEventListener("click", function () { openLightbox(photoIndex); });
+          scrapbookWall.appendChild(btn);
+        }
+      });
+    }
+    renderScrapbookWall();
 
     var photoLightboxBackdrop = document.getElementById("photoLightboxBackdrop");
     var photoLightboxImg = document.getElementById("photoLightboxImg");
@@ -1288,65 +1391,25 @@
     var photoLightboxClose = document.getElementById("photoLightboxClose");
     var photoLightboxPrev = document.getElementById("photoLightboxPrev");
     var photoLightboxNext = document.getElementById("photoLightboxNext");
-
-    var currentFolderId = null;
     var currentPhotoIndex = 0;
 
-    function openFolder(id) {
-      currentFolderId = id;
-      var folder = PHOTO_ALBUM[id];
-      photoModalTitle.textContent = folder.label;
-      photoModalGrid.innerHTML = "";
-      if (!folder.photos.length) {
-        var empty = document.createElement("p");
-        empty.className = "photo-modal-empty";
-        empty.textContent = "No photos here yet — ask Carter to add some!";
-        photoModalGrid.appendChild(empty);
-      } else {
-        folder.photos.forEach(function (photo, i) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "photo-modal-thumb";
-          btn.setAttribute("aria-label", "Open photo " + (i + 1));
-          var img = document.createElement("img");
-          img.src = photo.src;
-          img.alt = photo.alt || "";
-          btn.appendChild(img);
-          btn.addEventListener("click", function () { openLightbox(id, i); });
-          photoModalGrid.appendChild(btn);
-        });
-      }
-      photoModalBackdrop.hidden = false;
-    }
-    function closeFolder() { photoModalBackdrop.hidden = true; }
-
-    function openLightbox(id, index) {
-      currentFolderId = id;
+    function openLightbox(index) {
       currentPhotoIndex = index;
       renderLightbox();
       photoLightboxBackdrop.hidden = false;
     }
     function renderLightbox() {
-      var photos = PHOTO_ALBUM[currentFolderId].photos;
-      var photo = photos[currentPhotoIndex];
+      var photo = photoEntries[currentPhotoIndex];
       photoLightboxImg.src = photo.src;
-      photoLightboxImg.alt = photo.alt || "";
-      photoLightboxCounter.textContent = (currentPhotoIndex + 1) + " / " + photos.length;
+      photoLightboxImg.alt = "";
+      photoLightboxCounter.textContent = (currentPhotoIndex + 1) + " / " + photoEntries.length;
     }
     function closeLightbox() { photoLightboxBackdrop.hidden = true; }
     function stepLightbox(delta) {
-      var photos = PHOTO_ALBUM[currentFolderId].photos;
-      currentPhotoIndex = (currentPhotoIndex + delta + photos.length) % photos.length;
+      currentPhotoIndex = (currentPhotoIndex + delta + photoEntries.length) % photoEntries.length;
       renderLightbox();
     }
 
-    photoFolderBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () { openFolder(btn.dataset.folder); });
-    });
-    photoModalClose.addEventListener("click", closeFolder);
-    photoModalBackdrop.addEventListener("click", function (e) {
-      if (e.target === photoModalBackdrop) closeFolder();
-    });
     photoLightboxClose.addEventListener("click", closeLightbox);
     photoLightboxBackdrop.addEventListener("click", function (e) {
       if (e.target === photoLightboxBackdrop) closeLightbox();
@@ -1354,14 +1417,10 @@
     photoLightboxPrev.addEventListener("click", function () { stepLightbox(-1); });
     photoLightboxNext.addEventListener("click", function () { stepLightbox(1); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        if (!photoLightboxBackdrop.hidden) closeLightbox();
-        else if (!photoModalBackdrop.hidden) closeFolder();
-      }
-      if (!photoLightboxBackdrop.hidden) {
-        if (e.key === "ArrowLeft") stepLightbox(-1);
-        if (e.key === "ArrowRight") stepLightbox(1);
-      }
+      if (photoLightboxBackdrop.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
     });
   }
 

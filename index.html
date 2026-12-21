@@ -1331,63 +1331,22 @@
      ============================================================ -->
 <section id="photo-album" class="page pattern-kraft" aria-labelledby="photo-album-heading">
   <h2 id="photo-album-heading" class="section-title letters">📓 The Scrapbook 📓</h2>
-  <p class="section-kicker">100+ photos from the last six weeks, sorted by week — click a folder to open it</p>
+  <p class="section-kicker">Photos and videos from the trip so far — click any photo to open it up, videos play right here</p>
 
   <div class="ticker ticker-scrapbook" aria-hidden="true">
     <div class="ticker-track">
-      <span class="ticker-content">DEVELOPING PHOTOS &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
-      <span class="ticker-content" aria-hidden="true">DEVELOPING PHOTOS &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
+      <span class="ticker-content">DEVELOPED &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
+      <span class="ticker-content" aria-hidden="true">DEVELOPED &nbsp;•&nbsp; HANDLE WITH CARE &nbsp;•&nbsp; DO NOT BEND &nbsp;•&nbsp; MORE COMING SOON &nbsp;•&nbsp; </span>
     </div>
   </div>
 
-  <div class="blinkie blinkie-scrapbook blink" role="status" aria-label="New photos soon"><span>📸</span><span>NEW PHOTOS SOON</span></div>
+  <div class="blinkie blinkie-scrapbook blink" role="status" aria-label="Fresh photos"><span>📸</span><span>FRESH PHOTOS</span></div>
 
-  <!-- PLACEHOLDER: each folder's photos array in script.js (PHOTO_ALBUM) is
-       currently empty. Send Claude real photos and they'll be copied into
-       images/photo-album/<folder-id>/ and added to that array. -->
-  <div class="photo-folders">
-    <button type="button" class="photo-folder" data-folder="week0" aria-label="Open Day 1: Touchdown folder">
-      <span class="photo-folder-icon" aria-hidden="true"></span>
-      <span class="photo-folder-label">Day 1:<br>Touchdown</span>
-      <span class="photo-folder-count" data-count-for="week0">0 photos</span>
-    </button>
-    <button type="button" class="photo-folder" data-folder="week1" aria-label="Open Week 1: Vegas & Road Trip folder">
-      <span class="photo-folder-icon" aria-hidden="true"></span>
-      <span class="photo-folder-label">Week 1:<br>Vegas &amp; Road Trip</span>
-      <span class="photo-folder-count" data-count-for="week1">0 photos</span>
-    </button>
-    <button type="button" class="photo-folder" data-folder="week2" aria-label="Open Week 2: Meet the Homies folder">
-      <span class="photo-folder-icon" aria-hidden="true"></span>
-      <span class="photo-folder-label">Week 2:<br>Meet the Homies</span>
-      <span class="photo-folder-count" data-count-for="week2">0 photos</span>
-    </button>
-    <button type="button" class="photo-folder" data-folder="week3" aria-label="Open Week 3: Domestic Life folder">
-      <span class="photo-folder-icon" aria-hidden="true"></span>
-      <span class="photo-folder-label">Week 3:<br>Domestic Life</span>
-      <span class="photo-folder-count" data-count-for="week3">0 photos</span>
-    </button>
-    <button type="button" class="photo-folder" data-folder="thanksgiving" aria-label="Open Thanksgiving: California Tour folder">
-      <span class="photo-folder-icon" aria-hidden="true"></span>
-      <span class="photo-folder-label">Thanksgiving:<br>California Tour</span>
-      <span class="photo-folder-count" data-count-for="thanksgiving">0 photos</span>
-    </button>
-    <button type="button" class="photo-folder" data-folder="final" aria-label="Open Late Nov to Dec folder">
-      <span class="photo-folder-icon" aria-hidden="true"></span>
-      <span class="photo-folder-label">Late Nov-Dec:<br>Everything Else</span>
-      <span class="photo-folder-count" data-count-for="final">0 photos</span>
-    </button>
-  </div>
-
-  <!-- Folder-open modal: shows a thumbnail grid for the clicked folder -->
-  <div class="photo-modal-backdrop" id="photoModalBackdrop" hidden>
-    <div class="photo-modal">
-      <div class="photo-modal-header">
-        <h3 id="photoModalTitle">Folder</h3>
-        <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="Close folder">✕</button>
-      </div>
-      <div class="photo-modal-grid" id="photoModalGrid"></div>
-    </div>
-  </div>
+  <!-- The scrapbook wall: every photo/video is rendered here by
+       renderScrapbookWall() in script.js from the SCRAPBOOK array, at
+       varied sizes with a slight scattered tilt. Send Claude more photos
+       any time to add to the array. -->
+  <div class="scrapbook-wall" id="scrapbookWall"></div>
 
   <!-- Single-photo lightbox, opened by clicking a thumbnail -->
   <div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" hidden>
