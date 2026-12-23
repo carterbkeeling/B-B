@@ -73,10 +73,17 @@
   // measured height (not guessed slots), so dense coverage scales with
   // however long that specific page's content turns out to be. Runs once
   // per page, the first time it's actually shown (showPage() calls this),
-  // since a display:none page measures scrollHeight as 0.
-  function fillPageDecor(page) {
-    if (!page || page.dataset.xmasFilled) return;
+  // since a display:none page measures scrollHeight as 0. Pass force:true
+  // to rebuild from scratch — used by positionXmasHeroPhoto() below, since
+  // the home page's first fill happens before the Christmas hero photo has
+  // resized the hero to its full (taller) height, which otherwise leaves
+  // the bottom of that now-expanded section with no icons at all.
+  function fillPageDecor(page, force) {
+    if (!page) return;
+    if (page.dataset.xmasFilled && !force) return;
     page.dataset.xmasFilled = "true";
+    var oldLayer = page.querySelector(".xmas-decor-layer");
+    if (oldLayer) oldLayer.remove();
     var layer = document.createElement("div");
     layer.className = "xmas-decor-layer";
     layer.setAttribute("aria-hidden", "true");
@@ -332,7 +339,19 @@
   function enterCelebrationMode() {
     countdownState.hidden = true;
     celebrationState.hidden = false;
-    launchConfetti(4000);
+    launchConfetti(9000);
+  }
+
+  /* Pressing the hero's own empty background (not any button, link, or
+     clickable decoration within it) re-triggers the snow/confetti burst,
+     with a longer duration so it has time to fully fall rather than
+     getting cut off mid-flight. */
+  var heroSection = document.querySelector(".hero");
+  if (heroSection) {
+    heroSection.addEventListener("click", function (e) {
+      if (e.target.closest("button, a, input, label, .xmas-icon-gift, .xmas-icon-tree")) return;
+      launchConfetti(9000);
+    });
   }
 
   function updateDayOfAdventure(now) {
@@ -645,6 +664,11 @@
         var imgHeight = Math.round(hero.clientWidth * (heroBgImg.naturalHeight / heroBgImg.naturalWidth));
         heroBgImg.style.height = imgHeight + "px";
         hero.style.minHeight = (top + imgHeight + 40) + "px";
+        // The home page's icon scatter is measured and built before this
+        // resize happens, so it undercounts the page's real (taller)
+        // height — rebuild it now that the hero's true height is known.
+        var homePage = hero.closest(".page");
+        if (homePage) fillPageDecor(homePage, true);
       }
     }
     if (heroBgImg) heroBgImg.addEventListener("load", positionXmasHeroPhoto);
