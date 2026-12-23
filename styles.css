@@ -1176,6 +1176,13 @@ main{ display: block; }
   width: 100%;
   height: auto;
 }
+.rankings-photo-caption{
+  margin: 10px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--award-gold);
+}
 
 .tier-list{
   display: flex;
