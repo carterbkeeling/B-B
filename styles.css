@@ -7,9 +7,11 @@
    Photo Album (Permanent Marker sticker/label lettering), Shanghai
    Planning (Special Elite typewriter), and Christmas Mode (Mountains of
    Christmas display script + Playfair Display elegant serif, swapped in
-   site-wide via --font-display/--font-hand only while that mode is on)
-   each load one Google Font for their own display type, all with a
-   site-native fallback if the request ever fails.
+   site-wide via --font-display/--font-hand only while that mode is on,
+   plus Poppins on just the main site-title header via --font-xmas-title
+   — a stand-in for "Perfil," which isn't a real Google Font) each load
+   one Google Font for their own display type, all with a site-native
+   fallback if the request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -3510,4 +3512,65 @@ html.xmas-mode .pattern-passport{
     radial-gradient(circle at top 34px left 34px, transparent 0 44px, rgba(165,28,48,.5) 44px 48px, transparent 48px 100%),
     radial-gradient(circle at bottom 40px right 40px, transparent 0 40px, rgba(60,122,78,.5) 40px 44px, transparent 44px 100%),
     radial-gradient(circle at top 34px right 70px, transparent 0 22px, rgba(165,28,48,.35) 22px 25px, transparent 25px 100%);
+}
+
+/* =====================================================================
+   21C. CHRISTMAS MODE — HOME HERO OVERRIDES (title, hero photo, gift
+   button in place of "SHE'S HERE"). Still entirely gated by "xmas-mode"
+   on <html>; the underlying elements are untouched in the HTML/JS, so
+   turning the mode off restores everything exactly.
+   ===================================================================== */
+html.xmas-mode{
+  /* Stand-in for "Perfil," which isn't a real Google Font — see the
+     top-of-file comment. Swap this one line for the real family if it
+     turns out to exist somewhere other than Google Fonts. */
+  --font-xmas-title: "Poppins", "Arial Black", "Arial Bold", Impact, "Segoe UI Black", system-ui, sans-serif;
+}
+html.xmas-mode .site-title{ font-family: var(--font-xmas-title); }
+html.xmas-mode .site-title .title-line-1{ -webkit-text-stroke: 2px var(--hotpink); }
+html.xmas-mode .site-subtitle{ display: none; }
+
+/* Christmas hero photo: the source image is a small portrait crop, so
+   nudge the focal point rather than defaulting to dead-center. */
+html.xmas-mode .hero-bg{ object-position: center 38%; }
+
+/* "SHE'S HERE" -> a big interactive gift button */
+html.xmas-mode .shes-here{ display: none; }
+.xmas-gift-hero-btn{ display: none; }
+html.xmas-mode .xmas-gift-hero-btn{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+html.xmas-mode .xmas-gift-hero-btn:hover{ transform: scale(1.06) rotate(-2deg); }
+html.xmas-mode .xmas-gift-hero-btn img{
+  width: clamp(140px, 24vw, 220px);
+  filter: drop-shadow(4px 8px 14px rgba(0,0,0,.5));
+}
+html.xmas-mode .xmas-gift-hero-btn.popped img{ animation: xmasHeroGiftPop .6s ease; }
+@keyframes xmasHeroGiftPop{
+  0%{ transform: scale(1) rotate(0deg); }
+  30%{ transform: scale(1.3) rotate(-6deg); }
+  60%{ transform: scale(.92) rotate(4deg); }
+  100%{ transform: scale(1) rotate(0deg); }
+}
+.xmas-gift-hero-label{
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--paper);
+  text-shadow: 2px 2px 0 rgba(0,0,0,.5);
+}
+.xmas-gift-hero-msg{
+  font-family: var(--font-xmas-title, var(--font-hand));
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--yellow);
+  text-shadow: 2px 2px 0 var(--hotpink), 4px 4px 0 rgba(0,0,0,.4);
+  text-align: center;
+  margin: 6px 0 0;
 }

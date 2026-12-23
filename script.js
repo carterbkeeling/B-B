@@ -139,6 +139,13 @@
 
   var TRIP_START_UTC = zonedMidnightUTC(TRIP_YEAR, TRIP_MONTH, TRIP_DAY, TRIP_TZ);
 
+  // Christmas Mode only: once the trip's own celebration state kicks in,
+  // the "day of the adventure" counter is swapped for a countdown to this
+  // date instead (see updateDayOfAdventure() below). Edit here if the
+  // reunion date ever changes.
+  var XMAS_REUNION_YEAR = 2027, XMAS_REUNION_MONTH = 2, XMAS_REUNION_DAY = 20;
+  var XMAS_REUNION_UTC = zonedMidnightUTC(XMAS_REUNION_YEAR, XMAS_REUNION_MONTH, XMAS_REUNION_DAY, TRIP_TZ);
+
   /* -------------------------------------------------------------------
      1. TAB / SECTION NAVIGATION
      ------------------------------------------------------------------- */
@@ -319,7 +326,22 @@
     launchConfetti(4000);
   }
 
+  var heroTickerEls = document.querySelectorAll(".hero-ticker .ticker-content");
+
   function updateDayOfAdventure(now) {
+    if (document.documentElement.classList.contains("xmas-mode")) {
+      var msUntilReunion = XMAS_REUNION_UTC.getTime() - now.getTime();
+      var daysUntil = Math.max(0, Math.ceil(msUntilReunion / 86400000));
+      dayOfCount.textContent = "~" + daysUntil;
+      dayOfDate.textContent = "Hoping to see you " + XMAS_REUNION_UTC.toLocaleDateString("en-US", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric",
+        timeZone: TRIP_TZ
+      });
+      var tickerText = "\u2744\uFE0F ~" + daysUntil + " DAYS UNTIL WE'RE TOGETHER AGAIN  \u2022  " +
+        "\uD83C\uDF84 COUNTING DOWN TO FEBRUARY 20TH  \u2022  \uD83C\uDF81 MERRY CHRISTMAS FROM UMERICA  \u2022  \u26C4 MISS YOU ALREADY  \u2022  ";
+      heroTickerEls.forEach(function (el) { el.textContent = tickerText; });
+      return;
+    }
     var msSinceStart = now.getTime() - TRIP_START_UTC.getTime();
     var dayNumber = Math.floor(msSinceStart / 86400000) + 1;
     dayOfCount.textContent = dayNumber;
@@ -540,6 +562,71 @@
       });
     }
 
+    /* --- Home-page hero text swaps -----------------------------------
+       Generic: each selector's plain textContent flips to its Christmas
+       string and back. The original is captured into a data attribute
+       the first time this runs, so it's restored exactly regardless of
+       what the real copy says. */
+    var XMAS_TEXT_SWAPS = [
+      { selector: ".eyebrow-sticker", xmas: "IT'S CHRIMBUS BABY" },
+      { selector: ".hero-deco.deco-tr .mini-sticker", xmas: "Why the f*ck is it so cold" },
+      { selector: ".celebration-kicker", xmas: "🎅 SANTA'S BOUNTY AWAITS 🎅" },
+      { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason for the season!" },
+      { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" }
+    ];
+    function applyXmasTextSwaps(on) {
+      XMAS_TEXT_SWAPS.forEach(function (item) {
+        var el = document.querySelector(item.selector);
+        if (!el) return;
+        if (el.dataset.xmasNormal === undefined) el.dataset.xmasNormal = el.textContent;
+        el.textContent = on ? item.xmas : el.dataset.xmasNormal;
+      });
+    }
+
+    // Title: needs innerHTML (title-line-2 has a <br>, and the Christmas
+    // version doesn't need the styled "+" span), so it's handled on its
+    // own rather than through the generic textContent table above.
+    var titleLine1 = document.querySelector(".site-title .title-line-1");
+    var titleLine2 = document.querySelector(".site-title .title-line-2");
+    var NORMAL_TITLE_LINE1 = titleLine1 ? titleLine1.innerHTML : "";
+    var NORMAL_TITLE_LINE2 = titleLine2 ? titleLine2.innerHTML : "";
+    function applyXmasTitle(on) {
+      if (titleLine1) titleLine1.innerHTML = on ? "\uD83C\uDD71\uFE0F-son's" : NORMAL_TITLE_LINE1;
+      if (titleLine2) titleLine2.innerHTML = on ? "GREETINGS" : NORMAL_TITLE_LINE2;
+    }
+
+    // Hero background photo: swap the <img> src/alt to the one stashed
+    // in data-xmas-src/data-xmas-alt, and back to the original.
+    var heroBgImg = document.getElementById("heroBgImg");
+    var NORMAL_HERO_BG_SRC = heroBgImg ? heroBgImg.src : "";
+    var NORMAL_HERO_BG_ALT = heroBgImg ? heroBgImg.alt : "";
+    function applyXmasHeroBg(on) {
+      if (!heroBgImg) return;
+      if (on && heroBgImg.dataset.xmasSrc) {
+        heroBgImg.src = heroBgImg.dataset.xmasSrc;
+        heroBgImg.alt = heroBgImg.dataset.xmasAlt || NORMAL_HERO_BG_ALT;
+      } else {
+        heroBgImg.src = NORMAL_HERO_BG_SRC;
+        heroBgImg.alt = NORMAL_HERO_BG_ALT;
+      }
+    }
+
+    // Hero ticker: restored here when turning the mode off; while it's
+    // on, updateDayOfAdventure() (near the top of this file) keeps it
+    // live-updated with the current day count every second.
+    // Hardcoded rather than read live from the DOM: by the time this runs,
+    // updateDayOfAdventure() (see near the top of this file) may already
+    // have overwritten the ticker once during early page-load init, since
+    // Christmas Mode defaults to on — so the DOM can no longer be trusted
+    // to still hold the untouched original text.
+    var heroTickerContents = document.querySelectorAll(".hero-ticker .ticker-content");
+    var NORMAL_HERO_TICKER = "\u2708 13 TIME ZONES APART, 18 HOUR FLIGHT, A MILLION SMILES TO BE HAD \u2022  " +
+      "\uD83E\uDDCB LET ME KNOW YOUR COFFEE ORDER FOR WHEN YOU LAND  \u2022  " +
+      "\uD83C\uDFB0 THE HOUSE ALWAYS WINS, EXCEPT WHEN BETTY'S PLAYING  \u2022  " +
+      "\uD83D\uDDA4 ELVIS AWAITS  \u2022  " +
+      "\uD83D\uDEEB WALKIE TALKIES CHARGED AND READY FOR THE ROAD  \u2022  " +
+      "\uD83C\uDF35 SEASONABLY COOL TEMPERATURES BUT STILL KINDA WAY TOO BRIGHT & HOT  \u2022  ";
+
     function setXmasMode(on) {
       document.documentElement.classList.toggle("xmas-mode", on);
       try { localStorage.setItem(XMAS_KEY, on ? "1" : "0"); } catch (e) { /* ignore */ }
@@ -548,6 +635,15 @@
         xmasToggleBtn.classList.toggle("is-off", !on);
       }
       applyCursorLabels(on);
+      applyXmasTextSwaps(on);
+      applyXmasTitle(on);
+      applyXmasHeroBg(on);
+      if (!on) {
+        heroTickerContents.forEach(function (el) { el.textContent = NORMAL_HERO_TICKER; });
+      }
+      // Refresh the day counter/date immediately rather than leaving the
+      // previous mode's number showing until the next 1-second tick.
+      if (typeof updateDayOfAdventure === "function") updateDayOfAdventure(new Date());
     }
 
     // Reflect the already-applied (early, anti-flash-of-wrong-theme) state.
@@ -689,6 +785,20 @@
       if (e.key !== "Enter" && e.key !== " ") return;
       if (handleXmasIconActivate(e.target)) e.preventDefault();
     });
+
+    /* --- Hero gift button: the big "SHE'S HERE" stand-in ------------------ */
+    var xmasGiftHeroBtn = document.getElementById("xmasGiftHeroBtn");
+    var xmasGiftHeroMsg = document.getElementById("xmasGiftHeroMsg");
+    if (xmasGiftHeroBtn && xmasGiftHeroMsg) {
+      xmasGiftHeroBtn.addEventListener("click", function () {
+        xmasGiftHeroBtn.classList.remove("popped");
+        void xmasGiftHeroBtn.offsetWidth;
+        xmasGiftHeroBtn.classList.add("popped");
+        xmasGiftHeroMsg.textContent = "Merry Christmas, Betty! \uD83C\uDF84\u2764\uFE0F";
+        xmasGiftHeroMsg.hidden = false;
+        launchConfetti(3000);
+      });
+    }
   })();
 
   /* Static banana wallpaper for the Jackpot page, filled once on first unlock. */

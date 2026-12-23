@@ -10,11 +10,13 @@
      B+B History (calligraphy), Rankings (condensed "countdown show"),
      Memories (handwriting), Photo Album (sticker/label), Shanghai
      Planning (typewriter), and Christmas Mode (festive display script +
-     an elegant serif, swapped in site-wide only while that mode is on).
-     All fall back to a site-native stack if the request ever fails. -->
+     an elegant serif site-wide, plus Poppins on just the main site-title
+     header — a stand-in for "Perfil," which isn't a real Google Font;
+     swap it for the real one if this guess is wrong — while that mode
+     is on). All fall back to a site-native stack if the request fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -208,7 +210,7 @@
      ============================================================ -->
 <section id="home" class="page active" aria-labelledby="home-heading">
   <div class="hero">
-    <img class="hero-bg" src="images/vegas-strip-bg.jpg" alt="The Bellagio fountains and Las Vegas Strip at night">
+    <img class="hero-bg" id="heroBgImg" src="images/vegas-strip-bg.jpg" data-xmas-src="images/xmas-hero-bg.jpg" data-xmas-alt="Santa feeding two dolphins from a boat" alt="The Bellagio fountains and Las Vegas Strip at night">
     <div class="hero-overlay"></div>
 
     <!-- Corkboard clutter pinned OVER the skyline photo. All decorative. -->
@@ -254,6 +256,14 @@
       <div id="celebrationState" class="celebration-wrap" hidden>
         <p class="celebration-kicker">🎉 IT'S HAPPENING 🎉</p>
         <h2 class="shes-here">SHE'S HERE</h2>
+        <!-- Christmas Mode only: replaces "SHE'S HERE" with a big
+             interactive gift button (see .xmas-gift-hero-btn in CSS and
+             the click handler in script.js). -->
+        <button type="button" class="xmas-gift-hero-btn" id="xmasGiftHeroBtn" aria-label="Open your Christmas gift">
+          <img src="images/xmas-gift-stack.webp" alt="A stack of wrapped Christmas presents">
+          <span class="xmas-gift-hero-label">tap to open</span>
+        </button>
+        <p class="xmas-gift-hero-msg" id="xmasGiftHeroMsg" hidden></p>
         <div class="dayof-wrap">
           <p class="countdown-kicker">DAY OF THE ADVENTURE:</p>
           <div class="dayof-number"><span id="dayOfCount">1</span></div>
