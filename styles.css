@@ -1017,34 +1017,6 @@ main{ display: block; }
   border: 2px solid var(--china-gold);
 }
 
-.seal-stamp-wrap{ margin: 30px 0; text-align: center; }
-.seal-stamp-btn{
-  width: 72px;
-  height: 72px;
-  font-family: var(--font-china);
-  font-size: 2rem;
-  font-weight: 400;
-  background: var(--china-red);
-  color: var(--china-gold);
-  border: 3px solid var(--china-gold);
-  cursor: pointer;
-  transition: transform .2s ease;
-}
-.seal-stamp-btn:hover{ transform: scale(1.06) rotate(-3deg); }
-.seal-stamp-btn.stamped{ animation: sealStamp .35s ease; }
-@keyframes sealStamp{
-  0%{ transform: scale(1.5) rotate(-12deg); opacity: .4; }
-  100%{ transform: scale(1) rotate(0); opacity: 1; }
-}
-.seal-stamp-hint{ font-family: var(--font-zine); font-size: .72rem; color: var(--china-gold); opacity: .8; margin: 8px 0 0; }
-.seal-stamp-result{
-  margin: 10px auto 0;
-  max-width: 320px;
-  font-family: var(--font-hand);
-  font-size: 1.05rem;
-  color: var(--china-gold);
-}
-
 .blinkie-china{ background: linear-gradient(180deg, var(--china-red), var(--china-red-dark)); margin: 30px auto 0; }
 .blinkie-china span:first-child{ font-family: var(--font-china); font-size: 14px; }
 
