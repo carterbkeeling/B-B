@@ -2407,6 +2407,7 @@
     if (!toggle) return;
     var TRAIL_KEY = "bb-umerica-trail-v1";
     var trailChars = ["✨", "💖", "⭐"];
+    var xmasTrailImages = ["images/cursor-santa-hat.png", "images/cursor-snowflake.png", "images/cursor-candy-cane.png"];
     var lastSpawn = 0;
     var enabled = false;
 
@@ -2414,9 +2415,17 @@
       var now = Date.now();
       if (now - lastSpawn < 60) return; // throttle
       lastSpawn = now;
-      var el = document.createElement("span");
-      el.className = "cursor-sparkle-trail";
-      el.textContent = trailChars[Math.floor(Math.random() * trailChars.length)];
+      var el;
+      if (document.documentElement.classList.contains("xmas-mode")) {
+        el = document.createElement("img");
+        el.className = "cursor-sparkle-trail cursor-sparkle-trail-img";
+        el.src = xmasTrailImages[Math.floor(Math.random() * xmasTrailImages.length)];
+        el.alt = "";
+      } else {
+        el = document.createElement("span");
+        el.className = "cursor-sparkle-trail";
+        el.textContent = trailChars[Math.floor(Math.random() * trailChars.length)];
+      }
       el.style.left = x + "px";
       el.style.top = y + "px";
       document.body.appendChild(el);

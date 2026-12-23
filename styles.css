@@ -3074,6 +3074,13 @@ body.cursor-sparkle, body.cursor-sparkle *{
   font-size: 1rem;
   animation: trailFade .7s ease forwards;
 }
+.cursor-sparkle-trail-img{
+  width: auto;
+  height: 22px;
+  max-width: 24px;
+  margin-left: -11px;
+  margin-top: -11px;
+}
 @keyframes trailFade{
   to{ transform: translateY(-18px) scale(.4); opacity: 0; }
 }
