@@ -155,6 +155,7 @@
   var jackpotAudio = document.getElementById("jackpotAudio");
   var siteAudio = document.getElementById("siteAudio");
   var dinerAudio = document.getElementById("dinerAudio");
+  var chrimbusTreeAudio = document.getElementById("chrimbusTreeAudio");
   var boogiePausedByUser = false;
 
   // Autoplay-with-sound is blocked by browsers until a user gesture happens,
@@ -204,7 +205,7 @@
       if (document.visibilityState !== "visible" || !pausedForWashiTape) return;
       pausedForWashiTape = false;
       var activePage = document.querySelector(".page.active");
-      var onMusicFreePage = activePage && (activePage.id === "secret" || activePage.id === "diner");
+      var onMusicFreePage = activePage && (activePage.id === "secret" || activePage.id === "diner" || activePage.id === "chrimbus-tree");
       if (!boogiePausedByUser && !onMusicFreePage) {
         siteAudio.play().catch(function () {});
       }
@@ -240,8 +241,16 @@
         dinerAudio.pause();
       }
     }
+    if (chrimbusTreeAudio) {
+      if (id === "chrimbus-tree") {
+        chrimbusTreeAudio.currentTime = 0;
+        chrimbusTreeAudio.play().catch(function () {});
+      } else {
+        chrimbusTreeAudio.pause();
+      }
+    }
     if (siteAudio) {
-      if (id === "secret" || id === "diner") {
+      if (id === "secret" || id === "diner" || id === "chrimbus-tree") {
         siteAudio.pause();
       } else if (!boogiePausedByUser) {
         siteAudio.play().catch(function () {});
@@ -562,7 +571,7 @@
     var XMAS_TEXT_SWAPS = [
       { selector: ".eyebrow-sticker", xmas: "IT'S CHRIMBUS BABY" },
       { selector: ".hero-deco.deco-tr .mini-sticker", xmas: "Why the f*ck is it so cold" },
-      { selector: ".celebration-kicker", xmas: "🎅 SANTA'S BOUNTY AWAITS 🎅" },
+      { selector: ".celebration-kicker", xmas: "SANTA'S BOUNTY AWAITS" },
       { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason for the season!" },
       { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
       { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
@@ -676,11 +685,14 @@
     var ransomNoteText = document.getElementById("ransomNoteText");
     var NORMAL_RANSOM_HTML = ransomNoteText ? ransomNoteText.innerHTML : "";
     var XMAS_RANSOM_HTML =
-      '<span class="ransom-letter r1">I</span> ' +
-      '<span class="ransom-letter r2">A</span><span class="ransom-letter r3">M</span> ' +
-      '<span class="ransom-letter r4">C</span><span class="ransom-letter r1">O</span>' +
-      '<span class="ransom-letter r2">M</span><span class="ransom-letter r3">I</span>' +
-      '<span class="ransom-letter r4">N</span><span class="ransom-letter r1">G</span>';
+      '<span class="ransom-letter r1">N</span><span class="ransom-letter r2">O</span><span class="ransom-letter r3">W</span> ' +
+      '<span class="ransom-letter r4">I</span> ' +
+      '<span class="ransom-letter r1">A</span><span class="ransom-letter r2">M</span> ' +
+      '<span class="ransom-letter r3">C</span><span class="ransom-letter r4">O</span>' +
+      '<span class="ransom-letter r1">M</span><span class="ransom-letter r2">I</span>' +
+      '<span class="ransom-letter r3">N</span><span class="ransom-letter r4">G</span> ' +
+      '<span class="ransom-letter r1">T</span><span class="ransom-letter r2">O</span> ' +
+      '<span class="ransom-letter r3">Y</span><span class="ransom-letter r4">O</span><span class="ransom-letter r1">U</span>';
     function applyXmasRansomNote(on) {
       if (!ransomNoteText) return;
       ransomNoteText.innerHTML = on ? XMAS_RANSOM_HTML : NORMAL_RANSOM_HTML;
@@ -1449,7 +1461,7 @@
     var grid = document.getElementById("chrimbusPuzzleGrid");
     if (!grid) return;
 
-    var SIZE = 9;
+    var SIZE = 3;
     var TOTAL = SIZE * SIZE;
     var BLANK = TOTAL - 1;
 

@@ -439,10 +439,8 @@
     <p class="china-chapter-label">History of Betty &amp; Carter — Addendum</p>
   </div>
 
-  <!-- PLACEHOLDER: replace this div with a real <img> when you have a photo for this spot -->
-  <div class="china-photo-slot" aria-hidden="true">
-    <span class="china-photo-slot-icon">📷</span>
-    <span class="china-photo-slot-label">Add a Photo</span>
+  <div class="china-photo-frame">
+    <img src="images/betty-history-sticker-photo.jpg" alt="Betty laughing with a photo of Carter stuck on her cheek like a sticker">
   </div>
 
   <ol class="china-timeline">
@@ -1116,15 +1114,8 @@
      RANKINGS (2026 Trip section) — awards-show countdown page
      ============================================================ -->
 <section id="rankings" class="page pattern-spotlight" aria-labelledby="rankings-heading">
-  <h2 id="rankings-heading" class="section-title letters">🏆 Rankings from the 2026 Umerica Trip 🏆</h2>
-  <p class="section-kicker">The definitive, highly scientific, occasionally biased countdown</p>
-
-  <div class="ticker ticker-award" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-content">AND THE AWARD GOES TO... &nbsp;•&nbsp; BEST SUPPORTING SNACK &nbsp;•&nbsp; MOST VALUABLE PERSON &nbsp;•&nbsp; JUDGES' DECISION IS FINAL &nbsp;•&nbsp; NO TAKEBACKS &nbsp;•&nbsp; </span>
-      <span class="ticker-content" aria-hidden="true">AND THE AWARD GOES TO... &nbsp;•&nbsp; BEST SUPPORTING SNACK &nbsp;•&nbsp; MOST VALUABLE PERSON &nbsp;•&nbsp; JUDGES' DECISION IS FINAL &nbsp;•&nbsp; NO TAKEBACKS &nbsp;•&nbsp; </span>
-    </div>
-  </div>
+  <h2 id="rankings-heading" class="section-title letters">Rankings from the 2026 Umerica Trip</h2>
+  <p class="section-kicker">Our very brutally honest yet loving tiered ranking system of everyone in our lives and also food</p>
 
   <div class="blinkie blinkie-award blink" role="status" aria-label="Champion"><span>🏆</span><span>CHAMPION</span></div>
 
@@ -1210,7 +1201,7 @@
         </ul>
       </div>
       <div class="tier-row tier-row-evil">
-        <div class="tier-badge">😈 EVIL</div>
+        <div class="tier-badge">EVIL</div>
         <ul class="tier-members">
           <li>Aru</li><li>Tim</li><li>Betty's mom</li><li>Dylan</li><li>Mo</li>
         </ul>
@@ -1238,11 +1229,11 @@
     <button type="button" class="fanfare-btn" id="fanfareBtn">📯 Sound the Fanfare</button>
   </div>
 
-  <!-- Easter egg: solving this 9x9 sliding puzzle unlocks The Chrimbus Tree -->
+  <!-- Easter egg: solving this 3x3 sliding puzzle unlocks The Chrimbus Tree -->
   <div class="chrimbus-puzzle-wrap">
     <h3 class="chrimbus-puzzle-title">🎄 Solve the Tree Room Puzzle 🎄</h3>
     <p class="chrimbus-puzzle-hint">Slide the tiles back into order to unlock a secret room.</p>
-    <div class="chrimbus-puzzle-grid" id="chrimbusPuzzleGrid" role="group" aria-label="81-tile sliding puzzle"></div>
+    <div class="chrimbus-puzzle-grid" id="chrimbusPuzzleGrid" role="group" aria-label="9-tile sliding puzzle"></div>
     <div class="chrimbus-puzzle-controls">
       <p class="chrimbus-puzzle-moves">Moves: <span id="chrimbusPuzzleMoves">0</span></p>
       <button type="button" class="chrimbus-puzzle-shuffle" id="chrimbusPuzzleShuffle">🔀 Shuffle</button>
@@ -1793,6 +1784,7 @@
 
 <!-- Diner theme, loops only while The Diner page is open -->
 <audio id="dinerAudio" src="audio/diner-theme.mp3" loop preload="none"></audio>
+<audio id="chrimbusTreeAudio" src="audio/chrimbus-tree-theme.mp3" loop preload="none"></audio>
 
 <script src="script.js"></script>
 </body>

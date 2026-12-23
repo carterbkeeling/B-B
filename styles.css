@@ -1145,9 +1145,6 @@ main{ display: block; }
 }
 #rankings .section-kicker{ color: var(--award-gold); font-family: var(--font-hand); }
 
-.ticker-award{ background: var(--award-velvet-dark); border: 2px solid var(--award-gold); }
-.ticker-award .ticker-content{ color: var(--award-gold); font-family: var(--font-marquee); letter-spacing: .05em; }
-
 .rankings-tabs{
   display: flex;
   gap: 14px;
@@ -3812,10 +3809,10 @@ html.xmas-mode .dayof-number{
 }
 .chrimbus-puzzle-grid{
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  grid-template-rows: repeat(9, 1fr);
-  width: min(90vw, 540px);
-  height: min(90vw, 540px);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: min(90vw, 360px);
+  height: min(90vw, 360px);
   gap: 1px;
   background: var(--ink);
   border: var(--border-thick);
@@ -3826,7 +3823,7 @@ html.xmas-mode .dayof-number{
   border: none;
   cursor: pointer;
   background-image: url("images/chrimbus-puzzle.jpg");
-  background-size: 900% 900%;
+  background-size: 300% 300%;
 }
 .chrimbus-puzzle-tile.chrimbus-puzzle-blank{
   background-image: none;
@@ -3972,4 +3969,19 @@ html.xmas-mode .dayof-number{
   font-size: .78rem;
   line-height: 1.4;
   color: #5a4a3a;
+}
+
+/* Betty's B+B History: the real photo that replaced the intro placeholder slot. */
+.china-photo-frame{
+  max-width: 320px;
+  margin: 24px auto;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid var(--china-gold);
+  box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+.china-photo-frame img{
+  display: block;
+  width: 100%;
+  height: auto;
 }
