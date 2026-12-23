@@ -606,6 +606,29 @@
       }
     }
 
+    // Measures the neon header's real rendered height (it varies with
+    // viewport width via a clamp()'d font-size, so no fixed CSS value
+    // can track it) and pushes the hero photo down to clear it, with
+    // some breathing room. Re-measured on resize and on mode toggle.
+    var heroEyebrow = document.querySelector(".eyebrow-sticker");
+    function positionXmasHeroPhoto() {
+      if (!heroBgImg || !heroEyebrow) return;
+      if (!document.documentElement.classList.contains("xmas-mode")) {
+        heroBgImg.style.top = "";
+        return;
+      }
+      var hero = heroBgImg.closest(".hero");
+      if (!hero) return;
+      var heroTop = hero.getBoundingClientRect().top;
+      var eyebrowBottom = heroEyebrow.getBoundingClientRect().bottom;
+      var gap = 40;
+      heroBgImg.style.top = Math.max(0, Math.round(eyebrowBottom - heroTop + gap)) + "px";
+    }
+    window.addEventListener("resize", function () {
+      clearTimeout(window.__xmasHeroResizeTimer);
+      window.__xmasHeroResizeTimer = setTimeout(positionXmasHeroPhoto, 150);
+    });
+
     // Corner-doodle easter egg: swap its thumbnail + link target to the
     // Christmas-only photo pair, and back. The 5-click secret-message
     // counter in the egg-13-ish section below is untouched either way.
@@ -704,10 +727,18 @@
       // Refresh the day counter/date immediately rather than leaving the
       // previous mode's number showing until the next 1-second tick.
       if (typeof updateDayOfAdventure === "function") updateDayOfAdventure(new Date());
+      positionXmasHeroPhoto();
     }
 
     // Reflect the already-applied (early, anti-flash-of-wrong-theme) state.
     setXmasMode(getXmasMode());
+
+    // Re-measure once webfonts finish loading: the neon sign's fallback
+    // font renders a different height than Pacifico, which would
+    // otherwise leave the photo offset wrong until the next toggle/resize.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionXmasHeroPhoto);
+    }
 
     if (xmasToggleBtn) {
       xmasToggleBtn.addEventListener("click", function () {
@@ -848,15 +879,25 @@
 
     /* --- Hero gift button: the big "SHE'S HERE" stand-in ------------------ */
     var xmasGiftHeroBtn = document.getElementById("xmasGiftHeroBtn");
-    var xmasGiftHeroMsg = document.getElementById("xmasGiftHeroMsg");
-    if (xmasGiftHeroBtn && xmasGiftHeroMsg) {
+    var letterModalBackdrop = document.getElementById("letterModalBackdrop");
+    var letterCloseBtn = document.getElementById("letterCloseBtn");
+    if (xmasGiftHeroBtn && letterModalBackdrop) {
       xmasGiftHeroBtn.addEventListener("click", function () {
         xmasGiftHeroBtn.classList.remove("popped");
         void xmasGiftHeroBtn.offsetWidth;
         xmasGiftHeroBtn.classList.add("popped");
-        xmasGiftHeroMsg.textContent = "Merry Christmas, Betty! \uD83C\uDF84\u2764\uFE0F";
-        xmasGiftHeroMsg.hidden = false;
         launchConfetti(3000);
+        letterModalBackdrop.hidden = false;
+      });
+    }
+    if (letterModalBackdrop && letterCloseBtn) {
+      function closeLetterModal() { letterModalBackdrop.hidden = true; }
+      letterCloseBtn.addEventListener("click", closeLetterModal);
+      letterModalBackdrop.addEventListener("click", function (e) {
+        if (e.target === letterModalBackdrop) closeLetterModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!letterModalBackdrop.hidden && e.key === "Escape") closeLetterModal();
       });
     }
   })();
@@ -1399,6 +1440,119 @@
       launchConfetti(2500);
     });
   }
+
+  /* Easter egg: a 9x9 sliding tile puzzle at the bottom of Rankings.
+     Solving it unlocks The Chrimbus Tree bonus room (same reveal
+     pattern as the Konami-code banana room / Vegas-quiz diner —
+     in-memory only, not persisted, so it re-locks on reload). */
+  (function initChrimbusPuzzle() {
+    var grid = document.getElementById("chrimbusPuzzleGrid");
+    if (!grid) return;
+
+    var SIZE = 9;
+    var TOTAL = SIZE * SIZE;
+    var BLANK = TOTAL - 1;
+
+    var state = [];
+    var cells = [];
+    var moveCount = 0;
+    var solved = false;
+
+    var movesEl = document.getElementById("chrimbusPuzzleMoves");
+    var winEl = document.getElementById("chrimbusPuzzleWin");
+    var shuffleBtn = document.getElementById("chrimbusPuzzleShuffle");
+    var goBtn = document.getElementById("chrimbusPuzzleGoBtn");
+
+    function buildGrid() {
+      for (var pos = 0; pos < TOTAL; pos++) {
+        var cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "chrimbus-puzzle-tile";
+        cell.dataset.pos = pos;
+        cell.addEventListener("click", function () {
+          tryMove(parseInt(this.dataset.pos, 10));
+        });
+        grid.appendChild(cell);
+        cells.push(cell);
+      }
+    }
+
+    function render() {
+      for (var pos = 0; pos < TOTAL; pos++) {
+        var tileId = state[pos];
+        var cell = cells[pos];
+        if (tileId === BLANK) {
+          cell.className = "chrimbus-puzzle-tile chrimbus-puzzle-blank";
+          cell.style.backgroundPosition = "";
+          cell.removeAttribute("aria-label");
+        } else {
+          cell.className = "chrimbus-puzzle-tile";
+          var row = Math.floor(tileId / SIZE);
+          var col = tileId % SIZE;
+          cell.style.backgroundPosition = (col * 100 / (SIZE - 1)) + "% " + (row * 100 / (SIZE - 1)) + "%";
+          cell.setAttribute("aria-label", "Puzzle tile " + (tileId + 1));
+        }
+      }
+    }
+
+    function tryMove(pos) {
+      if (solved) return;
+      var blankPos = state.indexOf(BLANK);
+      var row = Math.floor(pos / SIZE), col = pos % SIZE;
+      var brow = Math.floor(blankPos / SIZE), bcol = blankPos % SIZE;
+      if (Math.abs(row - brow) + Math.abs(col - bcol) !== 1) return;
+      state[blankPos] = state[pos];
+      state[pos] = BLANK;
+      moveCount++;
+      if (movesEl) movesEl.textContent = moveCount;
+      render();
+      checkWin();
+    }
+
+    function checkWin() {
+      for (var i = 0; i < TOTAL; i++) {
+        if (state[i] !== i) return;
+      }
+      solved = true;
+      if (winEl) winEl.hidden = false;
+      launchConfetti(2500);
+      var tocItem = document.getElementById("chrimbusTreeTocItem");
+      if (tocItem) tocItem.hidden = false;
+    }
+
+    function shuffle() {
+      for (var i = 0; i < TOTAL; i++) state[i] = i;
+      var blankPos = BLANK;
+      var lastMove = -1;
+      for (var k = 0; k < 400; k++) {
+        var row = Math.floor(blankPos / SIZE), col = blankPos % SIZE;
+        var candidates = [];
+        if (row > 0) candidates.push(blankPos - SIZE);
+        if (row < SIZE - 1) candidates.push(blankPos + SIZE);
+        if (col > 0) candidates.push(blankPos - 1);
+        if (col < SIZE - 1) candidates.push(blankPos + 1);
+        candidates = candidates.filter(function (c) { return c !== lastMove; });
+        var next = candidates[Math.floor(Math.random() * candidates.length)];
+        state[blankPos] = state[next];
+        state[next] = BLANK;
+        lastMove = blankPos;
+        blankPos = next;
+      }
+      moveCount = 0;
+      solved = false;
+      if (movesEl) movesEl.textContent = moveCount;
+      if (winEl) winEl.hidden = true;
+      render();
+    }
+
+    buildGrid();
+    shuffle();
+
+    if (shuffleBtn) shuffleBtn.addEventListener("click", shuffle);
+    if (goBtn) {
+      goBtn.addEventListener("click", function () { showPage("chrimbus-tree"); });
+    }
+  })();
 
   /* Egg 19: Memories page -> pick a random memory from either column. */
   var randomMemoryBtn = document.getElementById("randomMemoryBtn");

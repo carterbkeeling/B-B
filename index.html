@@ -11,12 +11,12 @@
      Memories (handwriting), Photo Album (sticker/label), Shanghai
      Planning (typewriter), and Christmas Mode (festive display script +
      an elegant serif site-wide, Cinzel Decorative on just the main
-     site-title header, and Pacifico for the neon "IT'S CHRIMBUS BABY"
-     sign — while that mode is on). All fall back to a site-native stack
-     if the request fails. -->
+     site-title header, Pacifico for the neon "IT'S CHRIMBUS BABY" sign,
+     and Dancing Script on the "days until" kicker — while that mode is
+     on). All fall back to a site-native stack if the request fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700;900&family=Pacifico&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -265,7 +265,6 @@
           <img src="images/xmas-gift-stack.webp" alt="A stack of wrapped Christmas presents">
           <span class="xmas-gift-hero-label">tap to open</span>
         </button>
-        <p class="xmas-gift-hero-msg" id="xmasGiftHeroMsg" hidden></p>
         <div class="dayof-wrap">
           <p class="countdown-kicker">DAY OF THE ADVENTURE:</p>
           <div class="dayof-number"><span id="dayOfCount">1</span></div>
@@ -1238,6 +1237,21 @@
   <div class="fanfare-wrap">
     <button type="button" class="fanfare-btn" id="fanfareBtn">📯 Sound the Fanfare</button>
   </div>
+
+  <!-- Easter egg: solving this 9x9 sliding puzzle unlocks The Chrimbus Tree -->
+  <div class="chrimbus-puzzle-wrap">
+    <h3 class="chrimbus-puzzle-title">🎄 Solve the Tree Room Puzzle 🎄</h3>
+    <p class="chrimbus-puzzle-hint">Slide the tiles back into order to unlock a secret room.</p>
+    <div class="chrimbus-puzzle-grid" id="chrimbusPuzzleGrid" role="group" aria-label="81-tile sliding puzzle"></div>
+    <div class="chrimbus-puzzle-controls">
+      <p class="chrimbus-puzzle-moves">Moves: <span id="chrimbusPuzzleMoves">0</span></p>
+      <button type="button" class="chrimbus-puzzle-shuffle" id="chrimbusPuzzleShuffle">🔀 Shuffle</button>
+    </div>
+    <p class="chrimbus-puzzle-win" id="chrimbusPuzzleWin" hidden>
+      🎉 Solved! You found The Chrimbus Tree.
+      <button type="button" id="chrimbusPuzzleGoBtn">Visit The Chrimbus Tree →</button>
+    </p>
+  </div>
 </section>
 
 <!-- ============================================================
@@ -1606,6 +1620,24 @@
     <button type="button" class="photo-lightbox-next" id="photoLightboxNext" aria-label="Next photo">›</button>
   </div>
   <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close photo" style="position:fixed;top:24px;right:24px;">✕</button>
+</div>
+
+<!-- Christmas Mode only: opened by clicking the home-page gift button
+     (see .xmas-gift-hero-btn). Lives outside <main>/.page for the same
+     reason as the photo lightbox above. -->
+<div class="letter-modal-backdrop" id="letterModalBackdrop" hidden>
+  <div class="letter-paper">
+    <p>BETTY,</p>
+    <p>Seeing the Snoopy envelope letter under our Christmas tree the day before we left Las Vegas together completely melted me. Like - how is B so thoughtful? And how tf have I not thought of a Christmas gift yet??</p>
+    <p>I loved your idea of keeping our website as a catalog of our trips and memories together, so I made some updates and additions that I would like to present to you as: the new and improved B+B website, B-son’s Greetings Edition.</p>
+    <p>Within, you will find updates to the classico website, along with new pages commemorating our time together, a new page we can use to help us plan my move to Shanghai, a new secret page, and all manner of sleek design updates. I accidentally committed the Christmas changes with a prompt for Claude to add “Literally 1000 Christmas themed icons everywhere” and it erased the original website, so much of the time spent here was recovering the classico version lol. You can turn Christmas Mode off to revisit the original website &lt;3</p>
+    <p>I couldn’t have imagined our time together this year being as fun and loving and large in scale and perfect as it ended up being. You are an absolute dream, the perfect girl for me, my best friend, and my life has never felt more big and exciting and straight up joyous as it does now. It was like one big honeymoon leading up to our climactic betrothal, the sort of comedically out-of-normal-order sequence that you mention in your version of our history. We’ve said it many times to each other, but it truly was the time of my life.</p>
+    <p>Similar to my premonition I had before our fated donut + ocean + Rosalia reunion, I had a feeling leading up to your visit that our time together would reaffirm everything we had been feeling during the first few months of our long-distance relationship, and that it would mark the beginning of me changing everything so I can be with you for good, both of which ended up being true.</p>
+    <p>I’m in a mode now where I’m focused completely on visiting you ASAP and moving to Shanghai within the next 6 months. It’s only a little bit scary, but just in the sense that I can’t bear thinking about how much time I still have to spend without you!! Other than that, I feel ready for the rest of my life with you.</p>
+    <p>I love you so much Betty, katsumamiya, babygirl, piglito, 老婆, MY SPOUSE. I can’t wait to pick you up with my fully de-leaked abdomen and hold you forever. Merry Christmas!!</p>
+    <p class="letter-signature">- C</p>
+  </div>
+  <button type="button" class="letter-close" id="letterCloseBtn" aria-label="Close letter" style="position:fixed;top:24px;right:24px;">✕</button>
 </div>
 
 <!-- ============================================================
