@@ -611,6 +611,24 @@
       }
     }
 
+    // Corner-doodle easter egg: swap its thumbnail + link target to the
+    // Christmas-only photo pair, and back. The 5-click secret-message
+    // counter in the egg-13-ish section below is untouched either way.
+    var doodleHeartLink = document.getElementById("doodleHeart");
+    var doodleHeartImg = document.getElementById("doodleHeartImg");
+    var NORMAL_DOODLE_HREF = doodleHeartLink ? doodleHeartLink.getAttribute("href") : "";
+    var NORMAL_DOODLE_SRC = doodleHeartImg ? doodleHeartImg.getAttribute("src") : "";
+    function applyXmasCornerDoodle(on) {
+      if (!doodleHeartLink || !doodleHeartImg) return;
+      if (on && doodleHeartLink.dataset.xmasHref) {
+        doodleHeartLink.setAttribute("href", doodleHeartLink.dataset.xmasHref);
+        doodleHeartImg.setAttribute("src", doodleHeartImg.dataset.xmasSrc || NORMAL_DOODLE_SRC);
+      } else {
+        doodleHeartLink.setAttribute("href", NORMAL_DOODLE_HREF);
+        doodleHeartImg.setAttribute("src", NORMAL_DOODLE_SRC);
+      }
+    }
+
     // Hero ticker: restored here when turning the mode off; while it's
     // on, updateDayOfAdventure() (near the top of this file) keeps it
     // live-updated with the current day count every second.
@@ -638,6 +656,7 @@
       applyXmasTextSwaps(on);
       applyXmasTitle(on);
       applyXmasHeroBg(on);
+      applyXmasCornerDoodle(on);
       if (!on) {
         heroTickerContents.forEach(function (el) { el.textContent = NORMAL_HERO_TICKER; });
       }

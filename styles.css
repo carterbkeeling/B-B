@@ -3574,3 +3574,49 @@ html.xmas-mode .xmas-gift-hero-btn.popped img{ animation: xmasHeroGiftPop .6s ea
   text-align: center;
   margin: 6px 0 0;
 }
+
+/* "IT'S CHRIMBUS BABY" eyebrow sticker -> neon sign, framed in a string
+   of blinking Christmas lights instead of the plain paper-sticker look. */
+html.xmas-mode .eyebrow-sticker{
+  background: #0d2015;
+  color: #fff;
+  border: 2px solid #1d3a28;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
+  padding: 1.1em 1.5em 1.3em;
+  position: relative;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 11px #fff,
+    0 0 19px #ff2d78,
+    0 0 40px #ff2d78,
+    0 0 80px #ff2d78;
+  animation: xmasNeonFlicker 3.2s infinite;
+}
+html.xmas-mode .eyebrow-sticker::before,
+html.xmas-mode .eyebrow-sticker::after{
+  content: "\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535";
+  position: absolute;
+  left: 4px; right: 4px;
+  text-align: justify;
+  text-align-last: justify;
+  font-size: .8rem;
+  line-height: 1;
+}
+html.xmas-mode .eyebrow-sticker::before{
+  top: -11px;
+  animation: xmasBulbTwinkle 1.3s ease-in-out infinite;
+}
+html.xmas-mode .eyebrow-sticker::after{
+  bottom: -11px;
+  animation: xmasBulbTwinkle 1.3s ease-in-out infinite reverse;
+}
+@keyframes xmasNeonFlicker{
+  0%, 19%, 21%, 23%, 54%, 56%, 80%, 100%{
+    text-shadow:
+      0 0 4px #fff, 0 0 11px #fff,
+      0 0 19px #ff2d78, 0 0 40px #ff2d78, 0 0 80px #ff2d78;
+  }
+  20%, 22%, 55%, 79%{
+    text-shadow: 0 0 2px rgba(255,255,255,.25);
+  }
+}
