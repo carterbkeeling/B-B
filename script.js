@@ -1592,7 +1592,55 @@
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
     });
+
+    /* The Chrimbus Tree bonus room reuses every Photo Album photo as a
+       clickable ornament, scattered over the tree in a roughly conical
+       pattern (narrow near the top, wide near the base) and opened in
+       this same lightbox. Positions are seeded (not Math.random()) so
+       the scatter looks the same on every visit instead of reshuffling. */
+    var chrimbusOrnaments = document.getElementById("chrimbusOrnaments");
+    if (chrimbusOrnaments) {
+      function seededRand(seed) {
+        var x = Math.sin(seed * 12.9898) * 43758.5453;
+        return x - Math.floor(x);
+      }
+      photoEntries.forEach(function (entry, i) {
+        var t = photoEntries.length > 1 ? i / (photoEntries.length - 1) : 0;
+        var yPct = 15 + t * 80;
+        var widthFrac = 0.05 + t * 0.44;
+        var jitter = seededRand(i * 7.31 + 1) * 2 - 1;
+        var xPct = 50 + jitter * widthFrac * 100;
+        var rot = (seededRand(i * 3.17 + 2) * 2 - 1) * 14;
+        var size = 22 + seededRand(i * 5.59 + 3) * 12;
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chrimbus-ornament";
+        btn.style.left = xPct.toFixed(2) + "%";
+        btn.style.top = yPct.toFixed(2) + "%";
+        btn.style.setProperty("--orn-rot", rot.toFixed(1) + "deg");
+        btn.style.width = size.toFixed(0) + "px";
+        btn.style.height = size.toFixed(0) + "px";
+        btn.setAttribute("aria-label", "Open ornament photo " + (i + 1) + " of " + photoEntries.length);
+        var img = document.createElement("img");
+        img.src = entry.src;
+        img.alt = "";
+        img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", function () { openLightbox(i); });
+        chrimbusOrnaments.appendChild(btn);
+      });
+    }
   }
+
+  /* The Chrimbus Tree's three under-the-tree gifts: each opens a link
+     once one is set via data-link (empty for now — added later). */
+  document.querySelectorAll(".chrimbus-gift-link").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var link = btn.dataset.link;
+      if (link) window.open(link, "_blank", "noopener");
+    });
+  });
 
   /* -------------------------------------------------------------------
      Shanghai Planning: a categorized to-do checklist (same localStorage

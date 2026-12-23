@@ -189,6 +189,8 @@
       <li id="secretTocItem" hidden><button class="toc-btn secret-toc-btn" data-target="secret">BONUS BANANA ROOM</button></li>
       <!-- The Diner — hidden until the History of Vegas quiz is aced. See script.js -->
       <li id="dinerTocItem" hidden><button class="toc-btn diner-toc-btn" data-target="diner">THE DINER</button></li>
+      <!-- The Chrimbus Tree — hidden until its unlock condition is wired up. -->
+      <li id="chrimbusTreeTocItem" hidden><button class="toc-btn chrimbus-tree-toc-btn" data-target="chrimbus-tree">THE CHRIMBUS TREE</button></li>
     </ul>
   </nav>
 
@@ -1358,16 +1360,8 @@
        any time to add to the array. -->
   <div class="scrapbook-wall" id="scrapbookWall"></div>
 
-  <!-- Single-photo lightbox, opened by clicking a thumbnail -->
-  <div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" hidden>
-    <img class="photo-lightbox-img" id="photoLightboxImg" src="" alt="">
-    <div class="photo-lightbox-controls">
-      <button type="button" class="photo-lightbox-prev" id="photoLightboxPrev" aria-label="Previous photo">‹</button>
-      <span class="photo-lightbox-counter" id="photoLightboxCounter"></span>
-      <button type="button" class="photo-lightbox-next" id="photoLightboxNext" aria-label="Next photo">›</button>
-    </div>
-    <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close photo" style="position:fixed;top:24px;right:24px;">✕</button>
-  </div>
+  <!-- Single-photo lightbox lives globally now (see after </main>) so it
+       also works when opened from The Chrimbus Tree's ornaments. -->
 </section>
 
 <!-- ============================================================
@@ -1558,7 +1552,61 @@
   <audio id="jackpotAudio" src="audio/jackpot-theme.mp3" preload="none"></audio>
 </section>
 
+<!-- ============================================================
+     THE CHRIMBUS TREE — bonus room. Hidden until its unlock
+     condition is wired up (see chrimbusTreeTocItem above) — for now
+     it's reachable by visiting #chrimbus-tree directly.
+     ============================================================ -->
+<section id="chrimbus-tree" class="page chrimbus-tree-page" aria-labelledby="chrimbus-tree-heading" hidden>
+  <div class="rink-ice" aria-hidden="true"></div>
+  <div class="rink-sprites" aria-hidden="true">
+    <span class="rink-sprite rink-turkey" style="top:6%; animation-duration:26s; animation-delay:-2s;">🦃</span>
+    <span class="rink-sprite rink-skater" style="top:12%; animation-duration:19s; animation-delay:-6s;">⛸️</span>
+    <span class="rink-sprite rink-turkey" style="top:18%; animation-duration:31s; animation-delay:-14s;">🦃</span>
+    <span class="rink-sprite rink-skater" style="top:9%; animation-duration:22s; animation-delay:-3s;">⛸️</span>
+    <span class="rink-sprite rink-skater" style="top:22%; animation-duration:17s; animation-delay:-10s;">⛸️</span>
+    <span class="rink-sprite rink-turkey" style="top:15%; animation-duration:28s; animation-delay:-20s;">🦃</span>
+    <span class="rink-sprite rink-skater" style="top:5%; animation-duration:24s; animation-delay:-8s;">⛸️</span>
+    <span class="rink-sprite rink-turkey" style="top:24%; animation-duration:33s; animation-delay:-5s;">🦃</span>
+    <span class="rink-sprite rink-skater" style="top:16%; animation-duration:20s; animation-delay:-16s;">⛸️</span>
+    <span class="rink-sprite rink-turkey" style="top:10%; animation-duration:29s; animation-delay:-11s;">🦃</span>
+  </div>
+
+  <h2 id="chrimbus-tree-heading" class="chrimbus-tree-heading">THE CHRIMBUS TREE WELCOMES YOU</h2>
+
+  <div class="chrimbus-tree-wrap">
+    <img src="images/chrimbus-tree.png" class="chrimbus-tree-img" alt="A big decorated Christmas tree">
+    <div class="chrimbus-ornaments" id="chrimbusOrnaments"></div>
+  </div>
+
+  <div class="chrimbus-gifts">
+    <button type="button" class="chrimbus-gift-link" data-link="">
+      <img src="images/chrimbus-gift-1.png" alt="A wrapped gift — link coming soon">
+    </button>
+    <button type="button" class="chrimbus-gift-link" data-link="">
+      <img src="images/chrimbus-gift-2.png" alt="A wrapped gift — link coming soon">
+    </button>
+    <button type="button" class="chrimbus-gift-link" data-link="">
+      <img src="images/chrimbus-gift-3.png" alt="A wrapped gift — link coming soon">
+    </button>
+  </div>
+</section>
+
 </main>
+
+<!-- Single-photo lightbox, opened by clicking a thumbnail (Photo Album
+     scrapbook wall or The Chrimbus Tree's ornaments). Lives outside
+     <main>/.page so it isn't display:none'd when its opener's page
+     isn't the active one. -->
+<div class="photo-lightbox-backdrop" id="photoLightboxBackdrop" hidden>
+  <img class="photo-lightbox-img" id="photoLightboxImg" src="" alt="">
+  <div class="photo-lightbox-controls">
+    <button type="button" class="photo-lightbox-prev" id="photoLightboxPrev" aria-label="Previous photo">‹</button>
+    <span class="photo-lightbox-counter" id="photoLightboxCounter"></span>
+    <button type="button" class="photo-lightbox-next" id="photoLightboxNext" aria-label="Next photo">›</button>
+  </div>
+  <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close photo" style="position:fixed;top:24px;right:24px;">✕</button>
+</div>
 
 <!-- ============================================================
      PERSISTENT "HOMEMADE WEB" CHROME — same cluster on every tab,
@@ -1625,7 +1673,7 @@
   <p><span id="footerYear">CK Creative Enterprises © 2026</span></p>
   <!-- Easter egg: clicking the year reveals a joke "established" date -->
   <p class="footer-secret" id="footerSecret" hidden>Owe Money</p>
-  <p class="footer-hint">psst there are two secret rooms on this website</p>
+  <p class="footer-hint">psst there are three secret rooms on this website</p>
   <p class="footer-hint-invisible">the code ends with ← → ← → B A</p>
 </footer>
 

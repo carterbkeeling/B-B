@@ -3642,3 +3642,125 @@ html.xmas-mode .dayof-wrap .countdown-kicker{
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   letter-spacing: .04em;
 }
+
+/* =====================================================================
+   22. THE CHRIMBUS TREE — bonus room (ice rink + decorated tree).
+   Not gated by xmas-mode: this is a standalone secret page, always
+   styled the same regardless of the Christmas Mode toggle.
+   ===================================================================== */
+.chrimbus-tree-page{
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 60px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #0a1f3d 0%, #14305c 28%, #bfe3f0 55%, #dff3fa 100%);
+}
+.rink-ice{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 60%;
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.35) 0 2px, transparent 2px 90px),
+    repeating-linear-gradient(65deg, rgba(255,255,255,.25) 0 2px, transparent 2px 130px),
+    linear-gradient(180deg, #e3f6fb 0%, #cdeaf4 60%, #b8dde8 100%);
+  border-top: 6px solid #8a5a34;
+  box-shadow: 0 -6px 0 0 #b9834e;
+}
+.rink-sprites{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.rink-sprite{
+  position: absolute;
+  left: -8%;
+  font-size: 2rem;
+  animation-name: rinkSlide;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.rink-skater{ animation-direction: alternate; }
+@keyframes rinkSlide{
+  from{ left: -8%; }
+  to{ left: 104%; }
+}
+.chrimbus-tree-heading{
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-align: center;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  color: #fff;
+  text-shadow: 3px 3px 0 #a51c30, 6px 6px 0 #0d2015;
+  margin: 0 0 44px;
+}
+.chrimbus-tree-wrap{
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  width: min(70vw, 420px);
+}
+.chrimbus-tree-img{
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 20px rgba(0,0,0,.35));
+}
+.chrimbus-ornaments{
+  position: absolute;
+  inset: 0;
+}
+.chrimbus-ornament{
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--orn-rot, 0deg));
+  border-radius: 50%;
+  border: 3px solid #e8c34a;
+  box-shadow: 0 2px 6px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.5);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+  transition: transform .15s ease;
+}
+.chrimbus-ornament:hover{
+  transform: translate(-50%, -50%) rotate(var(--orn-rot, 0deg)) scale(1.25);
+  z-index: 3;
+}
+.chrimbus-ornament img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+.chrimbus-gifts{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 36px;
+}
+.chrimbus-gift-link{
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.chrimbus-gift-link:hover{ transform: scale(1.08) rotate(-2deg); }
+.chrimbus-gift-link img{
+  width: clamp(90px, 16vw, 150px);
+  filter: drop-shadow(3px 6px 10px rgba(0,0,0,.4));
+}
+@media (max-width: 640px){
+  .chrimbus-tree-wrap{ width: min(82vw, 320px); }
+  .rink-sprite{ font-size: 1.4rem; }
+}
