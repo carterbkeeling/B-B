@@ -139,6 +139,13 @@
 
   var TRIP_START_UTC = zonedMidnightUTC(TRIP_YEAR, TRIP_MONTH, TRIP_DAY, TRIP_TZ);
 
+  // Christmas Mode only: once the trip's own celebration state kicks in,
+  // the "day of the adventure" counter is swapped for a countdown to this
+  // date instead (see updateDayOfAdventure() below). Edit here if the
+  // reunion date ever changes.
+  var XMAS_REUNION_YEAR = 2027, XMAS_REUNION_MONTH = 2, XMAS_REUNION_DAY = 20;
+  var XMAS_REUNION_UTC = zonedMidnightUTC(XMAS_REUNION_YEAR, XMAS_REUNION_MONTH, XMAS_REUNION_DAY, TRIP_TZ);
+
   /* -------------------------------------------------------------------
      1. TAB / SECTION NAVIGATION
      ------------------------------------------------------------------- */
@@ -320,6 +327,13 @@
   }
 
   function updateDayOfAdventure(now) {
+    if (document.documentElement.classList.contains("xmas-mode")) {
+      var msUntilReunion = XMAS_REUNION_UTC.getTime() - now.getTime();
+      var daysUntil = Math.max(0, Math.ceil(msUntilReunion / 86400000));
+      dayOfCount.textContent = "~" + daysUntil;
+      dayOfDate.textContent = "Estimated based on February 20th Arrival in Shanghai";
+      return;
+    }
     var msSinceStart = now.getTime() - TRIP_START_UTC.getTime();
     var dayNumber = Math.floor(msSinceStart / 86400000) + 1;
     dayOfCount.textContent = dayNumber;
@@ -540,6 +554,160 @@
       });
     }
 
+    /* --- Home-page hero text swaps -----------------------------------
+       Generic: each selector's plain textContent flips to its Christmas
+       string and back. The original is captured into a data attribute
+       the first time this runs, so it's restored exactly regardless of
+       what the real copy says. */
+    var XMAS_TEXT_SWAPS = [
+      { selector: ".eyebrow-sticker", xmas: "IT'S CHRIMBUS BABY" },
+      { selector: ".hero-deco.deco-tr .mini-sticker", xmas: "Why the f*ck is it so cold" },
+      { selector: ".celebration-kicker", xmas: "🎅 SANTA'S BOUNTY AWAITS 🎅" },
+      { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason for the season!" },
+      { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
+      { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
+      { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Star" },
+      { selector: ".fake-error-body", xmas: "I don't have anything clever to change out here so this is still a reminder that I love you <3" }
+    ];
+    function applyXmasTextSwaps(on) {
+      XMAS_TEXT_SWAPS.forEach(function (item) {
+        var el = document.querySelector(item.selector);
+        if (!el) return;
+        if (el.dataset.xmasNormal === undefined) el.dataset.xmasNormal = el.textContent;
+        el.textContent = on ? item.xmas : el.dataset.xmasNormal;
+      });
+    }
+
+    // Title: needs innerHTML (title-line-2 has a <br>, and the Christmas
+    // version doesn't need the styled "+" span), so it's handled on its
+    // own rather than through the generic textContent table above.
+    var titleLine1 = document.querySelector(".site-title .title-line-1");
+    var titleLine2 = document.querySelector(".site-title .title-line-2");
+    var NORMAL_TITLE_LINE1 = titleLine1 ? titleLine1.innerHTML : "";
+    var NORMAL_TITLE_LINE2 = titleLine2 ? titleLine2.innerHTML : "";
+    function applyXmasTitle(on) {
+      if (titleLine1) titleLine1.innerHTML = on ? "\uD83C\uDD71\uFE0F-son's" : NORMAL_TITLE_LINE1;
+      if (titleLine2) titleLine2.innerHTML = on ? "GREETINGS" : NORMAL_TITLE_LINE2;
+    }
+
+    // Hero background photo: swap the <img> src/alt to the one stashed
+    // in data-xmas-src/data-xmas-alt, and back to the original.
+    var heroBgImg = document.getElementById("heroBgImg");
+    var NORMAL_HERO_BG_SRC = heroBgImg ? heroBgImg.src : "";
+    var NORMAL_HERO_BG_ALT = heroBgImg ? heroBgImg.alt : "";
+    function applyXmasHeroBg(on) {
+      if (!heroBgImg) return;
+      if (on && heroBgImg.dataset.xmasSrc) {
+        heroBgImg.src = heroBgImg.dataset.xmasSrc;
+        heroBgImg.alt = heroBgImg.dataset.xmasAlt || NORMAL_HERO_BG_ALT;
+      } else {
+        heroBgImg.src = NORMAL_HERO_BG_SRC;
+        heroBgImg.alt = NORMAL_HERO_BG_ALT;
+      }
+    }
+
+    // Measures the neon header's real rendered height (it varies with
+    // viewport width via a clamp()'d font-size, so no fixed CSS value
+    // can track it) and pushes the hero photo down to clear it, with
+    // some breathing room. Re-measured on resize and on mode toggle.
+    var heroEyebrow = document.querySelector(".eyebrow-sticker");
+    function positionXmasHeroPhoto() {
+      if (!heroBgImg || !heroEyebrow) return;
+      if (!document.documentElement.classList.contains("xmas-mode")) {
+        heroBgImg.style.top = "";
+        return;
+      }
+      var hero = heroBgImg.closest(".hero");
+      if (!hero) return;
+      var heroTop = hero.getBoundingClientRect().top;
+      var eyebrowBottom = heroEyebrow.getBoundingClientRect().bottom;
+      var gap = 40;
+      heroBgImg.style.top = Math.max(0, Math.round(eyebrowBottom - heroTop + gap)) + "px";
+    }
+    window.addEventListener("resize", function () {
+      clearTimeout(window.__xmasHeroResizeTimer);
+      window.__xmasHeroResizeTimer = setTimeout(positionXmasHeroPhoto, 150);
+    });
+
+    // Corner-doodle easter egg: swap its thumbnail + link target to the
+    // Christmas-only photo pair, and back. The 5-click secret-message
+    // counter in the egg-13-ish section below is untouched either way.
+    var doodleHeartLink = document.getElementById("doodleHeart");
+    var doodleHeartImg = document.getElementById("doodleHeartImg");
+    var NORMAL_DOODLE_HREF = doodleHeartLink ? doodleHeartLink.getAttribute("href") : "";
+    var NORMAL_DOODLE_SRC = doodleHeartImg ? doodleHeartImg.getAttribute("src") : "";
+    function applyXmasCornerDoodle(on) {
+      if (!doodleHeartLink || !doodleHeartImg) return;
+      if (on && doodleHeartLink.dataset.xmasHref) {
+        doodleHeartLink.setAttribute("href", doodleHeartLink.dataset.xmasHref);
+        doodleHeartImg.setAttribute("src", doodleHeartImg.dataset.xmasSrc || NORMAL_DOODLE_SRC);
+      } else {
+        doodleHeartLink.setAttribute("href", NORMAL_DOODLE_HREF);
+        doodleHeartImg.setAttribute("src", NORMAL_DOODLE_SRC);
+      }
+    }
+
+    // Hero ticker: a static swap now (no longer needs the live day count),
+    // so it's just applied/restored here like the rest of XMAS_TEXT_SWAPS.
+    // Hardcoded rather than read live from the DOM: by the time this runs,
+    // updateDayOfAdventure() (see near the top of this file) may already
+    // have overwritten the ticker once during early page-load init, since
+    // Christmas Mode defaults to on — so the DOM can no longer be trusted
+    // to still hold the untouched original text.
+    var heroTickerContents = document.querySelectorAll(".hero-ticker .ticker-content");
+    var NORMAL_HERO_TICKER = "\u2708 13 TIME ZONES APART, 18 HOUR FLIGHT, A MILLION SMILES TO BE HAD \u2022  " +
+      "\uD83E\uDDCB LET ME KNOW YOUR COFFEE ORDER FOR WHEN YOU LAND  \u2022  " +
+      "\uD83C\uDFB0 THE HOUSE ALWAYS WINS, EXCEPT WHEN BETTY'S PLAYING  \u2022  " +
+      "\uD83D\uDDA4 ELVIS AWAITS  \u2022  " +
+      "\uD83D\uDEEB WALKIE TALKIES CHARGED AND READY FOR THE ROAD  \u2022  " +
+      "\uD83C\uDF35 SEASONABLY COOL TEMPERATURES BUT STILL KINDA WAY TOO BRIGHT & HOT  \u2022  ";
+    var XMAS_HERO_TICKER = "\uD83C\uDF84 MERRY CHRISTMAS FROM UMERICA  \u2022  " +
+      "\uD83C\uDF81 THE GREATEST GIFT IS YOU  \u2022  " +
+      "\uD83C\uDFB0 LAS VEGAS KINDA BLOWS WITHOUT YOU  \u2022  " +
+      "\uD83D\uDCBC NEVER BEEN MORE READY TO QUIT ME JOB  \u2022  " +
+      "\uD83E\uDD52 WHERE TF DID YOU HIDE THE PICKLE  \u2022  ";
+    function applyXmasHeroTicker(on) {
+      var text = on ? XMAS_HERO_TICKER : NORMAL_HERO_TICKER;
+      heroTickerContents.forEach(function (el) { el.textContent = text; });
+    }
+
+    // Ransom note: "SHE IS COMING" -> "I AM COMING". Needs innerHTML since
+    // each letter is its own span (cycling r1-r4 for per-letter color).
+    var ransomNoteText = document.getElementById("ransomNoteText");
+    var NORMAL_RANSOM_HTML = ransomNoteText ? ransomNoteText.innerHTML : "";
+    var XMAS_RANSOM_HTML =
+      '<span class="ransom-letter r1">I</span> ' +
+      '<span class="ransom-letter r2">A</span><span class="ransom-letter r3">M</span> ' +
+      '<span class="ransom-letter r4">C</span><span class="ransom-letter r1">O</span>' +
+      '<span class="ransom-letter r2">M</span><span class="ransom-letter r3">I</span>' +
+      '<span class="ransom-letter r4">N</span><span class="ransom-letter r1">G</span>';
+    function applyXmasRansomNote(on) {
+      if (!ransomNoteText) return;
+      ransomNoteText.innerHTML = on ? XMAS_RANSOM_HTML : NORMAL_RANSOM_HTML;
+    }
+
+    // Zine-strip polaroid photo: swap to the attached star-ornament photo.
+    var zinePolaroidImg = document.getElementById("zinePolaroidImg");
+    var NORMAL_ZINE_PHOTO_SRC = zinePolaroidImg ? zinePolaroidImg.getAttribute("src") : "";
+    function applyXmasZinePhoto(on) {
+      if (!zinePolaroidImg) return;
+      if (on && zinePolaroidImg.dataset.xmasSrc) {
+        zinePolaroidImg.setAttribute("src", zinePolaroidImg.dataset.xmasSrc);
+      } else {
+        zinePolaroidImg.setAttribute("src", NORMAL_ZINE_PHOTO_SRC);
+      }
+    }
+
+    // "ADVISORY" hover joke: the tooltip text lives in data-joke, read
+    // live by the hover handler in the easter-egg section further down,
+    // so swapping the attribute here is all that's needed.
+    var advisoryJokeBtn = document.querySelector("[data-xmas-joke]");
+    var NORMAL_JOKE_TEXT = advisoryJokeBtn ? advisoryJokeBtn.getAttribute("data-joke") : "";
+    function applyXmasJoke(on) {
+      if (!advisoryJokeBtn) return;
+      advisoryJokeBtn.setAttribute("data-joke", on ? advisoryJokeBtn.dataset.xmasJoke : NORMAL_JOKE_TEXT);
+    }
+
     function setXmasMode(on) {
       document.documentElement.classList.toggle("xmas-mode", on);
       try { localStorage.setItem(XMAS_KEY, on ? "1" : "0"); } catch (e) { /* ignore */ }
@@ -548,10 +716,29 @@
         xmasToggleBtn.classList.toggle("is-off", !on);
       }
       applyCursorLabels(on);
+      applyXmasTextSwaps(on);
+      applyXmasTitle(on);
+      applyXmasHeroBg(on);
+      applyXmasCornerDoodle(on);
+      applyXmasHeroTicker(on);
+      applyXmasRansomNote(on);
+      applyXmasZinePhoto(on);
+      applyXmasJoke(on);
+      // Refresh the day counter/date immediately rather than leaving the
+      // previous mode's number showing until the next 1-second tick.
+      if (typeof updateDayOfAdventure === "function") updateDayOfAdventure(new Date());
+      positionXmasHeroPhoto();
     }
 
     // Reflect the already-applied (early, anti-flash-of-wrong-theme) state.
     setXmasMode(getXmasMode());
+
+    // Re-measure once webfonts finish loading: the neon sign's fallback
+    // font renders a different height than Pacifico, which would
+    // otherwise leave the photo offset wrong until the next toggle/resize.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionXmasHeroPhoto);
+    }
 
     if (xmasToggleBtn) {
       xmasToggleBtn.addEventListener("click", function () {
@@ -689,6 +876,30 @@
       if (e.key !== "Enter" && e.key !== " ") return;
       if (handleXmasIconActivate(e.target)) e.preventDefault();
     });
+
+    /* --- Hero gift button: the big "SHE'S HERE" stand-in ------------------ */
+    var xmasGiftHeroBtn = document.getElementById("xmasGiftHeroBtn");
+    var letterModalBackdrop = document.getElementById("letterModalBackdrop");
+    var letterCloseBtn = document.getElementById("letterCloseBtn");
+    if (xmasGiftHeroBtn && letterModalBackdrop) {
+      xmasGiftHeroBtn.addEventListener("click", function () {
+        xmasGiftHeroBtn.classList.remove("popped");
+        void xmasGiftHeroBtn.offsetWidth;
+        xmasGiftHeroBtn.classList.add("popped");
+        launchConfetti(3000);
+        letterModalBackdrop.hidden = false;
+      });
+    }
+    if (letterModalBackdrop && letterCloseBtn) {
+      function closeLetterModal() { letterModalBackdrop.hidden = true; }
+      letterCloseBtn.addEventListener("click", closeLetterModal);
+      letterModalBackdrop.addEventListener("click", function (e) {
+        if (e.target === letterModalBackdrop) closeLetterModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!letterModalBackdrop.hidden && e.key === "Escape") closeLetterModal();
+      });
+    }
   })();
 
   /* Static banana wallpaper for the Jackpot page, filled once on first unlock. */
@@ -1230,6 +1441,119 @@
     });
   }
 
+  /* Easter egg: a 9x9 sliding tile puzzle at the bottom of Rankings.
+     Solving it unlocks The Chrimbus Tree bonus room (same reveal
+     pattern as the Konami-code banana room / Vegas-quiz diner —
+     in-memory only, not persisted, so it re-locks on reload). */
+  (function initChrimbusPuzzle() {
+    var grid = document.getElementById("chrimbusPuzzleGrid");
+    if (!grid) return;
+
+    var SIZE = 9;
+    var TOTAL = SIZE * SIZE;
+    var BLANK = TOTAL - 1;
+
+    var state = [];
+    var cells = [];
+    var moveCount = 0;
+    var solved = false;
+
+    var movesEl = document.getElementById("chrimbusPuzzleMoves");
+    var winEl = document.getElementById("chrimbusPuzzleWin");
+    var shuffleBtn = document.getElementById("chrimbusPuzzleShuffle");
+    var goBtn = document.getElementById("chrimbusPuzzleGoBtn");
+
+    function buildGrid() {
+      for (var pos = 0; pos < TOTAL; pos++) {
+        var cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "chrimbus-puzzle-tile";
+        cell.dataset.pos = pos;
+        cell.addEventListener("click", function () {
+          tryMove(parseInt(this.dataset.pos, 10));
+        });
+        grid.appendChild(cell);
+        cells.push(cell);
+      }
+    }
+
+    function render() {
+      for (var pos = 0; pos < TOTAL; pos++) {
+        var tileId = state[pos];
+        var cell = cells[pos];
+        if (tileId === BLANK) {
+          cell.className = "chrimbus-puzzle-tile chrimbus-puzzle-blank";
+          cell.style.backgroundPosition = "";
+          cell.removeAttribute("aria-label");
+        } else {
+          cell.className = "chrimbus-puzzle-tile";
+          var row = Math.floor(tileId / SIZE);
+          var col = tileId % SIZE;
+          cell.style.backgroundPosition = (col * 100 / (SIZE - 1)) + "% " + (row * 100 / (SIZE - 1)) + "%";
+          cell.setAttribute("aria-label", "Puzzle tile " + (tileId + 1));
+        }
+      }
+    }
+
+    function tryMove(pos) {
+      if (solved) return;
+      var blankPos = state.indexOf(BLANK);
+      var row = Math.floor(pos / SIZE), col = pos % SIZE;
+      var brow = Math.floor(blankPos / SIZE), bcol = blankPos % SIZE;
+      if (Math.abs(row - brow) + Math.abs(col - bcol) !== 1) return;
+      state[blankPos] = state[pos];
+      state[pos] = BLANK;
+      moveCount++;
+      if (movesEl) movesEl.textContent = moveCount;
+      render();
+      checkWin();
+    }
+
+    function checkWin() {
+      for (var i = 0; i < TOTAL; i++) {
+        if (state[i] !== i) return;
+      }
+      solved = true;
+      if (winEl) winEl.hidden = false;
+      launchConfetti(2500);
+      var tocItem = document.getElementById("chrimbusTreeTocItem");
+      if (tocItem) tocItem.hidden = false;
+    }
+
+    function shuffle() {
+      for (var i = 0; i < TOTAL; i++) state[i] = i;
+      var blankPos = BLANK;
+      var lastMove = -1;
+      for (var k = 0; k < 400; k++) {
+        var row = Math.floor(blankPos / SIZE), col = blankPos % SIZE;
+        var candidates = [];
+        if (row > 0) candidates.push(blankPos - SIZE);
+        if (row < SIZE - 1) candidates.push(blankPos + SIZE);
+        if (col > 0) candidates.push(blankPos - 1);
+        if (col < SIZE - 1) candidates.push(blankPos + 1);
+        candidates = candidates.filter(function (c) { return c !== lastMove; });
+        var next = candidates[Math.floor(Math.random() * candidates.length)];
+        state[blankPos] = state[next];
+        state[next] = BLANK;
+        lastMove = blankPos;
+        blankPos = next;
+      }
+      moveCount = 0;
+      solved = false;
+      if (movesEl) movesEl.textContent = moveCount;
+      if (winEl) winEl.hidden = true;
+      render();
+    }
+
+    buildGrid();
+    shuffle();
+
+    if (shuffleBtn) shuffleBtn.addEventListener("click", shuffle);
+    if (goBtn) {
+      goBtn.addEventListener("click", function () { showPage("chrimbus-tree"); });
+    }
+  })();
+
   /* Egg 19: Memories page -> pick a random memory from either column. */
   var randomMemoryBtn = document.getElementById("randomMemoryBtn");
   var randomMemoryResult = document.getElementById("randomMemoryResult");
@@ -1422,7 +1746,55 @@
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
     });
+
+    /* The Chrimbus Tree bonus room reuses every Photo Album photo as a
+       clickable ornament, scattered over the tree in a roughly conical
+       pattern (narrow near the top, wide near the base) and opened in
+       this same lightbox. Positions are seeded (not Math.random()) so
+       the scatter looks the same on every visit instead of reshuffling. */
+    var chrimbusOrnaments = document.getElementById("chrimbusOrnaments");
+    if (chrimbusOrnaments) {
+      function seededRand(seed) {
+        var x = Math.sin(seed * 12.9898) * 43758.5453;
+        return x - Math.floor(x);
+      }
+      photoEntries.forEach(function (entry, i) {
+        var t = photoEntries.length > 1 ? i / (photoEntries.length - 1) : 0;
+        var yPct = 15 + t * 80;
+        var widthFrac = 0.05 + t * 0.44;
+        var jitter = seededRand(i * 7.31 + 1) * 2 - 1;
+        var xPct = 50 + jitter * widthFrac * 100;
+        var rot = (seededRand(i * 3.17 + 2) * 2 - 1) * 14;
+        var size = 22 + seededRand(i * 5.59 + 3) * 12;
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chrimbus-ornament";
+        btn.style.left = xPct.toFixed(2) + "%";
+        btn.style.top = yPct.toFixed(2) + "%";
+        btn.style.setProperty("--orn-rot", rot.toFixed(1) + "deg");
+        btn.style.width = size.toFixed(0) + "px";
+        btn.style.height = size.toFixed(0) + "px";
+        btn.setAttribute("aria-label", "Open ornament photo " + (i + 1) + " of " + photoEntries.length);
+        var img = document.createElement("img");
+        img.src = entry.src;
+        img.alt = "";
+        img.loading = "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", function () { openLightbox(i); });
+        chrimbusOrnaments.appendChild(btn);
+      });
+    }
   }
+
+  /* The Chrimbus Tree's three under-the-tree gifts: each opens a link
+     once one is set via data-link (empty for now — added later). */
+  document.querySelectorAll(".chrimbus-gift-link").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var link = btn.dataset.link;
+      if (link) window.open(link, "_blank", "noopener");
+    });
+  });
 
   /* -------------------------------------------------------------------
      Shanghai Planning: a categorized to-do checklist (same localStorage
