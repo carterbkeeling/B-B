@@ -3900,7 +3900,7 @@ html.xmas-mode .dayof-number{
 .memory-day-text{
   display: block;
   font-family: var(--font-body);
-  font-size: .78rem;
+  font-size: .85rem;
   line-height: 1.4;
   color: #5a4a3a;
 }
