@@ -572,7 +572,7 @@
       { selector: ".eyebrow-sticker", xmas: "IT'S CHRIMBUS BABY" },
       { selector: ".hero-deco.deco-tr .mini-sticker", xmas: "Why the f*ck is it so cold" },
       { selector: ".celebration-kicker", xmas: "SANTA'S BOUNTY AWAITS" },
-      { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason for the season!" },
+      { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason Jesus exists!" },
       { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
       { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
       { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Star" },
@@ -710,6 +710,18 @@
       }
     }
 
+    // Kimchi jar photo: swap to the version with a santa hat on the lid.
+    var kimchiJarImg = document.getElementById("kimchiJarImg");
+    var NORMAL_KIMCHI_SRC = kimchiJarImg ? kimchiJarImg.getAttribute("src") : "";
+    function applyXmasKimchiJar(on) {
+      if (!kimchiJarImg) return;
+      if (on && kimchiJarImg.dataset.xmasSrc) {
+        kimchiJarImg.setAttribute("src", kimchiJarImg.dataset.xmasSrc);
+      } else {
+        kimchiJarImg.setAttribute("src", NORMAL_KIMCHI_SRC);
+      }
+    }
+
     // "ADVISORY" hover joke: the tooltip text lives in data-joke, read
     // live by the hover handler in the easter-egg section further down,
     // so swapping the attribute here is all that's needed.
@@ -735,6 +747,7 @@
       applyXmasHeroTicker(on);
       applyXmasRansomNote(on);
       applyXmasZinePhoto(on);
+      applyXmasKimchiJar(on);
       applyXmasJoke(on);
       // Refresh the day counter/date immediately rather than leaving the
       // previous mode's number showing until the next 1-second tick.
