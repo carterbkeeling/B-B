@@ -42,7 +42,7 @@
   // is ever called.
   var XMAS_ICON_IDS = [
     "xmas-snowflake", "xmas-snowman", "xmas-gift", "xmas-tree", "xmas-lights",
-    "xmas-santahat", "xmas-mistletoe", "xmas-stocking", "xmas-reindeer", "xmas-doghat"
+    "xmas-santahat", "xmas-mistletoe", "xmas-stocking", "xmas-reindeer", "xmas-tree"
   ];
 
   function makeIconSvg(iconId, size, rotationDeg) {
@@ -787,39 +787,11 @@
     }
 
     /* --- Per-page decorative icon scatter --------------------------------
-       The ten reusable SVG icons (defined once in the sprite sheet near
+       The nine reusable SVG icons (defined once in the sprite sheet near
        the top of index.html) get scattered down every page's own left/
        right gutters by fillPageDecor() (declared near the top of this
        file, called from showPage() as each page is first shown — see
-       there for why). This just adds the wide-viewport garland on top,
-       which doesn't depend on any one page's height so it can be built
-       once, right here. Pure decoration — never affects layout height,
-       never numbered by the site's editor tool (same as confetti/
-       doodles). */
-    function buildMarginColumn(side) {
-      var col = document.createElement("div");
-      col.className = "xmas-margin-decor xmas-margin-" + side;
-      col.setAttribute("aria-hidden", "true");
-      var count = 16;
-      for (var i = 0; i < count; i++) {
-        var top = (4 + (i * 92) / count) + "%";
-        var iconId = XMAS_ICON_IDS[(side === "left" ? i * 3 : i * 3 + 1) % XMAS_ICON_IDS.length];
-        var rot = i % 2 === 0 ? -14 : 14;
-        var icon = makeIconSvg(iconId, 34 + (i % 3) * 6, rot);
-        icon.style.top = top;
-        icon.style.left = (50 + (i % 4) * 14) + "px";
-        if (i % 4 === 0) {
-          icon.classList.add("xmas-twinkle");
-          icon.style.setProperty("--xmas-delay", (i % 11) * 0.27 + "s");
-        }
-        col.appendChild(icon);
-      }
-      return col;
-    }
-    if (!document.querySelector(".xmas-margin-decor")) {
-      document.body.appendChild(buildMarginColumn("left"));
-      document.body.appendChild(buildMarginColumn("right"));
-    }
+       there for why). */
 
     /* --- Blinking light strands, top and bottom of every page ------------ */
     function buildLightStrand() {

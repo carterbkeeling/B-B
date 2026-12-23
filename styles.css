@@ -3150,27 +3150,6 @@ html:not(.xmas-mode) .xmas-decor-layer{ display: none !important; }
   to{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.4); opacity: 0; }
 }
 
-/* --- Wide-viewport margin garland (persistent chrome, every page) ---- */
-.xmas-margin-decor{
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 160px;
-  pointer-events: none;
-  z-index: 1;
-  display: none;
-}
-.xmas-margin-decor .xmas-icon-gift, .xmas-margin-decor .xmas-icon-tree{ pointer-events: auto; }
-.xmas-margin-decor.xmas-margin-left{ left: 0; }
-.xmas-margin-decor.xmas-margin-right{ right: 0; }
-html.xmas-mode .xmas-margin-decor{ display: block; }
-@media (min-width: 1340px){
-  html.xmas-mode .xmas-margin-decor{ display: block; }
-}
-@media (max-width: 1339px){
-  .xmas-margin-decor{ display: none !important; }
-}
-
 /* --- Blinking light strands, top and bottom of every page ------------- */
 .xmas-light-strand{ display: none; }
 html.xmas-mode .xmas-light-strand{
