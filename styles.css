@@ -1321,11 +1321,6 @@ main{ display: block; }
 }
 #memories .section-kicker{ color: var(--memory-cream); font-family: var(--font-hand); }
 
-.ticker-memory{ background: rgba(58,42,31,.55); border: 2px solid var(--memory-cream); }
-.ticker-memory .ticker-content{ color: var(--memory-cream); font-family: var(--font-journal); font-size: 1rem; letter-spacing: .03em; }
-
-.blinkie-memory{ background: linear-gradient(180deg, var(--memory-betty), #d1437d); margin: 10px auto 30px; }
-
 .memory-columns{
   display: flex;
   gap: 24px;
