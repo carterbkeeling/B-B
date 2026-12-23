@@ -60,6 +60,7 @@
   --tier-d:    #4aa3d9;
   --tier-evil: #3a0a0a;
   --tier-f:    #9a9a9a;
+  --tier-unranked: #b8a888;
 
   /* Memories page only */
   --font-journal:   "Caveat", var(--font-hand);
@@ -1016,34 +1017,6 @@ main{ display: block; }
   border: 2px solid var(--china-gold);
 }
 
-.seal-stamp-wrap{ margin: 30px 0; text-align: center; }
-.seal-stamp-btn{
-  width: 72px;
-  height: 72px;
-  font-family: var(--font-china);
-  font-size: 2rem;
-  font-weight: 400;
-  background: var(--china-red);
-  color: var(--china-gold);
-  border: 3px solid var(--china-gold);
-  cursor: pointer;
-  transition: transform .2s ease;
-}
-.seal-stamp-btn:hover{ transform: scale(1.06) rotate(-3deg); }
-.seal-stamp-btn.stamped{ animation: sealStamp .35s ease; }
-@keyframes sealStamp{
-  0%{ transform: scale(1.5) rotate(-12deg); opacity: .4; }
-  100%{ transform: scale(1) rotate(0); opacity: 1; }
-}
-.seal-stamp-hint{ font-family: var(--font-zine); font-size: .72rem; color: var(--china-gold); opacity: .8; margin: 8px 0 0; }
-.seal-stamp-result{
-  margin: 10px auto 0;
-  max-width: 320px;
-  font-family: var(--font-hand);
-  font-size: 1.05rem;
-  color: var(--china-gold);
-}
-
 .blinkie-china{ background: linear-gradient(180deg, var(--china-red), var(--china-red-dark)); margin: 30px auto 0; }
 .blinkie-china span:first-child{ font-family: var(--font-china); font-size: 14px; }
 
@@ -1145,9 +1118,6 @@ main{ display: block; }
 }
 #rankings .section-kicker{ color: var(--award-gold); font-family: var(--font-hand); }
 
-.ticker-award{ background: var(--award-velvet-dark); border: 2px solid var(--award-gold); }
-.ticker-award .ticker-content{ color: var(--award-gold); font-family: var(--font-marquee); letter-spacing: .05em; }
-
 .rankings-tabs{
   display: flex;
   gap: 14px;
@@ -1175,61 +1145,6 @@ main{ display: block; }
 }
 .rankings-panel[hidden]{ display: none; }
 
-.rankings-list{
-  list-style: none;
-  margin: 0 0 30px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 760px;
-  margin-inline: auto;
-}
-.rankings-item{
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: var(--award-velvet);
-  border: 3px solid var(--award-gold);
-  padding: 14px 18px;
-  box-shadow: 5px 5px 0 var(--award-gold-dim);
-}
-.rankings-item:nth-of-type(1){ box-shadow: 6px 6px 0 var(--award-gold); border-width: 4px; transform: scale(1.03); }
-.rankings-rank{
-  flex-shrink: 0;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--award-gold);
-  color: var(--award-velvet-dark);
-  font-family: var(--font-marquee);
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--award-velvet-dark);
-}
-.rankings-body{ flex: 1; }
-.rankings-name{ font-family: var(--font-marquee); font-size: 1.3rem; letter-spacing: .02em; color: var(--award-gold); margin: 0 0 2px; }
-.rankings-reason{ font-family: var(--font-body); font-size: .88rem; color: var(--paper-dim); margin: 0; }
-
-.rankings-shortlist{
-  list-style: decimal;
-  max-width: 760px;
-  margin: 18px auto 28px;
-  padding-left: 1.5em;
-  columns: 2;
-  column-gap: 34px;
-  font-family: var(--font-zine);
-  font-size: .76rem;
-  line-height: 1.7;
-  color: var(--award-gold);
-}
-.rankings-shortlist li{ margin-bottom: 2px; break-inside: avoid; }
-@media (max-width: 640px){
-  .rankings-shortlist{ columns: 1; }
-}
-
 .rankings-photo-slot{
   display: flex;
   flex-direction: column;
@@ -1247,6 +1162,27 @@ main{ display: block; }
   text-align: center;
 }
 .rankings-photo-slot-icon{ font-size: 1.8rem; }
+
+.rankings-photo-frame{
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid var(--award-gold);
+  box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+.rankings-photo-frame img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rankings-photo-caption{
+  margin: 10px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--award-gold);
+}
 
 .tier-list{
   display: flex;
@@ -1282,6 +1218,7 @@ main{ display: block; }
 .tier-row-c .tier-badge{ background: var(--tier-c); color: #1a3a0f; }
 .tier-row-d .tier-badge{ background: var(--tier-d); color: #08202e; }
 .tier-row-f .tier-badge{ background: var(--tier-f); color: #1f1f1f; }
+.tier-row-unranked .tier-badge{ background: var(--tier-unranked); color: #2a2213; font-size: 1.05rem; }
 .tier-row-evil{ border-color: #000; box-shadow: 4px 4px 0 #000; }
 .tier-row-evil .tier-badge{
   background: var(--tier-evil);
@@ -1390,11 +1327,6 @@ main{ display: block; }
   box-shadow: 5px 5px 0 var(--memory-betty);
 }
 #memories .section-kicker{ color: var(--memory-cream); font-family: var(--font-hand); }
-
-.ticker-memory{ background: rgba(58,42,31,.55); border: 2px solid var(--memory-cream); }
-.ticker-memory .ticker-content{ color: var(--memory-cream); font-family: var(--font-journal); font-size: 1rem; letter-spacing: .03em; }
-
-.blinkie-memory{ background: linear-gradient(180deg, var(--memory-betty), #d1437d); margin: 10px auto 30px; }
 
 .memory-columns{
   display: flex;
@@ -1670,11 +1602,6 @@ button.scrapbook-tile{ text-align: left; font: inherit; cursor: pointer; }
 }
 #shanghai .section-kicker{ color: var(--passport-blue-dark); font-family: var(--font-zine); }
 
-.ticker-passport{ background: var(--passport-blue-dark); border: 2px solid var(--passport-cream); }
-.ticker-passport .ticker-content{ color: var(--passport-cream); font-family: var(--font-stamp); font-size: .85rem; letter-spacing: .02em; }
-
-.blinkie-passport{ background: linear-gradient(180deg, var(--passport-red), var(--passport-red-dark)); margin: 10px auto 30px; }
-
 .shanghai-intro{
   display: flex;
   gap: 24px;
@@ -1705,23 +1632,20 @@ button.scrapbook-tile{ text-align: left; font: inherit; cursor: pointer; }
 .shanghai-passport-label{ opacity: .7; letter-spacing: .06em; }
 .shanghai-passport-value{ font-weight: 400; color: var(--passport-red); text-align: right; }
 
-.shanghai-photo-slot{
+.shanghai-photo-frame{
   flex: 1 1 200px;
   max-width: 260px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 26px 16px;
-  border: 3px dashed var(--passport-blue);
-  color: var(--passport-blue-dark);
-  font-family: var(--font-zine);
-  font-size: .8rem;
-  letter-spacing: .06em;
-  text-align: center;
+  padding: 8px;
+  background: #fff;
+  border: 3px solid var(--passport-blue);
+  box-shadow: 6px 6px 0 var(--passport-ink);
 }
-.shanghai-photo-slot-icon{ font-size: 1.8rem; }
+.shanghai-photo-frame img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .shanghai-categories{
   display: grid;
@@ -1770,61 +1694,9 @@ button.scrapbook-tile{ text-align: left; font: inherit; cursor: pointer; }
   animation: pulseHere 1s ease-in-out infinite;
 }
 
-.shanghai-stamp-wrap{ text-align: center; margin: 30px 0; }
-.shanghai-stamp-btn{
-  font-family: var(--font-stamp);
-  font-size: 1.1rem;
-  background: var(--passport-cream-dark);
-  color: var(--passport-red);
-  border: 3px solid var(--passport-red);
-  padding: 12px 22px;
-  cursor: pointer;
-  box-shadow: 4px 4px 0 var(--passport-ink);
-  transition: transform .15s ease;
-}
-.shanghai-stamp-btn:hover{ transform: scale(1.04); }
-.shanghai-stamp-btn.stamped{ animation: shanghaiStamp .35s ease; }
-@keyframes shanghaiStamp{
-  0%{ transform: scale(1.5) rotate(-10deg); opacity: .4; }
-  100%{ transform: scale(1) rotate(0); opacity: 1; }
-}
-.shanghai-stamp-hint{ font-family: var(--font-zine); font-size: .72rem; color: var(--passport-blue-dark); opacity: .85; margin: 8px 0 0; }
-.shanghai-stamp-result{
-  margin: 10px auto 0;
-  max-width: 360px;
-  font-family: var(--font-stamp);
-  font-size: .95rem;
-  color: var(--passport-ink);
-}
-
-.shanghai-suitcase-wrap{ text-align: center; margin: 10px 0 30px; }
-.shanghai-suitcase-btn{
-  display: block;
-  margin: 0 auto;
-  font-size: 2.6rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: transform .2s ease;
-}
-.shanghai-suitcase-btn:hover{ transform: scale(1.1) rotate(-4deg); }
-.shanghai-suitcase-btn.packed{ animation: shanghaiSuitcaseShake .4s ease; }
-@keyframes shanghaiSuitcaseShake{
-  0%,100%{ transform: rotate(0); }
-  25%{ transform: rotate(-8deg); }
-  75%{ transform: rotate(8deg); }
-}
-.shanghai-suitcase-result{
-  margin: 10px auto 0;
-  max-width: 360px;
-  font-family: var(--font-zine);
-  font-size: .85rem;
-  color: var(--passport-ink);
-}
-
 @media (max-width: 640px){
   .shanghai-intro{ flex-direction: column; align-items: stretch; }
-  .shanghai-passport-card, .shanghai-photo-slot{ max-width: none; }
+  .shanghai-passport-card, .shanghai-photo-frame{ max-width: none; }
 }
 
 /* ---------------------------------------------------------------------
@@ -3026,7 +2898,6 @@ body.page-quake{ animation: page-quake .5s ease-in-out; }
 .xmas-toggle-btn:hover{ background: var(--xmas-green-dark); }
 .xmas-toggle-btn.is-off{ background: var(--paper); color: var(--ink); border-color: var(--paper-dark); }
 .xmas-toggle-btn.is-off:hover{ background: var(--xmas-green); color: #fff; }
-.xmas-widget-fine{ margin: 10px 0 0; font-size: .7rem; opacity: .65; text-align: center; }
 
 .guestbook-widget{
   background: #221a33;
@@ -3149,6 +3020,13 @@ body.cursor-sparkle, body.cursor-sparkle *{
   pointer-events: none;
   font-size: 1rem;
   animation: trailFade .7s ease forwards;
+}
+.cursor-sparkle-trail-img{
+  width: auto;
+  height: 22px;
+  max-width: 24px;
+  margin-left: -11px;
+  margin-top: -11px;
 }
 @keyframes trailFade{
   to{ transform: translateY(-18px) scale(.4); opacity: 0; }
@@ -3326,13 +3204,13 @@ html.xmas-mode .xmas-light-strand{
    is on; the original cursor rules earlier in this file are untouched,
    so turning Xmas Mode off instantly restores them) ------------------- */
 html.xmas-mode body.cursor-heart, html.xmas-mode body.cursor-heart *{
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg stroke='%231a1a1a' stroke-width='1.2' stroke-linecap='round' fill='none'%3E%3Cline x1='14' y1='3' x2='14' y2='25'/%3E%3Cline x1='4' y1='8.5' x2='24' y2='19.5'/%3E%3Cline x1='4' y1='19.5' x2='24' y2='8.5'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='2' fill='%23cfe9ff'/%3E%3C/svg%3E") 14 14, auto !important;
+  cursor: url("images/cursor-snowflake.png") 28 28, auto !important;
 }
 html.xmas-mode body.cursor-star, html.xmas-mode body.cursor-star *{
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath fill='%23c0392b' stroke='black' stroke-width='1.3' d='M14 24S4 17 4 11c0-3.3 2.4-5.6 5.6-5.6 1.7 0 3 .8 3.4 1.8V5c0-1.1 1-2 2-2h0c1 0 2 .9 2 2v2.2c.4-1 1.7-1.8 3.4-1.8C23.6 5.4 26 7.7 26 11c0 6-10 13-10 13z'/%3E%3C/svg%3E") 14 14, auto !important;
+  cursor: url("images/cursor-santa-hat.png") 32 28, auto !important;
 }
 html.xmas-mode body.cursor-sparkle, html.xmas-mode body.cursor-sparkle *{
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='3' y='7' width='22' height='15' rx='2' fill='%23fff' stroke='black' stroke-width='1.3'/%3E%3Cpath d='M3 10h22M3 19h22M9 7v15M19 7v15' stroke='%23c0392b' stroke-width='2'/%3E%3C/svg%3E") 14 14, auto !important;
+  cursor: url("images/cursor-candy-cane.png") 10 5, auto !important;
 }
 
 /* --- "SHE IS COMING" ransom-note glow: rainbow -> red/white/green ----- */
@@ -3812,10 +3690,10 @@ html.xmas-mode .dayof-number{
 }
 .chrimbus-puzzle-grid{
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  grid-template-rows: repeat(9, 1fr);
-  width: min(90vw, 540px);
-  height: min(90vw, 540px);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: min(90vw, 360px);
+  height: min(90vw, 360px);
   gap: 1px;
   background: var(--ink);
   border: var(--border-thick);
@@ -3826,7 +3704,7 @@ html.xmas-mode .dayof-number{
   border: none;
   cursor: pointer;
   background-image: url("images/chrimbus-puzzle.jpg");
-  background-size: 900% 900%;
+  background-size: 300% 300%;
 }
 .chrimbus-puzzle-tile.chrimbus-puzzle-blank{
   background-image: none;
@@ -3969,7 +3847,29 @@ html.xmas-mode .dayof-number{
 .memory-day-text{
   display: block;
   font-family: var(--font-body);
-  font-size: .78rem;
+  font-size: .85rem;
   line-height: 1.4;
   color: #5a4a3a;
+}
+
+/* Betty's B+B History: the real photo that replaced the intro placeholder slot. */
+.china-photo-frame{
+  max-width: 320px;
+  margin: 24px auto;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid var(--china-gold);
+  box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+.china-photo-frame img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.china-photo-caption{
+  margin: 10px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  text-align: center;
+  color: var(--china-gold);
 }

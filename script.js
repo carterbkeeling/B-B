@@ -155,6 +155,7 @@
   var jackpotAudio = document.getElementById("jackpotAudio");
   var siteAudio = document.getElementById("siteAudio");
   var dinerAudio = document.getElementById("dinerAudio");
+  var chrimbusTreeAudio = document.getElementById("chrimbusTreeAudio");
   var boogiePausedByUser = false;
 
   // Autoplay-with-sound is blocked by browsers until a user gesture happens,
@@ -204,7 +205,7 @@
       if (document.visibilityState !== "visible" || !pausedForWashiTape) return;
       pausedForWashiTape = false;
       var activePage = document.querySelector(".page.active");
-      var onMusicFreePage = activePage && (activePage.id === "secret" || activePage.id === "diner");
+      var onMusicFreePage = activePage && (activePage.id === "secret" || activePage.id === "diner" || activePage.id === "chrimbus-tree");
       if (!boogiePausedByUser && !onMusicFreePage) {
         siteAudio.play().catch(function () {});
       }
@@ -240,8 +241,16 @@
         dinerAudio.pause();
       }
     }
+    if (chrimbusTreeAudio) {
+      if (id === "chrimbus-tree") {
+        chrimbusTreeAudio.currentTime = 0;
+        chrimbusTreeAudio.play().catch(function () {});
+      } else {
+        chrimbusTreeAudio.pause();
+      }
+    }
     if (siteAudio) {
-      if (id === "secret" || id === "diner") {
+      if (id === "secret" || id === "diner" || id === "chrimbus-tree") {
         siteAudio.pause();
       } else if (!boogiePausedByUser) {
         siteAudio.play().catch(function () {});
@@ -562,8 +571,8 @@
     var XMAS_TEXT_SWAPS = [
       { selector: ".eyebrow-sticker", xmas: "IT'S CHRIMBUS BABY" },
       { selector: ".hero-deco.deco-tr .mini-sticker", xmas: "Why the f*ck is it so cold" },
-      { selector: ".celebration-kicker", xmas: "🎅 SANTA'S BOUNTY AWAITS 🎅" },
-      { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason for the season!" },
+      { selector: ".celebration-kicker", xmas: "SANTA'S BOUNTY AWAITS" },
+      { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason Jesus exists!" },
       { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
       { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
       { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Star" },
@@ -663,7 +672,7 @@
       "\uD83C\uDF35 SEASONABLY COOL TEMPERATURES BUT STILL KINDA WAY TOO BRIGHT & HOT  \u2022  ";
     var XMAS_HERO_TICKER = "\uD83C\uDF84 MERRY CHRISTMAS FROM UMERICA  \u2022  " +
       "\uD83C\uDF81 THE GREATEST GIFT IS YOU  \u2022  " +
-      "\uD83C\uDFB0 LAS VEGAS KINDA BLOWS WITHOUT YOU  \u2022  " +
+      "\uD83C\uDFB0 LAS VEGAS LOWKEY HIGHKEY BLOWS WITHOUT YOU  \u2022  " +
       "\uD83D\uDCBC NEVER BEEN MORE READY TO QUIT ME JOB  \u2022  " +
       "\uD83E\uDD52 WHERE TF DID YOU HIDE THE PICKLE  \u2022  ";
     function applyXmasHeroTicker(on) {
@@ -676,11 +685,14 @@
     var ransomNoteText = document.getElementById("ransomNoteText");
     var NORMAL_RANSOM_HTML = ransomNoteText ? ransomNoteText.innerHTML : "";
     var XMAS_RANSOM_HTML =
-      '<span class="ransom-letter r1">I</span> ' +
-      '<span class="ransom-letter r2">A</span><span class="ransom-letter r3">M</span> ' +
-      '<span class="ransom-letter r4">C</span><span class="ransom-letter r1">O</span>' +
-      '<span class="ransom-letter r2">M</span><span class="ransom-letter r3">I</span>' +
-      '<span class="ransom-letter r4">N</span><span class="ransom-letter r1">G</span>';
+      '<span class="ransom-letter r1">I</span>&rsquo;<span class="ransom-letter r2">M</span> ' +
+      '<span class="ransom-letter r3">C</span><span class="ransom-letter r4">O</span>' +
+      '<span class="ransom-letter r1">M</span><span class="ransom-letter r2">I</span>' +
+      '<span class="ransom-letter r3">N</span><span class="ransom-letter r4">G</span> ' +
+      '<span class="ransom-letter r1">T</span><span class="ransom-letter r2">O</span> ' +
+      '<span class="ransom-letter r3">Y</span><span class="ransom-letter r4">O</span><span class="ransom-letter r1">U</span> ' +
+      '<span class="ransom-letter r2">N</span><span class="ransom-letter r3">E</span>' +
+      '<span class="ransom-letter r4">X</span><span class="ransom-letter r1">T</span>';
     function applyXmasRansomNote(on) {
       if (!ransomNoteText) return;
       ransomNoteText.innerHTML = on ? XMAS_RANSOM_HTML : NORMAL_RANSOM_HTML;
@@ -695,6 +707,18 @@
         zinePolaroidImg.setAttribute("src", zinePolaroidImg.dataset.xmasSrc);
       } else {
         zinePolaroidImg.setAttribute("src", NORMAL_ZINE_PHOTO_SRC);
+      }
+    }
+
+    // Kimchi jar photo: swap to the version with a santa hat on the lid.
+    var kimchiJarImg = document.getElementById("kimchiJarImg");
+    var NORMAL_KIMCHI_SRC = kimchiJarImg ? kimchiJarImg.getAttribute("src") : "";
+    function applyXmasKimchiJar(on) {
+      if (!kimchiJarImg) return;
+      if (on && kimchiJarImg.dataset.xmasSrc) {
+        kimchiJarImg.setAttribute("src", kimchiJarImg.dataset.xmasSrc);
+      } else {
+        kimchiJarImg.setAttribute("src", NORMAL_KIMCHI_SRC);
       }
     }
 
@@ -723,6 +747,7 @@
       applyXmasHeroTicker(on);
       applyXmasRansomNote(on);
       applyXmasZinePhoto(on);
+      applyXmasKimchiJar(on);
       applyXmasJoke(on);
       // Refresh the day counter/date immediately rather than leaving the
       // previous mode's number showing until the next 1-second tick.
@@ -1351,14 +1376,14 @@
   var fortuneSticksBtn = document.getElementById("fortuneSticksBtn");
   var fortuneResult = document.getElementById("fortuneResult");
   var fortunes = [
-    "A long-distance phone call will run four hours over. Let it.",
-    "The Year of the Snake favors old flames finding their way back.",
-    "Fortune favors the one who books the nice dinner reservation.",
-    "What was lost for seven years returns stronger in the eighth.",
-    "A red string, once tied, does not come undone by distance.",
-    "The one who texts first tonight will be glad they did.",
-    "Thirteen years of almost ends in a very large yes.",
-    "Good things come to those who steam their curtains first."
+    "Shh: a gremlin sleeps while the piglet listens.",
+    "She who is taller than he is a baller indeed.",
+    "S^2-Tier memories will reveal themselves in multiples of 23.",
+    "Drunken master says: do not drink and drive, unless you are good at it.",
+    "The Love Shack awaits in Heaven.",
+    "Someone's calling. It is me on my TurboTax phone. Now we talk for 4+ hours.",
+    "Rings from the street promise wealth and happiness for the newly betrothed.",
+    "Good things come to those who rank their friends."
   ];
   if (fortuneSticksBtn && fortuneResult) {
     fortuneSticksBtn.addEventListener("click", function () {
@@ -1367,26 +1392,6 @@
       fortuneSticksBtn.classList.add("shaking");
       fortuneResult.hidden = false;
       fortuneResult.textContent = fortunes[Math.floor(Math.random() * fortunes.length)];
-    });
-  }
-
-  /* Egg 16: red seal stamp on Betty's B+B History page -> stamps a little blessing. */
-  var sealStampBtn = document.getElementById("sealStampBtn");
-  var sealStampResult = document.getElementById("sealStampResult");
-  var sealBlessings = [
-    "approved: forever",
-    "stamped with luck",
-    "officially meant to be",
-    "chop of good fortune",
-    "sealed, 13 years in the making"
-  ];
-  if (sealStampBtn && sealStampResult) {
-    sealStampBtn.addEventListener("click", function () {
-      sealStampBtn.classList.remove("stamped");
-      void sealStampBtn.offsetWidth;
-      sealStampBtn.classList.add("stamped");
-      sealStampResult.hidden = false;
-      sealStampResult.textContent = sealBlessings[Math.floor(Math.random() * sealBlessings.length)];
     });
   }
 
@@ -1449,7 +1454,7 @@
     var grid = document.getElementById("chrimbusPuzzleGrid");
     if (!grid) return;
 
-    var SIZE = 9;
+    var SIZE = 3;
     var TOTAL = SIZE * SIZE;
     var BLANK = TOTAL - 1;
 
@@ -1799,8 +1804,7 @@
   /* -------------------------------------------------------------------
      Shanghai Planning: a categorized to-do checklist (same localStorage
      pattern as the Carter's To-Do page, but grouped into sections with
-     their own sub-progress counters). PLACEHOLDER: every item is [TBD]
-     until Carter sends his real Shanghai-move list.
+     their own sub-progress counters).
      ------------------------------------------------------------------- */
   var SHANGHAI_STORAGE_KEY = "bb-umerica-shanghai-state-v1";
   var shanghaiInputs = document.querySelectorAll("#shanghaiCategories input[type=checkbox]");
@@ -1841,8 +1845,8 @@
       var el = document.querySelector('[data-progress-for="' + cat + '"]');
       if (el) el.textContent = byCategory[cat].done + " / " + byCategory[cat].total;
     });
-    shanghaiOverallProgress.textContent = doneAll + " / " + totalAll + " done - " +
-      (doneAll === totalAll ? "READY TO BOARD. probably. maybe pack first." : "the move is getting real");
+    shanghaiOverallProgress.textContent = doneAll + " / " + totalAll + " done" +
+      (doneAll === totalAll && totalAll > 0 ? " - READY TO BOARD. probably. maybe pack first." : "");
     shanghaiOverallProgress.classList.toggle("all-done", doneAll === totalAll && totalAll > 0);
     if (doneAll === totalAll && totalAll > 0) {
       launchConfetti(2500);
@@ -1864,52 +1868,6 @@
     });
     refreshShanghaiProgress();
   })();
-
-  /* Egg 21: stamp the passport for a random customs-style remark. */
-  var shanghaiStampBtn = document.getElementById("shanghaiStampBtn");
-  var shanghaiStampResult = document.getElementById("shanghaiStampResult");
-  var shanghaiStamps = [
-    "APPROVED FOR ADVENTURE. Welcome aboard.",
-    "ENTRY GRANTED. Declared: zero chill, maximum excitement.",
-    "VISA STATUS: VIBES ARE IMMACULATE.",
-    "STAMPED. No turning back now.",
-    "CUSTOMS NOTE: bringing one (1) black cat's worth of anxiety.",
-    "WELCOME TO SHANGHAI. Please remain seated until the panic has come to a complete stop.",
-    "OFFICIALLY A FOREIGNER NOW. Act accordingly.",
-    "APPROVED. Noodles await on the other side."
-  ];
-  if (shanghaiStampBtn) {
-    shanghaiStampBtn.addEventListener("click", function () {
-      shanghaiStampBtn.classList.remove("stamped");
-      void shanghaiStampBtn.offsetWidth;
-      shanghaiStampBtn.classList.add("stamped");
-      shanghaiStampResult.textContent = shanghaiStamps[Math.floor(Math.random() * shanghaiStamps.length)];
-      shanghaiStampResult.hidden = false;
-    });
-  }
-
-  /* Egg 22: suitcase button packs a random (silly) item. */
-  var shanghaiSuitcaseBtn = document.getElementById("shanghaiSuitcaseBtn");
-  var shanghaiSuitcaseResult = document.getElementById("shanghaiSuitcaseResult");
-  var shanghaiSuitcaseItems = [
-    "A phrasebook you will absolutely never open.",
-    "One (1) jar of peanut butter, because apparently that's a whole thing.",
-    "A photo of the cat, for emotional support.",
-    "Way too many power adapters.",
-    "A single hoodie that will not be warm enough.",
-    "Every USB cable you own, none of which you'll need.",
-    "An empty suitcase pocket specifically reserved for regret.",
-    "Snacks that will not survive the flight."
-  ];
-  if (shanghaiSuitcaseBtn) {
-    shanghaiSuitcaseBtn.addEventListener("click", function () {
-      shanghaiSuitcaseBtn.classList.remove("packed");
-      void shanghaiSuitcaseBtn.offsetWidth;
-      shanghaiSuitcaseBtn.classList.add("packed");
-      shanghaiSuitcaseResult.textContent = "📦 " + shanghaiSuitcaseItems[Math.floor(Math.random() * shanghaiSuitcaseItems.length)];
-      shanghaiSuitcaseResult.hidden = false;
-    });
-  }
 
   /* Egg 12: cursive "Las Vegas" icon on Date Ideas page -> Konami code clue. */
   var dateIdeasClueBtn = document.getElementById("dateIdeasClueBtn");
@@ -2402,6 +2360,7 @@
     if (!toggle) return;
     var TRAIL_KEY = "bb-umerica-trail-v1";
     var trailChars = ["✨", "💖", "⭐"];
+    var xmasTrailImages = ["images/cursor-santa-hat.png", "images/cursor-snowflake.png", "images/cursor-candy-cane.png"];
     var lastSpawn = 0;
     var enabled = false;
 
@@ -2409,9 +2368,17 @@
       var now = Date.now();
       if (now - lastSpawn < 60) return; // throttle
       lastSpawn = now;
-      var el = document.createElement("span");
-      el.className = "cursor-sparkle-trail";
-      el.textContent = trailChars[Math.floor(Math.random() * trailChars.length)];
+      var el;
+      if (document.documentElement.classList.contains("xmas-mode")) {
+        el = document.createElement("img");
+        el.className = "cursor-sparkle-trail cursor-sparkle-trail-img";
+        el.src = xmasTrailImages[Math.floor(Math.random() * xmasTrailImages.length)];
+        el.alt = "";
+      } else {
+        el = document.createElement("span");
+        el.className = "cursor-sparkle-trail";
+        el.textContent = trailChars[Math.floor(Math.random() * trailChars.length)];
+      }
       el.style.left = x + "px";
       el.style.top = y + "px";
       document.body.appendChild(el);
