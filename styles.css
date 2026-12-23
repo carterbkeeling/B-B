@@ -60,6 +60,7 @@
   --tier-d:    #4aa3d9;
   --tier-evil: #3a0a0a;
   --tier-f:    #9a9a9a;
+  --tier-unranked: #b8a888;
 
   /* Memories page only */
   --font-journal:   "Caveat", var(--font-hand);
@@ -1172,61 +1173,6 @@ main{ display: block; }
 }
 .rankings-panel[hidden]{ display: none; }
 
-.rankings-list{
-  list-style: none;
-  margin: 0 0 30px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 760px;
-  margin-inline: auto;
-}
-.rankings-item{
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: var(--award-velvet);
-  border: 3px solid var(--award-gold);
-  padding: 14px 18px;
-  box-shadow: 5px 5px 0 var(--award-gold-dim);
-}
-.rankings-item:nth-of-type(1){ box-shadow: 6px 6px 0 var(--award-gold); border-width: 4px; transform: scale(1.03); }
-.rankings-rank{
-  flex-shrink: 0;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--award-gold);
-  color: var(--award-velvet-dark);
-  font-family: var(--font-marquee);
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--award-velvet-dark);
-}
-.rankings-body{ flex: 1; }
-.rankings-name{ font-family: var(--font-marquee); font-size: 1.3rem; letter-spacing: .02em; color: var(--award-gold); margin: 0 0 2px; }
-.rankings-reason{ font-family: var(--font-body); font-size: .88rem; color: var(--paper-dim); margin: 0; }
-
-.rankings-shortlist{
-  list-style: decimal;
-  max-width: 760px;
-  margin: 18px auto 28px;
-  padding-left: 1.5em;
-  columns: 2;
-  column-gap: 34px;
-  font-family: var(--font-zine);
-  font-size: .76rem;
-  line-height: 1.7;
-  color: var(--award-gold);
-}
-.rankings-shortlist li{ margin-bottom: 2px; break-inside: avoid; }
-@media (max-width: 640px){
-  .rankings-shortlist{ columns: 1; }
-}
-
 .rankings-photo-slot{
   display: flex;
   flex-direction: column;
@@ -1279,6 +1225,7 @@ main{ display: block; }
 .tier-row-c .tier-badge{ background: var(--tier-c); color: #1a3a0f; }
 .tier-row-d .tier-badge{ background: var(--tier-d); color: #08202e; }
 .tier-row-f .tier-badge{ background: var(--tier-f); color: #1f1f1f; }
+.tier-row-unranked .tier-badge{ background: var(--tier-unranked); color: #2a2213; font-size: 1.05rem; }
 .tier-row-evil{ border-color: #000; box-shadow: 4px 4px 0 #000; }
 .tier-row-evil .tier-badge{
   background: var(--tier-evil);

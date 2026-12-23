@@ -1133,42 +1133,56 @@
   </div>
 
   <div class="rankings-panel" id="rankingsFoodPanel">
-    <!-- PLACEHOLDER: send Claude the real Food Rankings list to replace these 10 entries -->
-    <ol class="rankings-list">
-      <li class="rankings-item"><span class="rankings-rank">🥇</span><div class="rankings-body"><p class="rankings-name">[TBD: Carter's #1 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">🥈</span><div class="rankings-body"><p class="rankings-name">[TBD: #2 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">🥉</span><div class="rankings-body"><p class="rankings-name">[TBD: #3 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">4</span><div class="rankings-body"><p class="rankings-name">[TBD: #4 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">5</span><div class="rankings-body"><p class="rankings-name">[TBD: #5 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">6</span><div class="rankings-body"><p class="rankings-name">[TBD: #6 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">7</span><div class="rankings-body"><p class="rankings-name">[TBD: #7 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">8</span><div class="rankings-body"><p class="rankings-name">[TBD: #8 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">9</span><div class="rankings-body"><p class="rankings-name">[TBD: #9 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-      <li class="rankings-item"><span class="rankings-rank">10</span><div class="rankings-body"><p class="rankings-name">[TBD: #10 food pick]</p><p class="rankings-reason">[reason goes here]</p></div></li>
-    </ol>
-    <!-- Shortlist: #11-30, compact text-only honorable mentions -->
-    <ol class="rankings-shortlist" start="11">
-      <li>[TBD: #11 food pick]</li>
-      <li>[TBD: #12 food pick]</li>
-      <li>[TBD: #13 food pick]</li>
-      <li>[TBD: #14 food pick]</li>
-      <li>[TBD: #15 food pick]</li>
-      <li>[TBD: #16 food pick]</li>
-      <li>[TBD: #17 food pick]</li>
-      <li>[TBD: #18 food pick]</li>
-      <li>[TBD: #19 food pick]</li>
-      <li>[TBD: #20 food pick]</li>
-      <li>[TBD: #21 food pick]</li>
-      <li>[TBD: #22 food pick]</li>
-      <li>[TBD: #23 food pick]</li>
-      <li>[TBD: #24 food pick]</li>
-      <li>[TBD: #25 food pick]</li>
-      <li>[TBD: #26 food pick]</li>
-      <li>[TBD: #27 food pick]</li>
-      <li>[TBD: #28 food pick]</li>
-      <li>[TBD: #29 food pick]</li>
-      <li>[TBD: #30 food pick]</li>
-    </ol>
+    <div class="tier-list" id="foodTierList">
+      <div class="tier-row tier-row-s">
+        <div class="tier-badge">S</div>
+        <ul class="tier-members">
+          <li>Mega breakfast</li><li>Triple chocolate meltdown</li><li>Sardine factory</li><li>Tire shop tacos</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-a">
+        <div class="tier-badge">A</div>
+        <ul class="tier-members">
+          <li>In n out Monterey</li><li>Lao Thai</li><li>Top dog</li><li>LA soft serve</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-b">
+        <div class="tier-badge">B</div>
+        <ul class="tier-members">
+          <li>Pig in a pickle</li><li>Post boy</li><li>Deep dish</li><li>Wet beef</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-c">
+        <div class="tier-badge">C</div>
+        <ul class="tier-members">
+          <li>Sk-seafood</li><li>Mexican food in baker</li><li>Panda Express</li><li>San Diego Chinese restaurant</li><li>Meal at home w 400</li><li>5 guys</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-d">
+        <div class="tier-badge">D</div>
+        <ul class="tier-members">
+          <li>In n out LA</li><li>Diner in Encinitas</li><li>Canter's Deli</li><li>Handel's ice cream</li><li>China mama</li><li>Vietnamese cafe</li><li>Applebee's</li><li>Shrimp burrito</li><li>Beans of Eden</li><li>Safeway Jojo's and Chicken Wings</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-evil">
+        <div class="tier-badge">EVIL</div>
+        <ul class="tier-members">
+          <li>Thanksgiving</li><li>Chief's</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-f">
+        <div class="tier-badge">F</div>
+        <ul class="tier-members">
+          <li>Noodle house</li><li>That's so bbq</li><li>To the moon</li><li>Ethiopian</li><li>Poolside meal (wet burrito)</li>
+        </ul>
+      </div>
+      <div class="tier-row tier-row-unranked">
+        <div class="tier-badge">UNRANKED</div>
+        <ul class="tier-members">
+          <li>Wet dog</li><li>Dinopizza</li><li>Iraqi food</li><li>Wet breakfast tacos</li><li>Diner in san lo</li><li>Fariah</li><li>Anna's ribs</li><li>Spaghetti squash 1</li><li>Spaghetti squash 2</li><li>Carrot soup</li><li>Chickpea soup</li><li>Chickpea salad</li><li>Tilapia</li><li>Sweet potato hunk</li><li>Beets</li><li>Burgundy cafe</li><li>Diner with Kous Anna Parker</li><li>Buffet</li><li>Pho takeout</li><li>Bacon breakfast</li><li>Cereal</li><li>Sausage</li><li>Waffle</li><li>Esther's Kitchen</li><li>Hatchi</li><li>Tortas</li><li>Breakfast burrito with 400</li><li>Taco Sinaloa</li><li>Wedding dinner</li><li>Little Avalon</li><li>Senor Grubby's</li>
+        </ul>
+      </div>
+    </div>
     <!-- PLACEHOLDER: swap this div for a real photo of the #1 food pick -->
     <div class="rankings-photo-slot" aria-hidden="true">
       <span class="rankings-photo-slot-icon">📷</span>
