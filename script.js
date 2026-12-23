@@ -575,7 +575,7 @@
       { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason Jesus exists!" },
       { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
       { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
-      { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Star" },
+      { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Shining Star" },
       { selector: ".fake-error-body", xmas: "I don't have anything clever to change out here so this is still a reminder that I love you <3" }
     ];
     function applyXmasTextSwaps(on) {
@@ -622,17 +622,32 @@
     var heroEyebrow = document.querySelector(".eyebrow-sticker");
     function positionXmasHeroPhoto() {
       if (!heroBgImg || !heroEyebrow) return;
-      if (!document.documentElement.classList.contains("xmas-mode")) {
-        heroBgImg.style.top = "";
-        return;
-      }
       var hero = heroBgImg.closest(".hero");
       if (!hero) return;
+      if (!document.documentElement.classList.contains("xmas-mode")) {
+        heroBgImg.style.top = "";
+        heroBgImg.style.height = "";
+        hero.style.minHeight = "";
+        return;
+      }
       var heroTop = hero.getBoundingClientRect().top;
       var eyebrowBottom = heroEyebrow.getBoundingClientRect().bottom;
       var gap = 40;
-      heroBgImg.style.top = Math.max(0, Math.round(eyebrowBottom - heroTop + gap)) + "px";
+      var top = Math.max(0, Math.round(eyebrowBottom - heroTop + gap));
+      heroBgImg.style.top = top + "px";
+      // object-fit:contain + height:auto on an absolutely-positioned
+      // replaced element ignores the bottom:0 constraint and sizes from
+      // the intrinsic ratio alone, which can render taller than the
+      // hero's fixed min-height and get clipped by its overflow:hidden.
+      // Explicitly size the image from its natural ratio, then grow the
+      // hero to match so the whole photo is always on screen.
+      if (heroBgImg.naturalWidth && heroBgImg.naturalHeight) {
+        var imgHeight = Math.round(hero.clientWidth * (heroBgImg.naturalHeight / heroBgImg.naturalWidth));
+        heroBgImg.style.height = imgHeight + "px";
+        hero.style.minHeight = (top + imgHeight + 40) + "px";
+      }
     }
+    if (heroBgImg) heroBgImg.addEventListener("load", positionXmasHeroPhoto);
     window.addEventListener("resize", function () {
       clearTimeout(window.__xmasHeroResizeTimer);
       window.__xmasHeroResizeTimer = setTimeout(positionXmasHeroPhoto, 150);

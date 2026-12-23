@@ -191,6 +191,7 @@ h1,h2,h3{ font-family: var(--font-display); letter-spacing: .02em; }
   max-width: 240px;
 }
 .polaroid img{ width: 100%; height: auto; filter: saturate(1.05) contrast(1.02); }
+.zine-strip .polaroid{ max-width: 340px; }
 .polaroid-caption{
   font-family: var(--font-hand);
   text-align: center;
@@ -3215,7 +3216,7 @@ html.xmas-mode body.cursor-sparkle, html.xmas-mode body.cursor-sparkle *{
 
 /* --- "SHE IS COMING" ransom-note glow: rainbow -> red/white/green ----- */
 html.xmas-mode .zine-strip::before{
-  background: conic-gradient(from 0deg, var(--hotpink), #ffffff, var(--acid), #ffffff, var(--hotpink), var(--acid), #ffffff, var(--hotpink));
+  background: conic-gradient(from 0deg, #d42426, #ffffff, #1a7a3c, #ffffff, #d42426, #1a7a3c, #ffffff, #d42426);
 }
 
 /* =====================================================================
@@ -3534,9 +3535,16 @@ html.xmas-mode .dayof-wrap .countdown-kicker{
   font-size: 1.5em;
   letter-spacing: .02em;
 }
+html.xmas-mode .dayof-wrap{ margin-top: 48px; }
 html.xmas-mode .dayof-number{
   font-family: Arial, "Helvetica Neue", "Segoe UI", sans-serif;
   font-weight: 900;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  padding: .08em .4em;
+}
+html.xmas-mode .celebration-kicker{
+  font-size: 2.1rem;
+  color: #e8282e;
 }
 
 /* =====================================================================
