@@ -326,20 +326,12 @@
     launchConfetti(4000);
   }
 
-  var heroTickerEls = document.querySelectorAll(".hero-ticker .ticker-content");
-
   function updateDayOfAdventure(now) {
     if (document.documentElement.classList.contains("xmas-mode")) {
       var msUntilReunion = XMAS_REUNION_UTC.getTime() - now.getTime();
       var daysUntil = Math.max(0, Math.ceil(msUntilReunion / 86400000));
       dayOfCount.textContent = "~" + daysUntil;
-      dayOfDate.textContent = "Hoping to see you " + XMAS_REUNION_UTC.toLocaleDateString("en-US", {
-        weekday: "long", year: "numeric", month: "long", day: "numeric",
-        timeZone: TRIP_TZ
-      });
-      var tickerText = "\u2744\uFE0F ~" + daysUntil + " DAYS UNTIL WE'RE TOGETHER AGAIN  \u2022  " +
-        "\uD83C\uDF84 COUNTING DOWN TO FEBRUARY 20TH  \u2022  \uD83C\uDF81 MERRY CHRISTMAS FROM UMERICA  \u2022  \u26C4 MISS YOU ALREADY  \u2022  ";
-      heroTickerEls.forEach(function (el) { el.textContent = tickerText; });
+      dayOfDate.textContent = "Estimated based on February 20th Arrival in Shanghai";
       return;
     }
     var msSinceStart = now.getTime() - TRIP_START_UTC.getTime();
@@ -572,7 +564,10 @@
       { selector: ".hero-deco.deco-tr .mini-sticker", xmas: "Why the f*ck is it so cold" },
       { selector: ".celebration-kicker", xmas: "🎅 SANTA'S BOUNTY AWAITS 🎅" },
       { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason for the season!" },
-      { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" }
+      { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
+      { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
+      { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Star" },
+      { selector: ".fake-error-body", xmas: "I don't have anything clever to change out here so this is still a reminder that I love you <3" }
     ];
     function applyXmasTextSwaps(on) {
       XMAS_TEXT_SWAPS.forEach(function (item) {
@@ -629,9 +624,8 @@
       }
     }
 
-    // Hero ticker: restored here when turning the mode off; while it's
-    // on, updateDayOfAdventure() (near the top of this file) keeps it
-    // live-updated with the current day count every second.
+    // Hero ticker: a static swap now (no longer needs the live day count),
+    // so it's just applied/restored here like the rest of XMAS_TEXT_SWAPS.
     // Hardcoded rather than read live from the DOM: by the time this runs,
     // updateDayOfAdventure() (see near the top of this file) may already
     // have overwritten the ticker once during early page-load init, since
@@ -644,6 +638,52 @@
       "\uD83D\uDDA4 ELVIS AWAITS  \u2022  " +
       "\uD83D\uDEEB WALKIE TALKIES CHARGED AND READY FOR THE ROAD  \u2022  " +
       "\uD83C\uDF35 SEASONABLY COOL TEMPERATURES BUT STILL KINDA WAY TOO BRIGHT & HOT  \u2022  ";
+    var XMAS_HERO_TICKER = "\uD83C\uDF84 MERRY CHRISTMAS FROM UMERICA  \u2022  " +
+      "\uD83C\uDF81 THE GREATEST GIFT IS YOU  \u2022  " +
+      "\uD83C\uDFB0 LAS VEGAS KINDA BLOWS WITHOUT YOU  \u2022  " +
+      "\uD83D\uDCBC NEVER BEEN MORE READY TO QUIT ME JOB  \u2022  " +
+      "\uD83E\uDD52 WHERE TF DID YOU HIDE THE PICKLE  \u2022  ";
+    function applyXmasHeroTicker(on) {
+      var text = on ? XMAS_HERO_TICKER : NORMAL_HERO_TICKER;
+      heroTickerContents.forEach(function (el) { el.textContent = text; });
+    }
+
+    // Ransom note: "SHE IS COMING" -> "I AM COMING". Needs innerHTML since
+    // each letter is its own span (cycling r1-r4 for per-letter color).
+    var ransomNoteText = document.getElementById("ransomNoteText");
+    var NORMAL_RANSOM_HTML = ransomNoteText ? ransomNoteText.innerHTML : "";
+    var XMAS_RANSOM_HTML =
+      '<span class="ransom-letter r1">I</span> ' +
+      '<span class="ransom-letter r2">A</span><span class="ransom-letter r3">M</span> ' +
+      '<span class="ransom-letter r4">C</span><span class="ransom-letter r1">O</span>' +
+      '<span class="ransom-letter r2">M</span><span class="ransom-letter r3">I</span>' +
+      '<span class="ransom-letter r4">N</span><span class="ransom-letter r1">G</span>';
+    function applyXmasRansomNote(on) {
+      if (!ransomNoteText) return;
+      ransomNoteText.innerHTML = on ? XMAS_RANSOM_HTML : NORMAL_RANSOM_HTML;
+    }
+
+    // Zine-strip polaroid photo: swap to the attached star-ornament photo.
+    var zinePolaroidImg = document.getElementById("zinePolaroidImg");
+    var NORMAL_ZINE_PHOTO_SRC = zinePolaroidImg ? zinePolaroidImg.getAttribute("src") : "";
+    function applyXmasZinePhoto(on) {
+      if (!zinePolaroidImg) return;
+      if (on && zinePolaroidImg.dataset.xmasSrc) {
+        zinePolaroidImg.setAttribute("src", zinePolaroidImg.dataset.xmasSrc);
+      } else {
+        zinePolaroidImg.setAttribute("src", NORMAL_ZINE_PHOTO_SRC);
+      }
+    }
+
+    // "ADVISORY" hover joke: the tooltip text lives in data-joke, read
+    // live by the hover handler in the easter-egg section further down,
+    // so swapping the attribute here is all that's needed.
+    var advisoryJokeBtn = document.querySelector("[data-xmas-joke]");
+    var NORMAL_JOKE_TEXT = advisoryJokeBtn ? advisoryJokeBtn.getAttribute("data-joke") : "";
+    function applyXmasJoke(on) {
+      if (!advisoryJokeBtn) return;
+      advisoryJokeBtn.setAttribute("data-joke", on ? advisoryJokeBtn.dataset.xmasJoke : NORMAL_JOKE_TEXT);
+    }
 
     function setXmasMode(on) {
       document.documentElement.classList.toggle("xmas-mode", on);
@@ -657,9 +697,10 @@
       applyXmasTitle(on);
       applyXmasHeroBg(on);
       applyXmasCornerDoodle(on);
-      if (!on) {
-        heroTickerContents.forEach(function (el) { el.textContent = NORMAL_HERO_TICKER; });
-      }
+      applyXmasHeroTicker(on);
+      applyXmasRansomNote(on);
+      applyXmasZinePhoto(on);
+      applyXmasJoke(on);
       // Refresh the day counter/date immediately rather than leaving the
       // previous mode's number showing until the next 1-second tick.
       if (typeof updateDayOfAdventure === "function") updateDayOfAdventure(new Date());

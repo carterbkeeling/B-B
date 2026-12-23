@@ -10,13 +10,13 @@
      B+B History (calligraphy), Rankings (condensed "countdown show"),
      Memories (handwriting), Photo Album (sticker/label), Shanghai
      Planning (typewriter), and Christmas Mode (festive display script +
-     an elegant serif site-wide, plus Poppins on just the main site-title
-     header — a stand-in for "Perfil," which isn't a real Google Font;
-     swap it for the real one if this guess is wrong — while that mode
-     is on). All fall back to a site-native stack if the request fails. -->
+     an elegant serif site-wide, Cinzel Decorative on just the main
+     site-title header, and Pacifico for the neon "IT'S CHRIMBUS BABY"
+     sign — while that mode is on). All fall back to a site-native stack
+     if the request fails. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Bebas+Neue&family=Caveat:wght@600;700&family=Permanent+Marker&family=Special+Elite&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -286,14 +286,14 @@
   <div class="zine-strip">
     <div class="polaroid tilt-l">
       <!-- PLACEHOLDER IMAGE: swap with a real photo of you two -->
-      <img src="images/photo-1.jpg" alt="Placeholder photo of Carter and Betty — swap with a real one">
+      <img id="zinePolaroidImg" src="images/photo-1.jpg" data-xmas-src="images/xmas-star-photo.jpg" alt="Placeholder photo of Carter and Betty — swap with a real one">
       <p class="polaroid-caption">I'm Ready For You</p>
     </div>
     <div class="ransom-note">
-      <p><span class="ransom-letter r1">S</span><span class="ransom-letter r2">H</span><span class="ransom-letter r3">E</span> <span class="ransom-letter r4">I</span><span class="ransom-letter r1">S</span> <span class="ransom-letter r2">C</span><span class="ransom-letter r3">O</span><span class="ransom-letter r4">M</span><span class="ransom-letter r1">I</span><span class="ransom-letter r2">N</span><span class="ransom-letter r3">G</span></p>
+      <p id="ransomNoteText"><span class="ransom-letter r1">S</span><span class="ransom-letter r2">H</span><span class="ransom-letter r3">E</span> <span class="ransom-letter r4">I</span><span class="ransom-letter r1">S</span> <span class="ransom-letter r2">C</span><span class="ransom-letter r3">O</span><span class="ransom-letter r4">M</span><span class="ransom-letter r1">I</span><span class="ransom-letter r2">N</span><span class="ransom-letter r3">G</span></p>
     </div>
     <!-- Easter Egg: sticker that wiggles + reveals a tooltip joke on hover -->
-    <button type="button" class="sticker sticker-corner wiggle-on-click" data-joke="I'M SHAKING WITH ANTICIPATION">
+    <button type="button" class="sticker sticker-corner wiggle-on-click" data-joke="I'M SHAKING WITH ANTICIPATION" data-xmas-joke="I'M STILL SHAKING BUT NOW FROM MISSING YOU AND ALSO STILL ANTICIPATION">
       ⚠️ ADVISORY</button>
   </div>
 

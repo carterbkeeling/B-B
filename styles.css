@@ -8,10 +8,10 @@
    Planning (Special Elite typewriter), and Christmas Mode (Mountains of
    Christmas display script + Playfair Display elegant serif, swapped in
    site-wide via --font-display/--font-hand only while that mode is on,
-   plus Poppins on just the main site-title header via --font-xmas-title
-   — a stand-in for "Perfil," which isn't a real Google Font) each load
-   one Google Font for their own display type, all with a site-native
-   fallback if the request ever fails.
+   plus Cinzel Decorative on just the main site-title header via
+   --font-xmas-title, and Pacifico on the neon eyebrow sign via
+   --font-xmas-neon) each load one Google Font for their own display
+   type, all with a site-native fallback if the request ever fails.
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -3521,18 +3521,26 @@ html.xmas-mode .pattern-passport{
    turning the mode off restores everything exactly.
    ===================================================================== */
 html.xmas-mode{
-  /* Stand-in for "Perfil," which isn't a real Google Font — see the
-     top-of-file comment. Swap this one line for the real family if it
-     turns out to exist somewhere other than Google Fonts. */
-  --font-xmas-title: "Poppins", "Arial Black", "Arial Bold", Impact, "Segoe UI Black", system-ui, sans-serif;
+  --font-xmas-title: "Cinzel Decorative", "Arial Black", "Arial Bold", Impact, "Segoe UI Black", system-ui, sans-serif;
+  --font-xmas-neon: "Pacifico", "Brush Script MT", cursive;
 }
 html.xmas-mode .site-title{ font-family: var(--font-xmas-title); }
 html.xmas-mode .site-title .title-line-1{ -webkit-text-stroke: 2px var(--hotpink); }
 html.xmas-mode .site-subtitle{ display: none; }
 
 /* Christmas hero photo: the source image is a small portrait crop, so
-   nudge the focal point rather than defaulting to dead-center. */
-html.xmas-mode .hero-bg{ object-position: center 38%; }
+   rather than cropping it to fill (object-fit:cover), keep its full
+   proportions at the hero's height and fill the leftover sides with a
+   wrapping-paper texture instead of cropping any of the photo away. */
+html.xmas-mode .hero-bg{
+  object-fit: contain;
+  background-color: #0d2015;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(232,195,74,.22) 0 2px, transparent 2px 36px),
+    repeating-linear-gradient(-45deg, rgba(165,28,48,.2) 0 2px, transparent 2px 36px),
+    radial-gradient(circle, rgba(232,195,74,.45) 2px, transparent 2px);
+  background-size: auto, auto, 48px 48px;
+}
 
 /* "SHE'S HERE" -> a big interactive gift button */
 html.xmas-mode .shes-here{ display: none; }
@@ -3582,7 +3590,14 @@ html.xmas-mode .eyebrow-sticker{
   color: #fff;
   border: 2px solid #1d3a28;
   box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
-  padding: 1.1em 1.5em 1.3em;
+  font-family: var(--font-xmas-neon);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  letter-spacing: normal;
+  line-height: 1.15;
+  padding: 1.3em 1.6em 1.5em;
+  margin-bottom: 36px;
+  max-width: 92vw;
   position: relative;
   text-shadow:
     0 0 4px #fff,
@@ -3594,20 +3609,20 @@ html.xmas-mode .eyebrow-sticker{
 }
 html.xmas-mode .eyebrow-sticker::before,
 html.xmas-mode .eyebrow-sticker::after{
-  content: "\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535";
+  content: "\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535\1F534\1F7E1\1F7E2\1F535";
   position: absolute;
-  left: 4px; right: 4px;
+  left: 6px; right: 6px;
   text-align: justify;
   text-align-last: justify;
-  font-size: .8rem;
+  font-size: 1.1rem;
   line-height: 1;
 }
 html.xmas-mode .eyebrow-sticker::before{
-  top: -11px;
+  top: -14px;
   animation: xmasBulbTwinkle 1.3s ease-in-out infinite;
 }
 html.xmas-mode .eyebrow-sticker::after{
-  bottom: -11px;
+  bottom: -14px;
   animation: xmasBulbTwinkle 1.3s ease-in-out infinite reverse;
 }
 @keyframes xmasNeonFlicker{
@@ -3619,4 +3634,11 @@ html.xmas-mode .eyebrow-sticker::after{
   20%, 22%, 55%, 79%{
     text-shadow: 0 0 2px rgba(255,255,255,.25);
   }
+}
+
+/* "DAYS UNTIL I SEE YOU AGAIN" kicker -> plain readable font instead of
+   the site's handwriting/script face. */
+html.xmas-mode .dayof-wrap .countdown-kicker{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: .04em;
 }
