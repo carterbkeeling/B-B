@@ -685,14 +685,14 @@
     var ransomNoteText = document.getElementById("ransomNoteText");
     var NORMAL_RANSOM_HTML = ransomNoteText ? ransomNoteText.innerHTML : "";
     var XMAS_RANSOM_HTML =
-      '<span class="ransom-letter r1">N</span><span class="ransom-letter r2">O</span><span class="ransom-letter r3">W</span> ' +
-      '<span class="ransom-letter r4">I</span> ' +
-      '<span class="ransom-letter r1">A</span><span class="ransom-letter r2">M</span> ' +
+      '<span class="ransom-letter r1">I</span>&rsquo;<span class="ransom-letter r2">M</span> ' +
       '<span class="ransom-letter r3">C</span><span class="ransom-letter r4">O</span>' +
       '<span class="ransom-letter r1">M</span><span class="ransom-letter r2">I</span>' +
       '<span class="ransom-letter r3">N</span><span class="ransom-letter r4">G</span> ' +
       '<span class="ransom-letter r1">T</span><span class="ransom-letter r2">O</span> ' +
-      '<span class="ransom-letter r3">Y</span><span class="ransom-letter r4">O</span><span class="ransom-letter r1">U</span>';
+      '<span class="ransom-letter r3">Y</span><span class="ransom-letter r4">O</span><span class="ransom-letter r1">U</span> ' +
+      '<span class="ransom-letter r2">N</span><span class="ransom-letter r3">E</span>' +
+      '<span class="ransom-letter r4">X</span><span class="ransom-letter r1">T</span>';
     function applyXmasRansomNote(on) {
       if (!ransomNoteText) return;
       ransomNoteText.innerHTML = on ? XMAS_RANSOM_HTML : NORMAL_RANSOM_HTML;
