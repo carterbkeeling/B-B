@@ -3671,10 +3671,15 @@ html.xmas-mode .dayof-number{
   overflow: hidden;
   min-height: 100vh;
   padding: 60px 20px 80px;
+  background: linear-gradient(180deg, #0a1f3d 0%, #14305c 28%, #bfe3f0 55%, #dff3fa 100%);
+}
+/* Specificity must match .page.active (not just .chrimbus-tree-page, which
+   ties with the base .page{display:none} rule and — being later in the
+   file — would win and render this page regardless of active state). */
+.chrimbus-tree-page.active{
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(180deg, #0a1f3d 0%, #14305c 28%, #bfe3f0 55%, #dff3fa 100%);
 }
 .rink-ice{
   position: absolute;
@@ -3921,4 +3926,50 @@ html.xmas-mode .dayof-number{
 }
 @media (max-width: 640px){
   .letter-paper{ padding: 32px 24px; font-size: 1rem; }
+}
+
+/* =====================================================================
+   25. MEMORIES PAGE — Betty's day-by-day week log (distinct from
+   Carter's ranked name+desc list, since the content shapes differ).
+   ===================================================================== */
+.memory-week{ margin-bottom: 16px; }
+.memory-week:last-child{ margin-bottom: 0; }
+.memory-week-title{
+  font-family: var(--font-journal);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--memory-betty);
+  border-bottom: 2px solid var(--memory-betty);
+  margin: 0 0 8px;
+  padding-bottom: 2px;
+}
+.memory-daylog{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.memory-daylog li{
+  background: #fff;
+  border: 2px solid var(--memory-ink);
+  border-left: 5px solid var(--memory-betty);
+  padding: 6px 10px;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.15);
+}
+.memory-day-date{
+  display: block;
+  font-family: var(--font-journal);
+  font-weight: 700;
+  font-size: .78rem;
+  color: var(--memory-ink);
+  margin-bottom: 1px;
+}
+.memory-day-text{
+  display: block;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  line-height: 1.4;
+  color: #5a4a3a;
 }
