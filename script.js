@@ -662,7 +662,6 @@
     // can track it) and pushes the hero photo down to clear it, with
     // some breathing room. Re-measured on resize and on mode toggle.
     var heroEyebrow = document.querySelector(".eyebrow-sticker");
-    var kimchiDeco = document.querySelector(".hero-deco.deco-bl");
     function positionXmasHeroPhoto() {
       if (!heroBgImg || !heroEyebrow) return;
       var hero = heroBgImg.closest(".hero");
@@ -686,25 +685,19 @@
       // hero to match so the whole photo is always on screen.
       if (heroBgImg.naturalWidth && heroBgImg.naturalHeight) {
         var imgHeight = Math.round(hero.clientWidth * (heroBgImg.naturalHeight / heroBgImg.naturalWidth));
-        // The photo itself is cropped off below the kimchi jar polaroid's
-        // caption (object-fit:cover + object-position:top in CSS crops
-        // from the bottom at the same scale, rather than shrinking the
-        // whole photo to fit) — everything else (the hero's own height,
-        // and every percentage-positioned decoration/content down it)
-        // still sizes off the full, uncropped imgHeight so none of that
-        // shifts from where it already was.
-        var cropHeight = imgHeight;
-        if (kimchiDeco) {
-          var kimchiBottom = kimchiDeco.getBoundingClientRect().bottom;
-          var imgTopNow = heroTop + top;
-          // Clamped to imgHeight: if the kimchi jar sits below where the
-          // photo's own full height would end, there's nothing to crop —
-          // showing the uncropped photo is correct, not stretching it
-          // taller than its natural size to reach that point.
-          cropHeight = Math.min(imgHeight, Math.max(100, Math.round(kimchiBottom - imgTopNow)));
-        }
-        heroBgImg.style.height = cropHeight + "px";
+        // The hero's own min-height is only a floor: once the gift
+        // button/countdown content (plus everything scattered down the
+        // sides) needs more room than that, the hero grows taller to fit
+        // it regardless. A photo sized to imgHeight alone would then end
+        // partway down the hero, leaving a bare patch of the hero's own
+        // dark pattern below it instead of photo. Re-measure the hero's
+        // real rendered height after setting the floor, and stretch the
+        // photo (object-fit:cover crops/scales rather than distorting)
+        // to reach all the way to the actual bottom, whichever is taller.
         hero.style.minHeight = (top + imgHeight + 40) + "px";
+        var realHeroHeight = hero.getBoundingClientRect().height;
+        var fillHeight = Math.max(imgHeight, Math.round(realHeroHeight - top));
+        heroBgImg.style.height = fillHeight + "px";
         // The home page's icon scatter is measured and built before this
         // resize happens, so it undercounts the page's real (taller)
         // height — rebuild it now that the hero's true height is known.
