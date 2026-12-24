@@ -17,6 +17,11 @@
     align-items: center;
     justify-content: center;
   }
+  .gift-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+  }
   a.gift-link {
     display: block;
     line-height: 0;
@@ -29,11 +34,32 @@
   a.gift-link:hover img {
     transform: scale(1.04);
   }
+  .gift-tag {
+    position: absolute;
+    top: 18%;
+    right: 12%;
+    transform: rotate(8deg);
+    background: #fdf8ee;
+    color: #a51c30;
+    border: 2px solid #a51c30;
+    border-radius: 3px;
+    padding: 6px 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(.85rem, 2.2vw, 1.1rem);
+    font-weight: 700;
+    letter-spacing: .02em;
+    box-shadow: 2px 3px 0 rgba(0,0,0,.15);
+    pointer-events: none;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
-  <a class="gift-link" href="index.html" aria-label="Go to B+B's Umerica Adventure 2026">
-    <img src="images/landing-gift.png" alt="A wrapped gift box with a red ribbon and bow">
-  </a>
+  <div class="gift-wrap">
+    <a class="gift-link" href="index.html" aria-label="Go to B+B's Umerica Adventure 2026">
+      <img src="images/landing-gift.png" alt="A wrapped gift box with a red ribbon and bow">
+    </a>
+    <span class="gift-tag" aria-hidden="true">For: BETTY</span>
+  </div>
 </body>
 </html>
