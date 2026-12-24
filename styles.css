@@ -3481,9 +3481,28 @@ html.xmas-mode .hero-bg{
    top-left corner regardless of how tall the hero ends up being. */
 html.xmas-mode .hero-deco.deco-tr{
   top: 20px;
-  left: 20px;
+  left: 190px;
   right: auto;
   bottom: auto;
+}
+
+/* Kimchi jar (+ composited santa hat) polaroid: the scattered decoration
+   added down the hero's left margin now crowds and partly covers it at
+   its old left:4% spot — shift it right, clear of that column. */
+html.xmas-mode .hero-deco.deco-bl{
+  left: max(16%, 110px);
+}
+@media (max-width: 640px){
+  /* On a narrow phone the hero's own content (gift button through the
+     day-count footnote) fills almost its entire height, leaving no
+     empty band near the bottom — left:110px now lands the polaroid
+     squarely behind the day-count tile instead. Move it into the one
+     real gap that exists, between the gift button and that tile. */
+  html.xmas-mode .hero-deco.deco-bl{
+    left: 8%;
+    bottom: auto;
+    top: 68%;
+  }
 }
 
 /* "SHE'S HERE" -> a big interactive gift button */
