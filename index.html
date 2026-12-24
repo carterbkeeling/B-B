@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>B+B's Umerica Adventure 2026</title>
 <meta name="description" content="A chaotic zine-style countdown to Betty's Shanghai-to-Las-Vegas adventure, starting November 1, 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%85%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <!-- Deliberate exceptions to the site's "no external fonts" rule: Betty's
      B+B History (calligraphy), Rankings (condensed "countdown show"),
@@ -157,6 +158,11 @@
   </a>
   <p id="doodleHeartMsg" class="secret-msg" hidden>psst. it's always been you. 💌</p>
 
+  <!-- Christmas Mode only: Snoopy + candy canes flanking the title. -->
+  <img class="site-title-deco site-title-deco-snoopy" src="images/xmas-deco-snoopy-moon.png" alt="" aria-hidden="true">
+  <img class="site-title-deco site-title-deco-cane-l" src="images/xmas-deco-candy-cane.png" alt="" aria-hidden="true">
+  <img class="site-title-deco site-title-deco-cane-r" src="images/xmas-deco-candy-cane.png" alt="" aria-hidden="true">
+
   <h1 class="site-title" id="siteTitle" tabindex="0">
     <span class="title-line-1">B<span class="plus">+</span>B's</span>
     <span class="title-line-2">UMERICA<br>ADVENTURE</span>
@@ -232,16 +238,26 @@
          the now-much-taller hero (see positionXmasHeroPhoto() in script.js),
          filling the space the expanded dolphin photo opened up. -->
     <div class="hero-xmas-extra-deco" aria-hidden="true">
+      <img class="hxd hxd-l" style="top:16%" src="images/xmas-deco-garland.png" alt="">
+      <img class="hxd hxd-r" style="top:20%" src="images/xmas-deco-holly.png" alt="">
       <img class="hxd hxd-l" style="top:27%" src="images/xmas-deco-snoopy-moon.png" alt="">
-      <img class="hxd hxd-r" style="top:33%" src="images/xmas-deco-candy-cane.png" alt="">
-      <img class="hxd hxd-l" style="top:41%" src="images/xmas-deco-bells.png" alt="">
+      <img class="hxd hxd-r" style="top:30%" src="images/xmas-deco-candy-cane.png" alt="">
+      <img class="hxd hxd-l" style="top:35%" src="images/xmas-deco-snowflake-glow.png" alt="">
+      <img class="hxd hxd-r" style="top:38%" src="images/xmas-deco-bells.png" alt="">
+      <img class="hxd hxd-l" style="top:43%" src="images/xmas-deco-red-gift.png" alt="">
       <img class="hxd hxd-r" style="top:47%" src="images/xmas-deco-snowflake-blue.png" alt="">
-      <img class="hxd hxd-l" style="top:55%" src="images/xmas-deco-snoopy-joecool.png" alt="">
-      <img class="hxd hxd-r" style="top:61%" src="images/xmas-deco-red-gift.png" alt="">
-      <img class="hxd hxd-l" style="top:69%" src="images/xmas-deco-garland.png" alt="">
-      <img class="hxd hxd-r" style="top:75%" src="images/xmas-deco-snowflake-glow.png" alt="">
-      <img class="hxd hxd-l" style="top:83%" src="images/xmas-deco-snoopy-sunglasses.png" alt="">
-      <img class="hxd hxd-r" style="top:89%" src="images/xmas-deco-holly.png" alt="">
+      <img class="hxd hxd-l" style="top:52%" src="images/xmas-deco-snoopy-sunglasses.png" alt="">
+      <img class="hxd hxd-r" style="top:55%" src="images/xmas-deco-garland.png" alt="">
+      <img class="hxd hxd-l" style="top:60%" src="images/xmas-deco-snoopy-joecool.png" alt="">
+      <img class="hxd hxd-r" style="top:63%" src="images/xmas-deco-candy-cane.png" alt="">
+      <img class="hxd hxd-l" style="top:68%" src="images/xmas-deco-holly.png" alt="">
+      <img class="hxd hxd-r" style="top:71%" src="images/xmas-deco-red-gift.png" alt="">
+      <img class="hxd hxd-l" style="top:76%" src="images/xmas-deco-snowflake-blue.png" alt="">
+      <img class="hxd hxd-r" style="top:79%" src="images/xmas-deco-snoopy-sunglasses.png" alt="">
+      <img class="hxd hxd-l" style="top:84%" src="images/xmas-deco-bells.png" alt="">
+      <img class="hxd hxd-r" style="top:87%" src="images/xmas-deco-snowflake-glow.png" alt="">
+      <img class="hxd hxd-l" style="top:92%" src="images/xmas-deco-snoopy-moon.png" alt="">
+      <img class="hxd hxd-r" style="top:95%" src="images/xmas-deco-garland.png" alt="">
     </div>
 
     <div class="hero-content">
@@ -267,11 +283,11 @@
         <!-- Christmas Mode only: replaces "SHE'S HERE" with a big
              interactive gift button (see .xmas-gift-hero-btn in CSS and
              the click handler in script.js). -->
-        <button type="button" class="xmas-gift-hero-btn" id="xmasGiftHeroBtn" aria-label="Open your Christmas gift">
+        <button type="button" class="xmas-gift-hero-btn xmas-light-border" id="xmasGiftHeroBtn" aria-label="Open your Christmas gift">
           <img src="images/xmas-gift-stack.webp" alt="A stack of wrapped Christmas presents">
           <span class="xmas-gift-hero-label">Please: Open Your Gift</span>
         </button>
-        <div class="dayof-wrap">
+        <div class="dayof-wrap xmas-light-border">
           <p class="countdown-kicker">DAY OF THE ADVENTURE:</p>
           <div class="dayof-number"><span id="dayOfCount">1</span></div>
           <p class="countdown-footnote" id="dayOfDate">—</p>
