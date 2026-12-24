@@ -629,6 +629,27 @@
       });
     }
 
+    // Same idea as XMAS_TEXT_SWAPS, but for elements like the footer
+    // blinkie badges whose text is split across several <span> lines
+    // (each one its own row in the badge's flex column) rather than a
+    // single text node — innerHTML swap needed to keep that structure.
+    var XMAS_HTML_SWAPS = [
+      { selector: ".blinkie-1", xmas: "<span>CHARRRLRIRIE</span><span>BROWN</span>" },
+      { selector: ".blinkie-2", xmas: "<span>I THINK MOOSE &amp;</span><span>JUNE LIKE YOU</span><span>BETTER</span>" },
+      { selector: ".blinkie-3", xmas: "<span>MY BALLS ARE</span><span>SOON TO BE</span><span>UN-LEAKED</span>" },
+      { selector: ".blinkie-4", xmas: "<span>WHAT DID YOU WRITE</span><span>IN THOSE EASTER</span><span>EGG ENVELOPES</span>" },
+      { selector: ".blinkie-5", xmas: "<span>ALREADY THINKING</span><span>OF GIFTS FOR</span><span>FEBRUARY</span>" },
+      { selector: ".blinkie-6", xmas: "<span>KEEP THE SHIT</span><span>SHOES WARM</span><span>FOR ME</span>" }
+    ];
+    function applyXmasHtmlSwaps(on) {
+      XMAS_HTML_SWAPS.forEach(function (item) {
+        var el = document.querySelector(item.selector);
+        if (!el) return;
+        if (el.dataset.xmasNormalHtml === undefined) el.dataset.xmasNormalHtml = el.innerHTML;
+        el.innerHTML = on ? item.xmas : el.dataset.xmasNormalHtml;
+      });
+    }
+
     // Title: needs innerHTML (title-line-2 has a <br>, and the Christmas
     // version doesn't need the styled "+" span), so it's handled on its
     // own rather than through the generic textContent table above.
@@ -826,6 +847,7 @@
       }
       applyCursorLabels(on);
       applyXmasTextSwaps(on);
+      applyXmasHtmlSwaps(on);
       applyXmasTitle(on);
       applyXmasHeroBg(on);
       applyXmasCornerDoodle(on);
