@@ -1262,27 +1262,6 @@ main{ display: block; }
   .tier-row-evil .tier-badge{ border-bottom: 3px solid #000; }
 }
 
-.fanfare-wrap{ text-align: center; margin: 30px 0; }
-.fanfare-btn{
-  font-family: var(--font-marquee);
-  font-size: 1.2rem;
-  letter-spacing: .04em;
-  background: var(--award-gold);
-  color: var(--award-velvet-dark);
-  border: 3px solid var(--award-velvet);
-  padding: 14px 24px;
-  cursor: pointer;
-  box-shadow: 5px 5px 0 var(--award-velvet);
-  transition: transform .15s ease;
-}
-.fanfare-btn:hover{ transform: scale(1.05); }
-.fanfare-btn.popped{ animation: fanfarePop .4s ease; }
-@keyframes fanfarePop{
-  0%{ transform: scale(1); }
-  40%{ transform: scale(1.18) rotate(-3deg); }
-  100%{ transform: scale(1) rotate(0); }
-}
-
 .trophy-click{
   display: block;
   margin: 24px auto;
@@ -1405,29 +1384,6 @@ main{ display: block; }
   .memory-column{ max-width: none; }
 }
 
-.random-memory-wrap{ text-align: center; margin: 30px 0 10px; }
-.random-memory-btn{
-  font-family: var(--font-journal);
-  font-weight: 700;
-  font-size: 1.3rem;
-  background: var(--memory-cream);
-  color: var(--memory-ink);
-  border: 3px solid var(--memory-ink);
-  padding: 12px 22px;
-  cursor: pointer;
-  box-shadow: 4px 4px 0 var(--memory-betty);
-  transition: transform .15s ease;
-}
-.random-memory-btn:hover{ transform: scale(1.04); }
-.random-memory-result{
-  margin: 14px auto 20px;
-  max-width: 460px;
-  background: var(--memory-cream);
-  border: 2px dashed var(--memory-ink);
-  padding: 12px 16px;
-  font-family: var(--font-hand);
-  color: var(--memory-ink);
-}
 
 .memory-pin-heart{
   display: block;
@@ -3529,13 +3485,17 @@ html.xmas-mode .hero-deco.deco-tr{
    its old left:4% spot — shift it right, clear of that column. */
 html.xmas-mode .hero-deco.deco-bl{
   left: max(16%, 110px);
+  bottom: 5%;
 }
 @media (max-width: 640px){
   /* On a narrow phone the hero's own content (gift button through the
      day-count footnote) fills almost its entire height, leaving no
      empty band near the bottom — left:110px now lands the polaroid
      squarely behind the day-count tile instead. Move it into the one
-     real gap that exists, between the gift button and that tile. */
+     real gap that exists, between the gift button and that tile.
+     That gap is only ~11% tall (barely fits this polaroid's own
+     height), so it can't move down any further than this without
+     overlapping the day-count tile right below it. */
   html.xmas-mode .hero-deco.deco-bl{
     left: 8%;
     bottom: auto;
@@ -3646,6 +3606,18 @@ html.xmas-mode .xmas-light-border{ position: relative; }
 
 /* "DAYS UNTIL I SEE YOU AGAIN" kicker -> extra flare; the countdown
    number tile gets the opposite treatment (bold and plain) below. */
+html.xmas-mode .dayof-wrap .countdown-kicker,
+html.xmas-mode .celebration-kicker,
+html.xmas-mode .xmas-gift-hero-label{
+  background: linear-gradient(180deg, #fff6d8 0%, #f3cf5c 45%, #c98f1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 6px rgba(255,235,170,.8))
+    drop-shadow(0 0 14px rgba(232,195,74,.7))
+    drop-shadow(2px 2px 0 rgba(0,0,0,.35));
+}
 html.xmas-mode .dayof-wrap .countdown-kicker{
   font-family: "Dancing Script", var(--font-hand);
   font-weight: 700;
@@ -3661,7 +3633,6 @@ html.xmas-mode .dayof-number{
 }
 html.xmas-mode .celebration-kicker{
   font-size: 3.3rem;
-  color: #e8282e;
   margin: 0 0 20px;
 }
 
