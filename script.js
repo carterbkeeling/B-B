@@ -697,7 +697,11 @@
         if (kimchiDeco) {
           var kimchiBottom = kimchiDeco.getBoundingClientRect().bottom;
           var imgTopNow = heroTop + top;
-          cropHeight = Math.max(100, Math.round(kimchiBottom - imgTopNow));
+          // Clamped to imgHeight: if the kimchi jar sits below where the
+          // photo's own full height would end, there's nothing to crop —
+          // showing the uncropped photo is correct, not stretching it
+          // taller than its natural size to reach that point.
+          cropHeight = Math.min(imgHeight, Math.max(100, Math.round(kimchiBottom - imgTopNow)));
         }
         heroBgImg.style.height = cropHeight + "px";
         hero.style.minHeight = (top + imgHeight + 40) + "px";
