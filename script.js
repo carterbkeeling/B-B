@@ -618,7 +618,6 @@
       { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason Jesus exists!" },
       { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
       { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
-      { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Shining Star" },
       { selector: ".fake-error-body", xmas: "I don't have anything clever to change out here so this is still a reminder that I love you <3" }
     ];
     function applyXmasTextSwaps(on) {
@@ -787,6 +786,18 @@
       }
     }
 
+    // Zine-strip polaroid caption: "shining star" needs its own gold,
+    // star-covered styling (nested markup), so it's handled here instead
+    // of through the generic textContent table above.
+    var zineCaption = document.querySelector(".zine-strip .polaroid-caption");
+    var NORMAL_ZINE_CAPTION = zineCaption ? zineCaption.textContent : "";
+    var XMAS_ZINE_CAPTION_HTML =
+      'You are my <span class="shining-star-text">\u2726 shining star \u2726</span>';
+    function applyXmasZineCaption(on) {
+      if (!zineCaption) return;
+      zineCaption.innerHTML = on ? XMAS_ZINE_CAPTION_HTML : NORMAL_ZINE_CAPTION;
+    }
+
     // Kimchi jar photo: swap to the version with a santa hat on the lid.
     var kimchiJarImg = document.getElementById("kimchiJarImg");
     var NORMAL_KIMCHI_SRC = kimchiJarImg ? kimchiJarImg.getAttribute("src") : "";
@@ -824,6 +835,7 @@
       applyXmasHeroTicker(on);
       applyXmasRansomNote(on);
       applyXmasZinePhoto(on);
+      applyXmasZineCaption(on);
       applyXmasKimchiJar(on);
       applyXmasJoke(on);
       // Refresh the day counter/date immediately rather than leaving the
