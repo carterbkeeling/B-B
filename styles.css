@@ -3455,7 +3455,12 @@ html.xmas-mode .hero{
   background-size: auto, auto, 48px 48px;
 }
 html.xmas-mode .hero-bg{
-  object-fit: contain;
+  /* cover (not contain) + object-position:top so script.js's shorter,
+     cropped height (ending at the kimchi jar's caption) cuts off the
+     bottom of the photo at its original scale instead of shrinking the
+     whole thing down to fit. */
+  object-fit: cover;
+  object-position: top;
   /* Starts below the header + filler space instead of inset:0, so the
      whole photo renders clear of the neon sign above it. The exact
      pixel value is measured and set by positionXmasHeroPhoto() in
