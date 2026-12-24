@@ -1733,15 +1733,22 @@
 
   var scrapbookWall = document.getElementById("scrapbookWall");
   if (scrapbookWall) {
+    var scrapbookVideoWall = document.getElementById("scrapbookVideoWall");
     var SCRAPBOOK_ROTATIONS = [-6, -3, -1, 2, 4, 6, -4, 3, -2, 5];
     var SCRAPBOOK_SIZES = ["scrapbook-size-s", "scrapbook-size-m", "scrapbook-size-l", "scrapbook-size-m", "scrapbook-size-s"];
     var photoEntries = SCRAPBOOK.filter(function (e) { return e.type === "photo"; });
 
+    // Photos and videos render into their own tab/wall now (see the
+    // PHOTOS/VIDEOS tabs below) — mainly so the photo grid, the one
+    // people actually scroll through, isn't also parsing/laying out five
+    // <video> elements it never needed to share space with.
     function renderScrapbookWall() {
-      SCRAPBOOK.forEach(function (entry, i) {
-        var rot = SCRAPBOOK_ROTATIONS[i % SCRAPBOOK_ROTATIONS.length];
-        var sizeClass = SCRAPBOOK_SIZES[i % SCRAPBOOK_SIZES.length];
+      var photoIdx = 0, videoIdx = 0;
+      SCRAPBOOK.forEach(function (entry) {
         if (entry.type === "video") {
+          var rot = SCRAPBOOK_ROTATIONS[videoIdx % SCRAPBOOK_ROTATIONS.length];
+          var sizeClass = SCRAPBOOK_SIZES[videoIdx % SCRAPBOOK_SIZES.length];
+          videoIdx++;
           var wrap = document.createElement("div");
           wrap.className = "scrapbook-tile scrapbook-video " + sizeClass;
           wrap.style.setProperty("--scrap-rot", rot + "deg");
@@ -1755,13 +1762,16 @@
           tag.className = "scrapbook-video-tag";
           tag.textContent = "▶ video";
           wrap.appendChild(tag);
-          scrapbookWall.appendChild(wrap);
+          (scrapbookVideoWall || scrapbookWall).appendChild(wrap);
         } else {
+          var rot2 = SCRAPBOOK_ROTATIONS[photoIdx % SCRAPBOOK_ROTATIONS.length];
+          var sizeClass2 = SCRAPBOOK_SIZES[photoIdx % SCRAPBOOK_SIZES.length];
+          photoIdx++;
           var photoIndex = photoEntries.indexOf(entry);
           var btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "scrapbook-tile scrapbook-photo " + sizeClass;
-          btn.style.setProperty("--scrap-rot", rot + "deg");
+          btn.className = "scrapbook-tile scrapbook-photo " + sizeClass2;
+          btn.style.setProperty("--scrap-rot", rot2 + "deg");
           btn.setAttribute("aria-label", "Open photo " + (photoIndex + 1) + " of " + photoEntries.length);
           var img = document.createElement("img");
           img.src = entry.src;
@@ -1774,6 +1784,23 @@
       });
     }
     renderScrapbookWall();
+
+    var scrapbookTabPhotos = document.getElementById("scrapbookTabPhotos");
+    var scrapbookTabVideos = document.getElementById("scrapbookTabVideos");
+    if (scrapbookTabPhotos && scrapbookTabVideos) {
+      var scrapbookTabs = [scrapbookTabPhotos, scrapbookTabVideos];
+      scrapbookTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var showPhotos = btn === scrapbookTabPhotos;
+          scrapbookTabPhotos.classList.toggle("active", showPhotos);
+          scrapbookTabPhotos.setAttribute("aria-selected", showPhotos ? "true" : "false");
+          scrapbookTabVideos.classList.toggle("active", !showPhotos);
+          scrapbookTabVideos.setAttribute("aria-selected", !showPhotos ? "true" : "false");
+          scrapbookWall.hidden = !showPhotos;
+          scrapbookVideoWall.hidden = showPhotos;
+        });
+      });
+    }
 
     var photoLightboxBackdrop = document.getElementById("photoLightboxBackdrop");
     var photoLightboxImg = document.getElementById("photoLightboxImg");

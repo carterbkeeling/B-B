@@ -1433,11 +1433,17 @@
 
   <div class="blinkie blinkie-scrapbook blink" role="status" aria-label="Fresh photos"><span>📸</span><span>FRESH PHOTOS</span></div>
 
+  <div class="scrapbook-tabs" role="tablist">
+    <button type="button" class="scrapbook-tab-btn active" id="scrapbookTabPhotos" role="tab" aria-selected="true" data-panel="scrapbookPhotosPanel">PHOTOS</button>
+    <button type="button" class="scrapbook-tab-btn" id="scrapbookTabVideos" role="tab" aria-selected="false" data-panel="scrapbookVideosPanel">VIDEOS</button>
+  </div>
+
   <!-- The scrapbook wall: every photo/video is rendered here by
        renderScrapbookWall() in script.js from the SCRAPBOOK array, at
        varied sizes with a slight scattered tilt. Send Claude more photos
        any time to add to the array. -->
-  <div class="scrapbook-wall" id="scrapbookWall"></div>
+  <div class="scrapbook-wall" id="scrapbookWall" role="tabpanel" aria-labelledby="scrapbookTabPhotos"></div>
+  <div class="scrapbook-wall" id="scrapbookVideoWall" role="tabpanel" aria-labelledby="scrapbookTabVideos" hidden></div>
 
   <!-- Single-photo lightbox lives globally now (see after </main>) so it
        also works when opened from The Chrimbus Tree's ornaments. -->
