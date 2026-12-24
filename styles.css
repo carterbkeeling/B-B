@@ -1467,6 +1467,32 @@ main{ display: block; }
 
 .blinkie-scrapbook{ background: linear-gradient(180deg, var(--kraft), var(--kraft-dark)); margin: 10px auto 30px; }
 
+.scrapbook-tabs{
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin: 10px 0 28px;
+  flex-wrap: wrap;
+}
+.scrapbook-tab-btn{
+  font-family: var(--font-sticker);
+  font-size: 1.1rem;
+  letter-spacing: .04em;
+  background: var(--kraft-darker);
+  color: var(--scrap-cream);
+  border: 3px solid var(--scrap-cream);
+  padding: 10px 24px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--kraft-dark);
+  transition: transform .15s ease;
+}
+.scrapbook-tab-btn:hover{ transform: translateY(-2px); }
+.scrapbook-tab-btn.active{
+  background: var(--scrap-cream);
+  color: var(--kraft-darker);
+  box-shadow: 4px 4px 0 var(--kraft-darker);
+}
+
 /* The scrapbook wall: a CSS-columns masonry flow (natural varied height
    from each photo's own aspect ratio) plus three width variants (varied
    "size"), a per-tile rotation custom property, a washi-tape corner, and
