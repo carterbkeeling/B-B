@@ -21,6 +21,17 @@
 </head>
 <body>
 
+<!-- Loading screen: covers the page until the home page's own images
+     (hero photo + scattered decorations) and webfonts are ready, so the
+     initial pop-in/lag isn't visible. See script.js (near the top) for
+     the logic, and styles.css for #pageLoader. -->
+<div id="pageLoader" aria-hidden="true">
+  <div class="page-loader-inner">
+    <p class="page-loader-title">Loading . . .</p>
+    <div class="page-loader-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
 <!-- ============================================================
      TAPE / TORN-PAPER SVG FILTERS (decorative, reused via CSS)
      ============================================================ -->
