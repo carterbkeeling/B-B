@@ -18,6 +18,40 @@
   }
   window.scrollTo(0, 0);
 
+  // Page loader: hides the initial pop-in/lag from the home page's own
+  // images (hero photo + every scattered decoration, ~24 eager-loaded
+  // <img> tags) by covering the page until all of them — plus webfonts,
+  // since those also reflow text after paint — are actually ready.
+  // Scoped to the home page specifically (not window's load event)
+  // since that would also wait on every other page's own images, which
+  // are just as eager-loaded but irrelevant to what's visible at open.
+  (function initPageLoader() {
+    var loader = document.getElementById("pageLoader");
+    if (!loader) return;
+    var hidden = false;
+    function hideLoader() {
+      if (hidden) return;
+      hidden = true;
+      loader.classList.add("loader-hidden");
+      setTimeout(function () { loader.remove(); }, 500);
+    }
+    // Safety net: never block the page for more than a few seconds,
+    // in case an image 404s or a connection stalls.
+    setTimeout(hideLoader, 5000);
+
+    var homePage = document.getElementById("home");
+    var images = homePage ? Array.prototype.slice.call(homePage.querySelectorAll("img")) : [];
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    var imagesReady = Promise.all(images.map(function (img) {
+      if (img.complete) return Promise.resolve();
+      return new Promise(function (resolve) {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+      });
+    }));
+    Promise.all([imagesReady, fontsReady]).then(hideLoader);
+  })();
+
   // Christmas Mode: apply the saved (or default-on) state as early as
   // possible so there's no flash of the wrong theme. The rest of the
   // Christmas Mode logic (toggle wiring, decorations, cursors) lives in
