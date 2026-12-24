@@ -618,7 +618,6 @@
       { selector: ".hero-deco.deco-bl .polaroid-caption", xmas: "You are the reason Jesus exists!" },
       { selector: ".dayof-wrap .countdown-kicker", xmas: "DAYS UNTIL I SEE YOU AGAIN:" },
       { selector: ".hero-deco.deco-br .handwritten-note", xmas: "Your toes will be very cold" },
-      { selector: ".zine-strip .polaroid-caption", xmas: "You Are My Shining Star" },
       { selector: ".fake-error-body", xmas: "I don't have anything clever to change out here so this is still a reminder that I love you <3" }
     ];
     function applyXmasTextSwaps(on) {
@@ -663,6 +662,7 @@
     // can track it) and pushes the hero photo down to clear it, with
     // some breathing room. Re-measured on resize and on mode toggle.
     var heroEyebrow = document.querySelector(".eyebrow-sticker");
+    var kimchiDeco = document.querySelector(".hero-deco.deco-bl");
     function positionXmasHeroPhoto() {
       if (!heroBgImg || !heroEyebrow) return;
       var hero = heroBgImg.closest(".hero");
@@ -686,7 +686,20 @@
       // hero to match so the whole photo is always on screen.
       if (heroBgImg.naturalWidth && heroBgImg.naturalHeight) {
         var imgHeight = Math.round(hero.clientWidth * (heroBgImg.naturalHeight / heroBgImg.naturalWidth));
-        heroBgImg.style.height = imgHeight + "px";
+        // The photo itself is cropped off below the kimchi jar polaroid's
+        // caption (object-fit:cover + object-position:top in CSS crops
+        // from the bottom at the same scale, rather than shrinking the
+        // whole photo to fit) — everything else (the hero's own height,
+        // and every percentage-positioned decoration/content down it)
+        // still sizes off the full, uncropped imgHeight so none of that
+        // shifts from where it already was.
+        var cropHeight = imgHeight;
+        if (kimchiDeco) {
+          var kimchiBottom = kimchiDeco.getBoundingClientRect().bottom;
+          var imgTopNow = heroTop + top;
+          cropHeight = Math.max(100, Math.round(kimchiBottom - imgTopNow));
+        }
+        heroBgImg.style.height = cropHeight + "px";
         hero.style.minHeight = (top + imgHeight + 40) + "px";
         // The home page's icon scatter is measured and built before this
         // resize happens, so it undercounts the page's real (taller)
@@ -773,6 +786,18 @@
       }
     }
 
+    // Zine-strip polaroid caption: "shining star" needs its own gold,
+    // star-covered styling (nested markup), so it's handled here instead
+    // of through the generic textContent table above.
+    var zineCaption = document.querySelector(".zine-strip .polaroid-caption");
+    var NORMAL_ZINE_CAPTION = zineCaption ? zineCaption.textContent : "";
+    var XMAS_ZINE_CAPTION_HTML =
+      'You are my <span class="shining-star-text">\u2726 shining star \u2726</span>';
+    function applyXmasZineCaption(on) {
+      if (!zineCaption) return;
+      zineCaption.innerHTML = on ? XMAS_ZINE_CAPTION_HTML : NORMAL_ZINE_CAPTION;
+    }
+
     // Kimchi jar photo: swap to the version with a santa hat on the lid.
     var kimchiJarImg = document.getElementById("kimchiJarImg");
     var NORMAL_KIMCHI_SRC = kimchiJarImg ? kimchiJarImg.getAttribute("src") : "";
@@ -810,6 +835,7 @@
       applyXmasHeroTicker(on);
       applyXmasRansomNote(on);
       applyXmasZinePhoto(on);
+      applyXmasZineCaption(on);
       applyXmasKimchiJar(on);
       applyXmasJoke(on);
       // Refresh the day counter/date immediately rather than leaving the

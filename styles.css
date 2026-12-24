@@ -1387,22 +1387,19 @@ main{ display: block; }
 }
 .memory-shortlist li{ margin-bottom: 2px; }
 
-.memory-photo-slot{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+.memory-photo-frame{
   margin: 16px auto 0;
-  padding: 20px 14px;
-  border: 3px dashed #8a7a6a;
-  color: #8a7a6a;
-  font-family: var(--font-zine);
-  font-size: .72rem;
-  letter-spacing: .04em;
-  text-align: center;
+  padding: 8px;
+  max-width: 320px;
+  background: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 4px 6px 14px rgba(0,0,0,.25);
 }
-.memory-photo-slot-icon{ font-size: 1.6rem; }
+.memory-photo-frame img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
 @media (max-width: 760px){
   .memory-columns{ flex-direction: column; align-items: stretch; }
   .memory-column{ max-width: none; }
@@ -3219,6 +3216,16 @@ html.xmas-mode .zine-strip::before{
   to{ background-position: 144px 0; }
 }
 
+/* "You are my shining star" caption: gold and starry. */
+.shining-star-text{
+  color: #e8c34a;
+  font-weight: 700;
+  text-shadow:
+    0 0 4px #fff8e0,
+    0 0 10px #e8c34a,
+    0 0 20px #e8c34a;
+}
+
 /* =====================================================================
    21B. CHRISTMAS MODE — FULL VISUAL OVERHAUL (palette, fonts, textures).
    Still entirely gated by "xmas-mode" on <html>, and still purely
@@ -3455,7 +3462,12 @@ html.xmas-mode .hero{
   background-size: auto, auto, 48px 48px;
 }
 html.xmas-mode .hero-bg{
-  object-fit: contain;
+  /* cover (not contain) + object-position:top so script.js's shorter,
+     cropped height (ending at the kimchi jar's caption) cuts off the
+     bottom of the photo at its original scale instead of shrinking the
+     whole thing down to fit. */
+  object-fit: cover;
+  object-position: top;
   /* Starts below the header + filler space instead of inset:0, so the
      whole photo renders clear of the neon sign above it. The exact
      pixel value is measured and set by positionXmasHeroPhoto() in
