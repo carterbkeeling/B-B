@@ -423,11 +423,20 @@
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
 
+  // Pieces fall in DOCUMENT coordinates (not viewport-relative), always
+  // starting just above the true top of the page, so a tall page gets a
+  // piece that visibly travels the whole way down it as you scroll,
+  // rather than one that's really only ever falling across whatever one
+  // viewport-height happened to be on screen when it spawned.
+  function docHeight() {
+    return document.documentElement.scrollHeight;
+  }
+
   function makePiece() {
     return {
       type: "confetti",
       x: Math.random() * canvas.width,
-      y: -20 - Math.random() * canvas.height * 0.5,
+      y: -20 - Math.random() * 500,
       w: 6 + Math.random() * 6,
       h: 8 + Math.random() * 10,
       color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
@@ -446,7 +455,7 @@
     return {
       type: "snow",
       x: Math.random() * canvas.width,
-      y: -20 - Math.random() * canvas.height * 0.5,
+      y: -20 - Math.random() * 500,
       r: 2 + Math.random() * 4,
       color: snowColors[Math.floor(Math.random() * snowColors.length)],
       rotation: Math.random() * 360,
@@ -477,13 +486,23 @@
       type: "banana",
       img: bananaImages[Math.floor(Math.random() * bananaImages.length)],
       x: Math.random() * canvas.width,
-      y: -40 - Math.random() * canvas.height * 0.5,
+      y: -40 - Math.random() * 500,
       size: size,
       rotation: Math.random() * 360,
       rotSpeed: (Math.random() - 0.5) * 6,
       speedY: 1.5 + Math.random() * 2.5,
       speedX: (Math.random() - 0.5) * 1.5
     };
+  }
+
+  // The duration argument is only a safety clear now that pieces despawn
+  // naturally once they pass the bottom of the actual page (see
+  // confettiLoop below) — a tall page takes a lot longer to fall the
+  // full length of than a short one, so this scales with the page's real
+  // height rather than being a fixed guess that could cut pieces off
+  // mid-fall on a long page.
+  function confettiSafetyMs(durationMs) {
+    return Math.max(durationMs || 3000, docHeight() * 20 + 4000);
   }
 
   var confettiTimer = null;
@@ -499,7 +518,7 @@
     if (confettiTimer) clearTimeout(confettiTimer);
     confettiTimer = setTimeout(function () {
       confettiPieces = [];
-    }, durationMs || 3000);
+    }, confettiSafetyMs(durationMs));
   }
 
   function launchBananaRain(durationMs) {
@@ -513,7 +532,7 @@
     if (confettiTimer) clearTimeout(confettiTimer);
     confettiTimer = setTimeout(function () {
       confettiPieces = [];
-    }, durationMs || 3000);
+    }, confettiSafetyMs(durationMs));
   }
 
   function confettiLoop() {
@@ -523,6 +542,7 @@
       canvas.style.display = "none";
       return;
     }
+    var scrollY = window.scrollY || window.pageYOffset || 0;
     confettiPieces.forEach(function (p) {
       if (p.type === "snow") {
         p.y += p.speedY;
@@ -534,8 +554,11 @@
         p.x += p.speedX;
         p.rotation += p.rotSpeed;
       }
+      // p.y/p.x are document-relative so a piece keeps falling the whole
+      // way down a tall page rather than just across one viewport-height;
+      // subtract the current scroll to get where that actually is on screen.
       ctx.save();
-      ctx.translate(p.x, p.y);
+      ctx.translate(p.x, p.y - scrollY);
       ctx.rotate((p.rotation * Math.PI) / 180);
       if (p.type === "banana") {
         ctx.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
@@ -556,7 +579,8 @@
       }
       ctx.restore();
     });
-    confettiPieces = confettiPieces.filter(function (p) { return p.y < canvas.height + 30; });
+    var bottomY = docHeight();
+    confettiPieces = confettiPieces.filter(function (p) { return p.y < bottomY + 30; });
     requestAnimationFrame(confettiLoop);
   }
 

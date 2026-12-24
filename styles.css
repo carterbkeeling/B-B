@@ -3446,7 +3446,7 @@ html.xmas-mode .site-title-deco-cane-r{
    wrapping-paper texture instead of cropping any of the photo away. */
 html.xmas-mode .hero{
   align-items: flex-start;
-  padding-top: 56px;
+  padding-top: 24px;
   background-color: #0d2015;
   background-image:
     repeating-linear-gradient(45deg, rgba(232,195,74,.22) 0 2px, transparent 2px 36px),
@@ -3471,6 +3471,19 @@ html.xmas-mode .hero-bg{
     repeating-linear-gradient(-45deg, rgba(165,28,48,.2) 0 2px, transparent 2px 36px),
     radial-gradient(circle, rgba(232,195,74,.45) 2px, transparent 2px);
   background-size: auto, auto, 48px 48px;
+}
+
+/* "Why the f*ck is it so cold" card: the hero's percentage-based top/
+   right offsets (.deco-tr) are measured against the WHOLE hero, which
+   is now much taller than one viewport thanks to the expanded photo —
+   7% of that is way down the page, not near the header it was meant to
+   sit beside. Fixed pixel offsets instead, pinned to the actual visible
+   top-left corner regardless of how tall the hero ends up being. */
+html.xmas-mode .hero-deco.deco-tr{
+  top: 20px;
+  left: 20px;
+  right: auto;
+  bottom: auto;
 }
 
 /* "SHE'S HERE" -> a big interactive gift button */
@@ -3515,7 +3528,7 @@ html.xmas-mode .eyebrow-sticker{
   box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset;
   font-family: var(--font-xmas-neon);
   font-weight: 400;
-  font-size: clamp(3.1rem, 9.5vw, 6.4rem);
+  font-size: clamp(2.2rem, 9.5vw, 6.4rem);
   letter-spacing: normal;
   line-height: 1.15;
   padding: 1.3em 1.6em 1.5em;
