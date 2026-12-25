@@ -1632,7 +1632,9 @@
       for (var i = 0; i < TOTAL; i++) state[i] = i;
       var blankPos = BLANK;
       var lastMove = -1;
-      for (var k = 0; k < 400; k++) {
+      // Only 5 random (never-immediately-undone) moves away from solved,
+      // so reversing them is always a solution in 5 moves or fewer.
+      for (var k = 0; k < 5; k++) {
         var row = Math.floor(blankPos / SIZE), col = blankPos % SIZE;
         var candidates = [];
         if (row > 0) candidates.push(blankPos - SIZE);
