@@ -1703,6 +1703,53 @@ button.scrapbook-tile{ text-align: left; font: inherit; cursor: pointer; }
 .shanghai-checklist input[type="checkbox"]{ width: 17px; height: 17px; accent-color: var(--passport-red); flex-shrink: 0; }
 .shanghai-checklist li:has(input:checked){ text-decoration: line-through; opacity: .55; }
 
+.shanghai-resources{ margin: 10px 0 30px; }
+.shanghai-resources-heading{
+  margin: 0 0 16px;
+  font-family: var(--font-stamp);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--passport-red);
+  text-align: center;
+}
+.shanghai-resources-grid{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+.shanghai-doc-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 180px;
+  text-decoration: none;
+  transition: transform .15s ease;
+}
+.shanghai-doc-card:hover, .shanghai-doc-card:focus-visible{ transform: translateY(-4px); }
+.shanghai-doc-thumb{
+  display: block;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  padding: 6px;
+  background: #fff;
+  border: 3px solid var(--passport-blue);
+  box-shadow: 6px 6px 0 var(--passport-ink);
+  overflow: hidden;
+}
+.shanghai-doc-thumb img{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shanghai-doc-label{
+  font-family: var(--font-stamp);
+  font-size: .9rem;
+  color: var(--passport-ink);
+  text-align: center;
+}
+
+@media (max-width: 640px){
+  .shanghai-doc-card{ width: 150px; }
+}
+
 .shanghai-overall-progress{
   margin: 10px auto 30px;
   max-width: 420px;
