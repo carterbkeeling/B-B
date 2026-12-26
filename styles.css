@@ -1463,11 +1463,6 @@ main{ display: block; }
   color: var(--scrap-ink);
   box-shadow: 5px 5px 0 var(--kraft-darker);
 }
-#photo-album .section-kicker{ color: var(--scrap-cream); font-family: var(--font-hand); }
-
-.ticker-scrapbook{ background: var(--kraft-darker); border: 2px solid var(--scrap-cream); }
-.ticker-scrapbook .ticker-content{ color: var(--scrap-cream); font-family: var(--font-sticker); font-size: .85rem; letter-spacing: .02em; }
-
 .blinkie-scrapbook{ background: linear-gradient(180deg, var(--kraft), var(--kraft-dark)); margin: 10px auto 30px; }
 
 .scrapbook-tabs{
